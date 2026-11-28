@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Xưởng Đấu Dây</title>
 <meta name="theme-color" content="#0f3290">
 <meta name="description" content="Xưởng Đấu Dây – mô phỏng đấu dây điện công nghiệp, dân dụng, PLC và sơ đồ nguyên lý">
@@ -29,7 +29,8 @@
 --wcase:light-dark(rgba(0,0,0,.28),rgba(0,0,0,.55))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--co)}
 :focus-visible{outline:3px solid var(--live);outline-offset:2px}
@@ -110,7 +111,13 @@ body.editing{overflow:hidden}
 .pi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:12px;line-height:1.2;text-align:center;min-height:80px}
 .pi:hover{border-color:var(--co)}
 .stage{position:relative;flex:1;overflow:hidden;background:var(--plate);background-image:radial-gradient(var(--plated) 1.2px,transparent 1.3px);background-size:20px 20px}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html:has(body.editing),body.editing{overflow:hidden;overscroll-behavior:none;height:100%}
+body.editing{position:fixed;inset:0;width:100%}
+.ed{height:100dvh;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.ed input,.ed textarea,.ed select,.ed [contenteditable]{-webkit-user-select:text;user-select:text}
+.edbar,.tools,.edtools{touch-action:manipulation}
+.sheet,.pbody,.wsheet,#wsheet,#psheet{overscroll-behavior:contain}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)!important}.mcucode{font-size:16px!important}}
 #cv.schv,.stage:has(#cv.schv){background-color:light-dark(#fbfbf8,#12171d)}
 .hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 80px)}
 .sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
@@ -189,9 +196,10 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .stripe{stroke-dasharray:6 6}.stripe2{stroke-dasharray:3 15;stroke-dashoffset:-3;stroke-width:4.6}
 .warnc{background:#fff7e0;color:#7a5200;border:1px solid #f0cf73;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
 
-.wire.sel .wcore{stroke-width:6;filter:drop-shadow(0 0 3px var(--live))}.wire{cursor:pointer;transition:opacity .15s}
-.wire.dim{opacity:.16}.wire.hl .wcore{stroke-width:5.4}.wire.hl .wcase{stroke-width:8.5}
-@media (hover:hover){#lw:has(.wire:hover) .wire:not(:hover):not(.hl){opacity:.38}#lw .wire:hover .wcore{stroke-width:5.6}}
+.wire{cursor:pointer}.wire.sel .wcore{stroke-width:6}
+.wfoc{opacity:.14}.wire.hl .wcore{stroke-width:5.6}.wire.hl .wcore.stripe{stroke-width:5.6}.wire.hl .wcase{stroke-width:9;stroke:light-dark(rgba(0,0,0,.55),rgba(0,0,0,.8))}
+.whalo{fill:none;stroke:#ffd84d;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;opacity:.5;pointer-events:none}
+.trm.fhl .dot{fill:#ffd84d;stroke:#1d2430;stroke-width:2.2}
 .wnums rect{fill:#fff;stroke:#1f2937;stroke-width:1.2}.wnums text{font:700 11px ui-monospace,Menlo,Consolas,monospace;fill:#111;text-anchor:middle;pointer-events:none}.wnums{pointer-events:none}
 .wsty{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 10px}.wsty p{margin:8px 0 0;font-size:13.5px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.seg2 button{font:inherit;font-weight:600;font-size:14px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.seg2 button.on{border-color:var(--co);background:color-mix(in srgb,var(--co) 12%,transparent);color:var(--co)}
@@ -358,6 +366,7 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .mcuh{display:flex;justify-content:space-between;align-items:baseline}.mcupins{display:flex;flex-wrap:wrap;gap:4px}.mcupins span{font:600 12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:5px;padding:2px 5px;color:var(--mut)}
 .mcupins span.o{border-color:var(--co)}.mcupins span.on{background:var(--ok);color:#fff;border-color:var(--ok)}.mcuhelp{font-size:13px;line-height:1.6;color:var(--mut)}
 .lcdtxt{font:700 17px ui-monospace,Menlo,Consolas,monospace;fill:#0b2530;letter-spacing:1.2px}
+.pl-belt{stroke:#59626d;stroke-width:2}.pl-beam{stroke:#e5352b;stroke-width:1.6;stroke-dasharray:4 3}
 .rb-box{fill:#c98a3e;stroke:#7a4d17;stroke-width:1.5}
 @media (max-width:760px){.vfdtop{grid-template-columns:1fr}.vscr b{font-size:40px}.vk{min-height:54px;font-size:16px}}
 /* ===== cẩm nang PLC ===== */
@@ -397,6 +406,29 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .qopt:hover{border-color:var(--co)}.qopt.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:var(--ok);color:var(--ink);font-weight:600}.qopt.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);border-color:var(--bad);color:var(--ink)}
 .qex{margin:10px 0 0!important;color:var(--mut);font-size:14px;line-height:1.55}
 @media (max-width:900px){.gsec,.gles{scroll-margin-top:130px}.gwrap{grid-template-columns:1fr;gap:0}.gtoc{position:static;flex-direction:row;overflow-x:auto;margin-bottom:18px;scrollbar-width:none}.gtoc button{flex:none;border:1px solid var(--line);font-size:14px}.gles{padding:14px}.gtbl{font-size:14px}.gtbl tbody th{width:38%}}
+
+.plcon .pmode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.plcon .pmode .seg2{margin:0;flex:none;grid-template-columns:auto auto}.plcon .pmode .seg2 button{padding:0 16px}
+.plcon .pmode .seg2 button[data-pm=run].on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.plcon .pmode .seg2 button[data-pm=stop].on{border-color:#e0a800;background:color-mix(in srgb,#ffc400 18%,transparent);color:#9a6b00}
+#pmtxt{flex:1;min-width:180px;font-size:13px;font-weight:700}#pmtxt.pwarn,.pwarn{color:#b07800}#unforce{margin-left:auto}
+.ptab{margin-top:10px}
+.io .ioc{font:12px/1 ui-monospace,Menlo,monospace;padding:8px 8px;min-height:36px;border-radius:7px;background:var(--soft);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;position:relative;touch-action:manipulation}
+.io .ioc.on{background:#1c9e4a;color:#fff;border-color:#1c9e4a}.io .ioc[data-w^=Q].on{background:var(--live);border-color:var(--live)}
+.io .ioc i{font-style:normal;font-weight:800;font-size:10px;margin-left:4px}.ioc.f1,.ioc.f0,.wtab tr.f1,.wtab tr.f0{outline:2.5px solid #ffc400;outline-offset:1px}.ioc.f1 i,.ioc.f0 i{color:#ffc400}.ioc.on i{color:#fff59d}
+.ioc.psel,.wtab tr.psel{box-shadow:0 0 0 3px var(--co)}
+.ppick{border:1.5px solid var(--co);border-radius:12px;padding:10px;margin:8px 0;background:color-mix(in srgb,var(--co) 5%,var(--card))}
+.pph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pph b{font:700 16px ui-monospace,Menlo,monospace}.pph .x{margin-left:auto}
+.ppv{font:700 13px ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}.ppv.on{background:#1c9e4a;color:#fff;border-color:#1c9e4a}.ppv .wf{margin-left:6px;color:#b07800}.ppv.on .wf{color:#fff59d}
+.btn.f1b{border-color:#1c9e4a;color:#1c9e4a}.btn.f0b{border-color:var(--bad);color:var(--bad)}
+.pin{display:flex;flex-direction:column;font-size:13px;gap:4px}.pin input{width:130px}
+.ptip{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}
+.wtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.wtab th{text-align:left;color:var(--mut);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+.wtab td{padding:7px 6px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace}.wtab tr{cursor:pointer}.wtab tr:hover td{background:var(--soft)}
+.wtab tr.on .wv{color:#1c9e4a;font-weight:800}.wtab .wf{color:#b07800;font-weight:800}
+.onl{background:color-mix(in srgb,#ffc400 16%,var(--card));border:1px solid #e0b000;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;margin-bottom:8px}
+.lsvg text{pointer-events:none}.lt.lsym{fill:#0d8a8a;font-family:system-ui,sans-serif;font-style:italic;font-weight:600;font-size:11px}
+.io .ioc small{display:block;font:600 10px system-ui,sans-serif;opacity:.85;margin-top:2px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wsym{display:block;font:italic 600 11px system-ui,sans-serif;color:#0d8a8a}.pph .wsym{display:inline}.ioc.on small{color:#fff}
+.tagt input{width:100%;min-width:120px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.lfrc{fill:#ffc400;stroke:#7a5a00;stroke-width:1}.lfrct{font:800 10px ui-monospace,Menlo,monospace;fill:#3d2c00}.lt.ltm{fill:var(--live);font-size:11px}
 </style>
 </head>
 <body>
@@ -842,9 +874,12 @@ const PH = { L1: 0, L2: 1, L3: 2, G1: 0, G2: 1, G3: 2 };
 const isAC = p => p === 'N' || p in PH;
 const normPh = x => x ? x.replace('G', 'L') : x;
 const LV = { V5: 5, V33: 3.3, V9: 9, V12: 12, G: 0 };
+const MVP = { H1: [22000, 1], H2: [22000, 2], H3: [22000, 3], J1: [6000, 1], J2: [6000, 2], J3: [6000, 3] }; // trung thế 22 kV, 6 kV
+const mvPh = x => 'L' + MVP[x][1];
 function voltage(a, b) {
   if (!a || !b) return null;
   if (a === b) return { v: 0, t: /^[DAVG]/.test(a) ? 'DC' : 'AC' };
+  if (a in MVP || b in MVP) { if (a in MVP && b in MVP && MVP[a][0] === MVP[b][0]) return { v: MVP[a][0], t: 'AC', mv: 1 }; if (a === 'N' || b === 'N') return { v: Math.round(MVP[a in MVP ? a : b][0] / Math.sqrt(3)), t: 'AC', mv: 1 }; return { v: NaN, t: 'MIX', mv: 1 }; }
   if (isAC(a) && isAC(b)) return { v: (a === 'N' || b === 'N') ? 230 : 400, t: 'AC' };
   if ((a === 'D+' && b === 'D0') || (a === 'D0' && b === 'D+')) return { v: 24, t: 'DC' };
   if ((a === 'X1' && b === 'X0') || (a === 'X0' && b === 'X1')) return { v: 230, t: 'AC' };
@@ -853,6 +888,8 @@ function voltage(a, b) {
   return { v: NaN, t: 'MIX' };
 }
 function rated(vr, V) { // trả về 'ok' | 'off' | 'over'
+  if (vr === '22kV' || vr === '6kV') return V && V.mv && V.v === (vr === '22kV' ? 22000 : 6000) ? 'ok' : 'off';
+  if (V && V.mv) return 'over';
   if (!V || !V.v) return 'off';
   if (vr === '400AC') return V.t === 'AC' && V.v === 400 ? 'ok' : 'off';
   if (vr === '24DC') return V.t === 'DC' && V.v === 24 ? 'ok' : V.t === 'AC' ? 'over' : 'off';
@@ -940,9 +977,9 @@ function simulate(proj, S, now, powered) {
       if (best) {
         const st = T(S, best); st.on = false; st.tripped = true; did = true;
         const bp = proj.parts.find(p => p.tag === best && P[p.type].brk);
-        events.push({ k: 'boom', wires: cul, loop: cul0.loop, part: cul.length ? null : bp && bp.id }, { k: bp && /^(cc|s_fuse)/.test(bp.type) ? 'pop' : 'spark', part: bp && bp.id });
+        events.push({ k: 'boom', wires: cul, loop: cul0.loop, part: cul.length ? null : bp && bp.id }, { k: bp && /^(cc|s_fuse|fco)/.test(bp.type) ? 'pop' : 'spark', part: bp && bp.id });
         for (const p of proj.parts) if (p.tag === best) p.on = false;
-        faults.push(bp && /^(cc|s_fuse)/.test(bp.type) ? `NGẮN MẠCH giữa ${sh.pots.map(potName).join(' – ')}: cầu chì ${best} đã ĐỨT. Sửa chỗ chập rồi chạm ${best} để thay chì mới.` : `NGẮN MẠCH giữa ${sh.pots.map(potName).join(' – ')}: aptomat ${best} đã nhảy (TRIP). Sửa dây rồi gạt ${best} lên lại.`);
+        faults.push(bp && /^(cc|s_fuse|fco)/.test(bp.type) ? `NGẮN MẠCH giữa ${sh.pots.map(potName).join(' – ')}: cầu chì ${best} đã ĐỨT. Sửa chỗ chập rồi chạm ${best} để thay chì mới.` : bp && bp.type === 'tutt' ? `NGẮN MẠCH / CHẠM ĐẤT giữa ${sh.pots.map(potName).join(' – ')}: rơ le bảo vệ 50/51 tác động, máy cắt ${best} đã CẮT. Xử lý sự cố, bấm Reset rơ le rồi mới đóng lại.` : bp && bp.type === 'acb' ? `NGẮN MẠCH giữa ${sh.pots.map(potName).join(' – ')}: máy cắt ACB ${best} đã nhảy (TRIP). Xử lý sự cố rồi đóng lại ${best}.` : `NGẮN MẠCH giữa ${sh.pots.map(potName).join(' – ')}: aptomat ${best} đã nhảy (TRIP). Sửa dây rồi gạt ${best} lên lại.`);
       }
       if (!did) { S.__srcTrip = true; events.push({ k: 'boom', big: 1, wires: cul, loop: cul0.loop, part: cul.length ? null : srcParts[0] }, ...srcParts.map(id => ({ k: 'spark', part: id }))); faults.push(`NGẮN MẠCH trực tiếp giữa ${r.shorts[0].pots.map(potName).join(' – ')} không qua aptomat: nguồn đã bị cắt. Dừng và kiểm tra lại dây.`); }
       continue;
@@ -954,6 +991,7 @@ function simulate(proj, S, now, powered) {
       if (e.k === 'coil' || e.k === 'lamp' || e.k === 'motor1' || e.k === 'pwr' || e.k === 'motordc') {
         const V = voltage(r.potOf(e.p.id + ':' + e.a), r.potOf(e.p.id + ':' + e.b));
         const st = rated(e.k === 'motordc' ? '24DC' : (e.v || '230AC'), V);
+        if (st === 'over' && V && V.mv) { e.p.burnt = true; changed = true; events.push({ k: 'boom', part: e.p.id }); faults.push(`${e.p.tag || P[e.p.type].short}: đưa điện TRUNG THẾ (${isNaN(V.v) ? 'lẫn trung thế với hạ thế' : (V.v / 1000).toFixed(1) + ' kV'}) vào thiết bị hạ thế – thiết bị đã CHÁY, ngoài thực tế là phóng điện, cháy nổ.`); continue; }
         if (e.k === 'coil') coilTags.add(e.tag);
         if (e.k === 'pwr') pwrTags.add(e.tag);
         if (st === 'over') { e.p.burnt = true; changed = true; events.push({ k: 'boom', part: e.p.id }); faults.push(`${e.p.tag || P[e.p.type].short}: cấp sai điện áp (${V.v} V ${V.t}) – thiết bị đã CHÁY. Sửa dây rồi bấm "Thay mới".`); continue; }
@@ -965,6 +1003,8 @@ function simulate(proj, S, now, powered) {
         const ps = e.t.map(t => r.potOf(e.p.id + ':' + t)), ph = ps.filter(x => x && x in PH);
         let ok = ph.length === 3 && new Set(ph.map(normPh)).size === 3 && new Set(ph).size === 3;
         if (ok && e.seq) ok = SEQ[ps.map(normPh).join('')] === 1;
+        if (e.mv) ok = ps.every(x => x && MVP[x] && MVP[x][0] === e.mv) && new Set(ps).size === 3;
+        else if (ps.some(x => x in MVP)) { e.p.burnt = true; changed = true; events.push({ k: 'boom', part: e.p.id }); faults.push(`${e.p.tag || P[e.p.type].short}: đưa điện TRUNG THẾ vào thiết bị hạ thế – thiết bị đã CHÁY.`); continue; }
         if (ok) pwrWant[e.tag] = true;
       }
       if (e.k === 'cont') (contWant[e.tag] || (contWant[e.tag] = {}))[e.key] = r.find(e.p.id + ':' + e.a) === r.find(e.p.id + ':' + e.b);
@@ -1044,9 +1084,11 @@ function simulate(proj, S, now, powered) {
     }
     if (e.k === 'motor3' || e.k === 'motor6') {
       const t3 = e.k === 'motor3' ? ['U', 'V', 'W'] : ['U1', 'V1', 'W1'];
-      const ps = t3.map(t => r.potOf(id + ':' + t)), ph = ps.filter(x => x && x in PH);
-      const uniq = new Set(ph.map(normPh));
+      const ps = t3.map(t => r.potOf(id + ':' + t)), isP = e.mv ? (x => x && MVP[x] && MVP[x][0] === e.mv) : (x => x && x in PH), nrm = e.mv ? mvPh : normPh, ph = ps.filter(isP);
+      const uniq = new Set(ph.map(nrm));
       const m = { run: false };
+      if (!e.mv && ps.some(x => x in MVP)) { e.p.burnt = true; events.push({ k: 'boom', part: id }); faults.push(`${e.p.tag}: động cơ hạ thế bị cấp điện TRUNG THẾ – đã CHÁY.`); out.motors[id] = m; continue; }
+      if (e.mv && !ph.length && ps.some(x => x in PH)) m.msg = 'Điện áp quá thấp: động cơ này cần ' + e.mv / 1000 + ' kV';
       if (uniq.size === 3 && ph.length === 3) {
         if (e.k === 'motor3') m.run = true;
         else {
@@ -1056,15 +1098,15 @@ function simulate(proj, S, now, powered) {
           else if (u2 !== v2 && v2 !== w2 && u2 !== w2 && !r.netPot[u2] && !r.netPot[v2] && !r.netPot[w2]) m.msg = 'Hở đầu cuối U2-V2-W2 → chưa thành mạch';
           else { m.msg = 'ĐẤU SAI CUỘN DÂY'; faults.push(`${e.p.tag}: các đầu U2/V2/W2 đấu sai – không phải sao, không phải tam giác.`); }
         }
-        if (m.run) m.dir = SEQ[ps.map(normPh).join('')] || 1;
+        if (m.run) m.dir = SEQ[ps.map(nrm).join('')] || 1;
         if (new Set(ph).size !== uniq.size) { m.run = false; m.msg = 'Lẫn nguồn lưới và máy phát'; }
       } else if (uniq.size === 2 && ph.length >= 2) {
         m.pl = true; if (e.heat) { m.pl = false; m.plh = true; m.run = true; m.part = 0.5; }
-        const miss = ['L1', 'L2', 'L3'].find(x => !uniq.has(x)), dead = t3.filter(t => !r.potOf(id + ':' + t) || !(r.potOf(id + ':' + t) in PH));
+        const miss = ['L1', 'L2', 'L3'].find(x => !uniq.has(x)), dead = t3.filter(t => !isP(r.potOf(id + ':' + t)));
         let cause = null;
         for (const t of dead) { const dn = k(t);
           for (const q of proj.parts) { if (q === e.p) continue; const ts = termsOf(q).map(x => q.id + ':' + x[0]);
-            if (ts.some(x => r.find(x) === dn) && ts.some(x => normPh(r.potOf(x)) === miss)) { cause = q.id; break; } }
+            if (ts.some(x => r.find(x) === dn) && ts.some(x => { const pp = r.potOf(x); return pp && (pp in MVP ? mvPh(pp) : normPh(pp)) === miss; })) { cause = q.id; break; } }
           if (cause) break; }
         m.miss = miss; m.dead = dead.map(t => id + ':' + t); m.cause = cause;
         if (e.heat) out.warn.push(`${e.p.tag}: thiếu pha ${miss} – điện trở chỉ đạt khoảng 50% công suất.`);
@@ -1089,9 +1131,9 @@ function simulate(proj, S, now, powered) {
   out.events = events;
   return out;
 }
-const potName = p => ({ V5: '+5V', V33: '+3,3V', V9: '+9V', V12: '+12V', G: 'GND', A10: '+10V', A0: '0V analog', X1: 'thứ cấp biến áp', X0: 'thứ cấp biến áp 0', L1: 'L1', L2: 'L2', L3: 'L3', N: 'N/PE', 'D+': '+24V', D0: '0V', G1: 'máy phát L1', G2: 'máy phát L2', G3: 'máy phát L3' }[p] || p);
+const potName = p => ({ V5: '+5V', V33: '+3,3V', V9: '+9V', V12: '+12V', G: 'GND', A10: '+10V', A0: '0V analog', X1: 'thứ cấp biến áp', X0: 'thứ cấp biến áp 0', L1: 'L1', L2: 'L2', L3: 'L3', N: 'N/PE', 'D+': '+24V', D0: '0V', G1: 'máy phát L1', G2: 'máy phát L2', G3: 'máy phát L3', H1: 'pha A 22 kV', H2: 'pha B 22 kV', H3: 'pha C 22 kV', J1: 'pha A 6 kV', J2: 'pha B 6 kV', J3: 'pha C 6 kV' }[p] || p);
 
-if (typeof module !== 'undefined') module.exports = { LV, rated, P, T, def, simulate, solveOnce, termsOf, voltage, potName, motorStatus, box, txt, esc, LAMPC, VOPT, COLOPT, sContact, tagLbl, burntMark, motorDraw, btnHead, cbHandle, plate, SCH, tri, ctag };
+if (typeof module !== 'undefined') module.exports = { LV, MVP, rated, P, T, def, simulate, solveOnce, termsOf, voltage, potName, motorStatus, box, txt, esc, LAMPC, VOPT, COLOPT, sContact, tagLbl, burntMark, motorDraw, btnHead, cbHandle, plate, SCH, tri, ctag };
 
 /* ===================== PLC: MODEL, NGÔN NGỮ, BIÊN DỊCH, CHUYỂN ĐỔI ===================== */
 /* Biến chuẩn bên trong: I0.0–I0.7, Q0.0–Q0.5, M0–M15, T0–T7, C0–C3, AI0–AI1 (so sánh theo %) */
@@ -1326,8 +1368,10 @@ const plcCompile = text => plcCompileFor('generic', 'expr', text);
 
 /* ---------- quét chương trình ---------- */
 function plcScan(prog, st, ins, ais, now) {
-  st.v = st.v || {}; st.fb = st.fb || {}; st.val = st.val || {};
-  const get = n => /^I/.test(n) ? !!ins[+n[3]] : !!st.v[n];
+  st.v = st.v || {}; st.fb = st.fb || {}; st.val = st.val || {}; st.tm = {};
+  const F = st.force || {};
+  const get = n => n in F ? F[n] : /^I/.test(n) ? !!ins[+n[3]] : !!st.v[n];
+  let fk = '', ci = 0, tg = '';
   const ev = (nd, tgt) => {
     let r;
     switch (nd.t) {
@@ -1337,17 +1381,26 @@ function plcScan(prog, st, ins, ais, now) {
       case 'const': r = nd.v; break;
       case 'var': r = get(nd.n); break;
       case 'cmp': { const a = /^AI/.test(nd.l) ? (ais[+nd.l[2]] ?? 0) : (st.val[nd.l] || 0), b = nd.r; r = { '>': a > b, '<': a < b, '>=': a >= b, '<=': a <= b, '==': Math.abs(a - b) < 1e-6, '<>': Math.abs(a - b) >= 1e-6 }[nd.op]; break; }
-      case 'call': { const fb = st.fb[nd.id] || (st.fb[nd.id] = {}), x = nd.f === 'BLINK' ? null : ev(nd.args[0], tgt);
-        if (nd.f === 'TON') { if (x) { if (fb.s == null) fb.s = now; r = now - fb.s >= nd.args[1].v * 1000; } else { fb.s = null; r = false; } }
-        else if (nd.f === 'TOF') { if (x) { fb.off = null; r = true; } else { if (fb.prev && fb.off == null) fb.off = now; r = fb.off != null && now - fb.off < nd.args[1].v * 1000; } fb.prev = x; }
-        else if (nd.f === 'CTU') { const rs = nd.args[2] ? ev(nd.args[2], tgt) : false; fb.c = fb.c || 0; if (rs) fb.c = 0; else if (x && !fb.prev) fb.c++; fb.prev = x; st.val[tgt] = fb.c; r = fb.c >= nd.args[1].v; }
+      case 'call': { const key = fk + '#' + (ci++), fb = st.fb[key] || (st.fb[key] = {}), x = nd.f === 'BLINK' ? null : ev(nd.args[0], tgt);
+        if (nd.f === 'TON') { const pt = nd.args[1].v * 1000; if (x) { if (fb.s == null) fb.s = now; r = now - fb.s >= pt; } else { fb.s = null; r = false; } st.tm[tgt] = { k: 'TON', et: fb.s == null ? 0 : Math.min(pt, now - fb.s), pt, key }; }
+        else if (nd.f === 'TOF') { const pt = nd.args[1].v * 1000; if (x) { fb.off = null; r = true; } else { if (fb.prev && fb.off == null) fb.off = now; r = fb.off != null && now - fb.off < pt; } fb.prev = x; st.tm[tgt] = { k: 'TOF', et: fb.off == null ? 0 : Math.min(pt, now - fb.off), pt, key }; }
+        else if (nd.f === 'CTU') { const rs = nd.args[2] ? ev(nd.args[2], tgt) : false; fb.c = fb.c || 0; if (rs) fb.c = 0; else if (x && !fb.prev) fb.c++; fb.prev = x; st.val[tgt] = fb.c; r = fb.c >= nd.args[1].v; st.tm[tgt] = { k: 'CTU', cv: fb.c, pv: nd.args[1].v, key }; }
         else if (nd.f === 'SR') { const rs = ev(nd.args[1], tgt); fb.q = rs ? false : x ? true : !!fb.q; r = fb.q; }
         else if (nd.f === 'BLINK') r = Math.floor(now / (nd.args[0].v * 1000)) % 2 === 1;
         break; }
     }
     nd.v = r; return r;
   };
-  for (const s of prog.stmts) st.v[s.tgt] = ev(s.e, s.tgt);
+  const occ = {};
+  for (const s of prog.stmts) { occ[s.tgt] = (occ[s.tgt] || 0) + 1; fk = s.tgt + '@' + occ[s.tgt]; ci = 0; const r = ev(s.e, s.tgt); st.v[s.tgt] = s.tgt in F ? F[s.tgt] : r; }
+  for (const k in F) if (/^[QM]/.test(k)) st.v[k] = F[k];
+}
+/* các địa chỉ dùng trong chương trình (để giám sát online) */
+function plcAddrs(prog) {
+  const set = new Set(), walk = n => { if (!n || typeof n !== 'object') return; if (n.t === 'var') set.add(n.n); if (n.t === 'cmp') set.add(n.l); (n.a || []).forEach(walk); walk(n.x); (n.args || []).forEach(walk); };
+  for (const s of prog.stmts || []) { set.add(s.tgt); walk(s.e); }
+  const ord = a => ('IQMTCA'.indexOf(a[0]) + 1) * 1000 + (parseFloat(a.replace(/^\D+/, '')) || 0);
+  return [...set].filter(a => /^(I0\.|Q0\.|M|T|C|AI)\d/.test(a)).sort((x, y) => ord(x) - ord(y) || x.localeCompare(y));
 }
 
 /* ---------- bộ sinh mã: chuyển chương trình sang model / ngôn ngữ khác ---------- */
@@ -1475,7 +1528,7 @@ function plcConvert(p, model, lang) {
   try { return { text: plcGenerate(model, lang, c.stmts), note: 'Đã tự chuyển chương trình sang ' + (PLC_MODELS[model] || PLC_MODELS.generic).short + '.' }; }
   catch (e) { return { text: presetText(0, model, lang), note: 'Không chuyển được (' + e + '), đã nạp chương trình mẫu Tự giữ.' }; }
 }
-if (typeof module !== 'undefined') module.exports = { simp, plcProgOf, modelOf, langOf, PLC_MODELS, plcCompileFor, plcScan, plcGenerate, presetText, plcConvert, compileIL, compileST, compileExpr, PLC_PRESETS };
+if (typeof module !== 'undefined') module.exports = { simp, plcProgOf, modelOf, langOf, PLC_MODELS, plcCompileFor, plcScan, plcAddrs, plcGenerate, presetText, plcConvert, compileIL, compileST, compileExpr, PLC_PRESETS };
 
 /* ===================== LAD: SƠ ĐỒ THANG (biên dịch, chuyển đổi, vẽ theo từng hãng) ===================== */
 /* lad = { rungs: [ { s: [phần tử…], o: ngõ ra } ] }
@@ -1551,7 +1604,8 @@ const ladParse = str => String(str).split('/').map((x, i) => i === 0 || !/^b/.te
 
 /* ---------- vẽ sơ đồ thang theo từng hãng ---------- */
 function ladSVG(lad, M, opt = {}) {
-  const fam = famOf(M), live = !!opt.st, st = opt.st || {}, map = opt.map || {}, sel = opt.sel || '';
+  const fam = famOf(M), live = !!opt.st, st = opt.st || {}, map = opt.map || {}, sel = opt.sel || '', FRC = opt.force || {}, TM = opt.tm || {}, SYM = opt.sym || {};
+  const fTag = (a, x, y) => a && a in FRC ? `<rect x="${x}" y="${y}" width="22" height="14" rx="3" class="lfrc${FRC[a] ? ' f1' : ''}"/><text x="${x + 11}" y="${y + 11}" class="lfrct" text-anchor="middle">F${FRC[a] ? 1 : 0}</text>` : '';
   const CW = 92, CH = 66, OW = fam === 'tia' || fam === 'iec' || fam === 'smart' || fam === 'omron' ? 170 : 150;
   const on = key => live && map[key] && map[key].v;
   const kinds = {}; (lad.rungs || []).forEach(r => { if (r.o && /^(ton|tof)$/.test(r.o.k)) kinds[r.o.a] = r.o.k.toUpperCase(); });
@@ -1582,7 +1636,7 @@ function ladSVG(lad, M, opt = {}) {
     return { w: CW, h: CH, d: (x, y) => { const cy = y + CH / 2, c = on(key), m = x + CW / 2;
       let s = selR(key, x, y + 2, CW, CH - 4) + L(x, cy, m - 10, cy, c) + L(m + 10, cy, x + CW, cy, c) + `<line x1="${m - 10}" y1="${cy - 13}" x2="${m - 10}" y2="${cy + 13}" class="lc${c ? ' on' : ''}"/><line x1="${m + 10}" y1="${cy - 13}" x2="${m + 10}" y2="${cy + 13}" class="lc${c ? ' on' : ''}"/>`;
       if (el.k === 'nc') s += `<line x1="${m - 14}" y1="${cy + 12}" x2="${m + 14}" y2="${cy - 12}" class="lc${c ? ' on' : ''}"/>`;
-      return s + T(m, y + 13, nm(el.a), 'lt' + (el.a[0] === '#' ? ' s' : '')); } };
+      return s + T(m, y + 13, nm(el.a), 'lt' + (el.a[0] === '#' ? ' s' : '')) + (SYM[el.a] ? T(m, y + CH - 5, SYM[el.a], 'lt s lsym') : '') + fTag(el.a, x + CW - 23, y + 4); } };
   };
   const ser = (list, key) => { const es = (list || []).map((el, i) => elem(el, key + '/' + i)); const w = es.reduce((s, e) => s + e.w, 0), h = Math.max(CH, ...es.map(e => e.h));
     return { w: Math.max(w, es.length ? 0 : 60), h, d: (x, y) => { let s = '', cx = x; if (!es.length) s += T(x + 30, y + CH / 2 - 8, '+', 'lt s'); for (const e of es) { s += e.d(cx, y); cx += e.w; } return s; } }; };
@@ -1602,11 +1656,12 @@ function ladSVG(lad, M, opt = {}) {
     if (['coil', 'ncoil', 'set', 'rst'].includes(o.k)) {
       const brkSR = (o.k === 'set' || o.k === 'rst') && ['mel', 'delta', 'omron'].includes(fam);
       d = (x, cy) => brkSR ? brk(x, cy, OW - 20, `${o.k === 'set' ? 'SET' : fam === 'omron' ? 'RSET' : 'RST'} ${a}`, c) : (T(x + OW / 2 - 10, cy - 20, a, 'lt b') + coilG(x + OW / 2 - 10, cy, c, o.k === 'set' ? 'S' : o.k === 'rst' ? 'R' : o.k === 'ncoil' ? '/' : '') + (fam === 'smart' && (o.k === 'set' || o.k === 'rst') ? T(x + OW / 2 - 10, cy + 28, '1', 'lt s') : '')) ;
+      const d0 = d; d = (x, cy) => d0(x, cy) + fTag(o.a, x + OW / 2 + 14, cy + 6) + (SYM[o.a] ? T(x + OW / 2 - 10, cy + 29, SYM[o.a], 'lt s lsym') : '');
       return { h, w: OW, d, startX: x => brkSR ? x : x + OW / 2 - 19, endX: x => brkSR ? x + OW - 20 : x + OW / 2 - 1 };
     }
     if (o.k === 'ton' || o.k === 'tof') {
       const f = o.k.toUpperCase();
-      if (tmrBig) { h = 104; d = (x, cy) => fam === 'tia' ? fb(x + 20, cy - 22, 110, 92, f, 'Time', [['IN'], ['PT', `T#${+t.toFixed(3)}S`]], [['Q'], ['ET', live ? '…' : 'T#0MS']], c, tiaInst('T', tn))
+      if (tmrBig) { h = 104; d = (x, cy) => fam === 'tia' ? fb(x + 20, cy - 22, 110, 92, f, 'Time', [['IN'], ['PT', `T#${+t.toFixed(3)}S`]], [['Q'], ['ET', live ? (TM[o.a] ? 'T#' + Math.round(TM[o.a].et) + 'MS' : '…') : 'T#0MS']], c, tiaInst('T', tn))
         : fam === 'iec' ? fb(x + 20, cy - 22, 110, 92, f, '', [['IN'], ['PT', `T#${+t.toFixed(3)}S`]], [['Q'], ['ET']], c, `${f}_${tn}`)
         : fam === 'smart' ? fb(x + 20, cy - 22, 110, 92, f, '100 ms', [['IN'], ['PT', String(Math.round(t * 10))]], [], c, a)
         : fb(x + 20, cy - 22, 110, 92, 'TIM', '', [['', ''], ['', '']], [], c) + T(x + 75, cy + 14, pad(tn, 3), 'lt') + T(x + 75, cy + 40, '#' + Math.round(t * 10), 'lt'); }
@@ -1630,6 +1685,7 @@ function ladSVG(lad, M, opt = {}) {
   for (const { r, ri, S, O } of rungs) {
     const H = Math.max(S.h, O.h) + 26, cy = y + CH / 2 + 18, ox = XR - O.w + 10, pw = live && st.psu, sc = live && map[ri + '/s'] && map[ri + '/s'].v;
     out += `<rect x="12" y="${y}" width="${W - 24}" height="${H}" class="lrung${sel === String(ri) ? ' lsel' : ''}" data-lp="${ri}"/>` + T(20, y + 11, (fam === 'tia' ? 'Network ' : 'Mạch ') + (ri + 1), 'lt s', 'start');
+    const tm = live && r.o && TM[r.o.a]; if (tm) out += T(XR - 8, y + 12, tm.k === 'CTU' ? `CV = ${tm.cv} / PV ${tm.pv}` : `ET = ${(tm.et / 1000).toFixed(1)} s / PT ${+(tm.pt / 1000).toFixed(2)} s`, 'lt s ltm', 'end');
     out += L(12, cy, 26, cy, pw) + S.d(26, y + 18) + L(26 + S.w, cy, O.startX(ox), cy, sc) + `<g data-lp="${ri}/o">${selR(ri + '/o', ox - 6, y + 16, O.w - 2, H - 20)}${O.d(ox, cy)}</g>` + L(O.endX(ox), cy, XR, cy);
     y += H + 4;
   }
@@ -2455,7 +2511,10 @@ def('plc', {
     e.push({ k: 'logic', fn: (r, now) => {
       const qs = () => [0, 1, 2, 3, 4, 5].map(i => !!(st.v && st.v['Q0.' + i])).join();
       if (!st.psu) { const had = st.v && Object.keys(st.v).length; st.v = {}; st.fb = {}; st.val = {}; st.ins = []; return !!had; }
-      const prog = plcProgOf(p); st.err = prog.err;
+      if (st.mode === 'stop') { const had = st.v && Object.keys(st.v).length; st.v = {}; st.ins = []; st.stopped = true; return !!had; }
+      if (st.stopped) { st.stopped = false; st.v = {}; st.fb = {}; st.val = {}; }
+      let prog = plcProgOf(p); st.err = null; st.editErr = null;
+      if (prog.err && st.good) { st.editErr = prog.err; prog = st.good; } else if (prog.err) st.err = prog.err; else st.good = prog;
       const c = r.potOf(p.id + ':1M'), ins = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = r.potOf(p.id + ':I0.' + i); return (a === 'D+' && c === 'D0') || (a === 'D0' && c === 'D+'); });
       const ais = [0, 1].map(i => { const an = r.anaOf(p.id + ':AI' + i); return an && an.u === 'mA' ? Math.max(0, Math.min(100, (an.v - 4) / 16 * 100)) : 0; });
       st.ins = ins; st.ais = ais; const before = qs();
@@ -2465,7 +2524,7 @@ def('plc', {
   draw: (p, v) => { const ins = v.plc ? v.plc.ins || [] : [], q = v.plc ? v.plc.v || {} : {};
     const M = modelOf(p);
     return box(520, 210, 'b-plc', 8) + `<rect x="0" y="40" width="520" height="6" fill="${M.color}"/>` + box(506, 26, 'b-shade', 3, 7, 8) + box(506, 26, 'b-shade', 3, 7, 176) + `<rect x="14" y="52" width="110" height="112" rx="6" class="b-dark"/>` + txt(69, 74, M.short, 'lcd big') + txt(69, 92, langName(p), 'pl-w') +
-      [['RUN', v.psu && !(v.plc && v.plc.err), 'led-on'], ['STOP', v.psu && v.plc && v.plc.err, 'led-out'], ['ERR', v.psu && v.plc && v.plc.err, 'led-err']].map(([l, on, c], i) => `<circle cx="28" cy="${110 + i * 18}" r="5" class="${on ? c : 'led-off'}"/>` + txt(56, 114 + i * 18, l, 'pl-w')).join('') +
+      [['RUN', v.psu && v.plc && !v.plc.err && v.plc.mode !== 'stop', 'led-on'], ['STOP', v.psu && v.plc && (v.plc.err || v.plc.mode === 'stop'), 'led-out'], ['ERR', v.psu && v.plc && v.plc.err, 'led-err']].map(([l, on, c], i) => `<circle cx="28" cy="${110 + i * 18}" r="5" class="${on ? c : 'led-off'}"/>` + txt(56, 114 + i * 18, l, 'pl-w')).join('') + (v.psu && v.plc && v.plc.force && Object.keys(v.plc.force).length ? `<circle cx="92" cy="110" r="5" fill="#ffc400"/>` + txt(106, 114, 'F', 'pl-w') : '') +
       `<rect x="136" y="52" width="370" height="112" rx="6" class="b-face"/>` + txt(150, 68, 'VÀO SỐ ' + M.in(0) + ' – ' + M.in(7), 'pl-s', 'start') +
       [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${150 + i * 40}" y="74" width="26" height="16" rx="3" class="${ins[i] ? 'io-in' : 'io-off'}"/>` + txt(163 + i * 40, 86, '' + i, ins[i] ? 'pl-w' : 'pl-s')).join('') +
       txt(150, 112, 'RA RƠ LE ' + M.out(0) + ' – ' + M.out(5), 'pl-s', 'start') + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${150 + i * 40}" y="120" width="26" height="16" rx="3" class="${q['Q0.' + i] ? 'io-out' : 'io-off'}"/>` + txt(163 + i * 40, 132, '' + i, q['Q0.' + i] ? 'pl-w' : 'pl-s')).join('') +
@@ -2791,7 +2850,7 @@ function wireRoles(proj) {
     if (pot === 'D0') { out[w.id] = 'dc0'; continue; }
     if (pot === 'X1') { out[w.id] = 'cAC'; continue; }
     if (pot === 'X0') { out[w.id] = 'cN'; continue; }
-    const ph = { L1: 1, L2: 2, L3: 3, G1: 1, G2: 2, G3: 3 }[pot];
+    const ph = { L1: 1, L2: 2, L3: 3, G1: 1, G2: 2, G3: 3, H1: 1, H2: 2, H3: 3, J1: 1, J2: 2, J3: 3 }[pot];
     if (!ph && pot !== 'N') continue;
     const ks = ends.map(kindOf), ctrl = proj.mode !== 'dom' && (ks.includes('C') || (!ks.includes('P') && netC.has(n)));
     out[w.id] = pot === 'N' ? (ctrl ? 'cN' : 'N') : ctrl ? 'cAC' : 'L' + ph;
@@ -2861,6 +2920,233 @@ function robotDraw(p, st, v) {
     `<rect x="6" y="262" width="428" height="30" rx="4" class="b-shade"/>` +
     txt(220, 278, st.warn ? st.warn.slice(0, 64) : st.x === undefined ? 'Van Y1 ra X · Y2 hạ Z · Y3 kẹp · cảm biến a0 a1 b0 b1 P' : `Đã gắp ${st.cnt || 0} phôi${st.drop ? ' · rơi ' + st.drop : ''}${st.act ? ' · ĐÃ TẮT CẤP PHÔI' : ''}`, st.warn ? 'pl-r' : 'pl-s') + tagLbl(p, 444, 150);
 }
+
+/* ===================== TRẠM 2 BĂNG TẢI + XI LANH ĐẨY HÀNG ===================== */
+const PL_T = [['+24V', '+24V'], ['0V', '0V'], ['B1', 'B1'], ['B2', 'B2'], ['B3', 'B3'], ['M1', 'M1'], ['M2', 'M2'], ['Y1', 'Y1']];
+def('phanloai', {
+  name: 'Trạm 2 băng tải + xi lanh đẩy hàng (24 V DC)', short: 'Trạm băng tải', cats: ['ind'], w: 440, h: 290, prefix: 'BT', interact: 'toggle',
+  terms: PL_T.map(([k, l], i) => [k, 0, 30 + i * 24, 'l', l]),
+  el: (p, S) => {
+    const st = T(S, p.tag), s = st.sens || {};
+    const e = [{ k: 'pwr', a: '+24V', b: '0V', tag: p.tag, v: '24DC', w: 3 },
+      { k: 'coil', a: 'M1', b: '0V', tag: p.tag + '.M1', v: '24DC' }, { k: 'coil', a: 'M2', b: '0V', tag: p.tag + '.M2', v: '24DC' }, { k: 'coil', a: 'Y1', b: '0V', tag: p.tag + '.Y1', v: '24DC' }];
+    if (st.psu !== false) for (const k of ['B1', 'B2']) if (s[k]) e.push({ k: 'link', a: '+24V', b: k });
+    if (s.B3) e.push({ k: 'link', a: '+24V', b: 'B3' });
+    e.push({ k: 'logic', fn: (r, now) => plLogic(p, st, S, now) });
+    return e; },
+  draw: (p, v) => plDraw(p, v.st || {}, v),
+  info: 'Mô hình trạm chuyển hàng: băng tải 1 (động cơ M1) đưa thùng tới cuối băng; xi lanh khí nén (van 5/2 một đầu điện Y1, lò xo hồi) đẩy thùng sang băng tải 2 (động cơ M2) để đưa ra thùng chứa. Cảm biến quang B1 báo có thùng ở cuối băng 1, cảm biến quang B2 báo có thùng ở đầu băng 2 (vùng nhận hàng), cảm biến từ B3 báo xi lanh đã đẩy ra hết hành trình. Động cơ băng tải và van dùng 24 V DC, nối giữa chân M1/M2/Y1 và 0V. Cảm biến kiểu PNP: khi tác động chân ra lên +24 V. Chạm trạm khi đang chạy để bật/tắt cấp hàng.'
+});
+function plLogic(p, st, S, now) {
+  const dt = st.lt === undefined ? 0 : Math.min(0.2, Math.max(0, (now - st.lt) / 1000)); st.lt = now;
+  if (st.b1 === undefined) Object.assign(st, { b1: [{ x: 0.55, bp: 0 }], b2: [], c: 0, cnt: 0, feedT: 1.5, o1: 0, o2: 0, warn: '' });
+  const c = k => !!(S[p.tag + '.' + k] || {}).coil, m1 = c('M1'), m2 = c('M2'), y1 = c('Y1'), G = 0.16, G2 = 0.2;
+  st.c = y1 ? Math.min(1, st.c + dt / 0.6) : Math.max(0, st.c - dt / 0.45);
+  if (m1) st.o1 = (st.o1 + dt * 55) % 18; if (m2) st.o2 = (st.o2 + dt * 64) % 18;
+  // băng 1
+  st.b1.sort((a, b) => b.x - a.x);
+  let lim = st.c > 0.25 ? 0.86 : 1;
+  for (const b of st.b1) {
+    if (b.bp > 0) { if (b.bp < 0.5) lim = b.x - G; continue; }
+    const x0 = b.x; if (m1) b.x = Math.min(lim, b.x + 0.2 * dt); else b.x = Math.min(b.x, Math.max(lim, x0));
+    if (m1 && st.c > 0.25 && x0 >= 0.85 && b.x >= 0.85) st.warn = 'Băng 1 chạy khi xi lanh đang đẩy: thùng bị chặn ở cuối băng.';
+    lim = b.x - G;
+  }
+  // xi lanh đẩy thùng ở cuối băng 1
+  const fr = st.b1.find(b => b.x >= 0.9);
+  if (fr && st.c > 0.02) fr.bp = Math.max(fr.bp, st.c);
+  for (const b of st.b1.slice()) {
+    if (!b.bp) continue;
+    const done = b.bp >= 0.97 || (st.c < b.bp - 0.05 && b.bp > 0.5);
+    if (done) { if (st.b2.some(q => q.q < G2)) st.warn = 'Đẩy thùng khi đầu băng 2 còn thùng: hai thùng va nhau!'; st.b1.splice(st.b1.indexOf(b), 1); st.b2.push({ q: 0 }); }
+    else if (st.c < b.bp - 0.05) b.bp = 0;
+  }
+  // băng 2
+  st.b2.sort((a, b) => b.q - a.q); let lim2 = 1.3;
+  for (const b of st.b2) { if (m2) b.q = Math.min(lim2, b.q + 0.28 * dt); lim2 = b.q - G2; }
+  const out = st.b2.filter(b => b.q >= 1); if (out.length) { st.cnt += out.length; st.b2 = st.b2.filter(b => b.q < 1); }
+  // cấp hàng
+  if (!st.act) { st.feedT -= dt; if (st.feedT <= 0 && st.b1.length < 5 && !st.b1.some(b => b.x < G)) { st.b1.push({ x: 0, bp: 0 }); st.feedT = 3.2; } }
+  if (st.warn && st.warn !== st.wl) { st.wl = st.warn; st.wt = now; } if (st.warn && now - st.wt > 5000) st.warn = st.wl = '';
+  const sens = { B1: st.b1.some(b => b.x >= 0.96 && b.bp < 0.45), B2: st.b2.some(b => b.q < 0.17), B3: st.c > 0.97 };
+  const was = JSON.stringify(st.sens || {}); st.sens = sens;
+  return was !== JSON.stringify(sens);
+}
+function plDraw(p, st, v) {
+  const s = st.sens || {}, cc = st.c || 0, coil = k => !!(v.z && v.z(k).coil), init = st.b1 === undefined;
+  const b1 = init ? [{ x: 0.55, bp: 0 }] : st.b1, b2 = init ? [] : st.b2;
+  const led = (x0, y0, on, l, cls = 'led-on') => `<circle cx="${x0}" cy="${y0}" r="5" class="${on ? cls : 'led-off'}"/>` + txt(x0 + 9, y0 + 4, l, 'pl-s', 'start');
+  const box2 = (bx, by) => `<rect x="${bx - 13}" y="${by - 13}" width="26" height="26" rx="3" class="rb-box"/><path d="M${bx - 13} ${by - 4}H${bx + 13}" class="sl thin"/>`;
+  const belt = (x1, x2, y, off, dir) => { let s = `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="38" rx="5" class="b-dark"/>`;
+    for (let x = x1 + 6 + ((dir > 0 ? off : 18 - off) % 18); x < x2 - 4; x += 18) s += `<path d="M${x} ${y + 4}v30" class="pl-belt"/>`;
+    return s + `<circle cx="${x1 + 6}" cy="${y + 19}" r="5" class="b-metal"/><circle cx="${x2 - 6}" cy="${y + 19}" r="5" class="b-metal"/>`; };
+  const mot = (x, y, on, l) => `<rect x="${x}" y="${y}" width="20" height="24" rx="4" class="b-metal"/><circle cx="${x + 10}" cy="${y + 12}" r="6" class="${on ? 'led-out' : 'b-dark'}"/>` + txt(x + 10, y + 36, l, 'pl-s');
+  const ry = 48 + cc * 60;
+  return box(440, 290, 'b-light', 10) + txt(14, 18, 'TRẠM CHUYỂN HÀNG · 2 BĂNG TẢI + XI LANH', 'pl-s', 'start') +
+    // cấp hàng, thùng chứa
+    `<rect x="70" y="40" width="44" height="16" rx="3" class="b-shade"/>` + txt(92, 36, 'CẤP HÀNG', 'pl-s') +
+    `<rect x="72" y="118" width="40" height="50" rx="4" class="b-shade"/>` + txt(92, 182, `THÙNG · ${st.cnt || 0}`, 'pl-s') +
+    belt(70, 372, 62, st.o1 || 0, 1) + belt(118, 372, 122, st.o2 || 0, -1) +
+    txt(240, 112, 'BĂNG 1 →', 'pl-s') + txt(240, 174, '← BĂNG 2', 'pl-s') +
+    mot(46, 69, coil('M1'), 'M1') + mot(380, 129, coil('M2'), 'M2') +
+    b1.map(b => box2(92 + 252 * b.x, 81 + 60 * (b.bp || 0))).join('') + b2.map(b => box2(344 - 214 * Math.min(1, b.q), 141)).join('') +
+    // xi lanh đẩy (thẳng đứng, đẩy xuống)
+    `<rect x="331" y="20" width="26" height="28" rx="3" class="b-metal"/><rect x="341" y="48" width="6" height="${ry - 48}" class="b-metal"/><rect x="322" y="${ry}" width="44" height="7" rx="2" class="b-dark"/>` +
+    `<circle cx="364" cy="42" r="4" class="${s.B3 ? 'led-on' : 'led-off'}"/>` + txt(392, 30, coil('Y1') ? 'Y1 ĐẨY' : 'Y1', coil('Y1') ? 'pl-o' : 'pl-s') +
+    // cảm biến quang B1 (cuối băng 1), B2 (đầu băng 2)
+    `<rect x="376" y="72" width="16" height="18" rx="3" class="b-face"/><circle cx="384" cy="81" r="4" class="${s.B1 ? 'led-on' : 'led-off'}"/>` + (s.B1 ? `<path d="M376 81H330" class="pl-beam"/>` : '') + txt(408, 86, 'B1', 'pl-s') +
+    `<rect x="335" y="168" width="18" height="14" rx="3" class="b-face"/><circle cx="344" cy="175" r="4" class="${s.B2 ? 'led-on' : 'led-off'}"/>` + (s.B2 ? `<path d="M344 168V130" class="pl-beam"/>` : '') + txt(366, 180, 'B2', 'pl-s') +
+    // bảng đèn
+    `<rect x="60" y="196" width="372" height="40" rx="5" class="b-face"/>` +
+    [['M1 băng 1', coil('M1')], ['M2 băng 2', coil('M2')], ['Y1 xi lanh', coil('Y1')]].map(([l, on], i) => led(72 + i * 74, 216, on, l, 'led-out')).join('') +
+    [['B1', s.B1], ['B2', s.B2], ['B3', s.B3]].map(([l, on], i) => led(300 + i * 42, 216, on, l)).join('') +
+    `<rect x="6" y="250" width="428" height="32" rx="4" class="b-shade"/>` +
+    txt(220, 270, st.warn ? st.warn.slice(0, 66) : init ? 'M1 băng 1 · M2 băng 2 · Y1 xi lanh · B1 B2 quang · B3 xi lanh ra' : `Đã chuyển ${st.cnt || 0} thùng${st.act ? ' · ĐÃ TẮT CẤP HÀNG' : ''}`, st.warn ? 'pl-r' : 'pl-s') + tagLbl(p, 444, 150);
+}
+
+/* ===================== TRUNG THẾ 22 kV / 6 kV · TỦ HẠ THẾ ===================== */
+const MV_LV = [{ v: '22000', l: '22 kV (tủ 24 kV)' }, { v: '6000', l: '6 kV (tủ 7,2 kV)' }];
+const mvLed = (x, y, on, cls = 'led-on') => `<circle cx="${x}" cy="${y}" r="5" class="${on ? cls : 'led-off'}"/>`;
+const mvKV = v => v === 22000 ? '22 kV' : v === 6000 ? '6 kV' : '';
+
+def('luoi22', {
+  name: 'Lưới điện trung thế 22 kV (3 pha)', short: 'Lưới 22 kV', cats: ['ind'], w: 220, h: 74, prefix: 'X',
+  terms: [['A', 30, 74, 'b'], ['B', 80, 74, 'b'], ['C', 130, 74, 'b'], ['E', 190, 74, 'b', 'Đất']],
+  el: () => [{ k: 'src', t: 'A', pot: 'H1' }, { k: 'src', t: 'B', pot: 'H2' }, { k: 'src', t: 'C', pot: 'H3' }, { k: 'src', t: 'E', pot: 'N', pe: 1 }],
+  draw: (p, v) => box(220, 74, 'b-dark', 8) + `<rect x="10" y="10" width="62" height="22" rx="4" class="b-screen"/>` + txt(41, 26, v.powered ? '22 kV' : '— — —', 'lcd') +
+    txt(150, 25, 'LƯỚI TRUNG THẾ', 'pl-w') + `<path d="M84 16l-8 12h7l-5 10 12-15h-7l5-7z" fill="#ffc400"/>` +
+    [['#e8b400', 30], ['#2a9d4a', 80], ['#d6332b', 130], ['#3aa845', 190]].map(([c, x]) => `<rect x="${x - 14}" y="44" width="28" height="8" rx="2" fill="${c}"/>`).join('') + tagLbl(p, 224, 40),
+  info: 'Nguồn lưới phân phối trung thế 22 kV, 3 pha 3 dây (A, B, C) và cực nối đất E. Điện áp dây 22 kV, điện áp pha so với đất khoảng 12,7 kV. Ở Việt Nam pha A vàng, B xanh lá, C đỏ. Mọi thiết bị hạ thế nối thẳng vào đây sẽ cháy; phải qua máy biến áp.'
+});
+
+def('fco', {
+  name: 'Cầu chì tự rơi FCO 24 kV (bộ 3 pha)', short: 'FCO 22 kV', cats: ['ind'], w: 150, h: 150, prefix: 'FCO', brk: 1, interact: 'breaker',
+  terms: [['A', 30, 0, 't'], ['B', 75, 0, 't'], ['C', 120, 0, 't'], ['A2', 30, 150, 'b', 'A'], ['B2', 75, 150, 'b', 'B'], ['C2', 120, 150, 'b', 'C']],
+  el: (p, S) => T(S, p.tag).on ? [['A', 'A2'], ['B', 'B2'], ['C', 'C2']].map(([a, b]) => ({ k: 'link', a, b, brk: p.tag })) : [],
+  draw: (p, v) => box(150, 150, 'b-light', 6) + [30, 75, 120].map(x => `<rect x="${x - 9}" y="10" width="18" height="12" rx="2" class="b-metal"/><rect x="${x - 9}" y="128" width="18" height="12" rx="2" class="b-metal"/>` +
+      (v.on ? `<rect x="${x - 6}" y="26" width="12" height="96" rx="5" class="b-shade"/><rect x="${x - 6}" y="64" width="12" height="20" class="b-dark"/>`
+        : `<g transform="rotate(32 ${x} 122)"><rect x="${x - 6}" y="26" width="12" height="96" rx="5" class="b-shade"/></g>`)).join('') +
+    txt(75, 146, v.tripped ? 'CHÌ ĐỨT – ỐNG RƠI' : v.on ? '' : 'ĐÃ MỞ', v.tripped ? 'pl-r' : 'pl-s') + tagLbl(p, 154, 75),
+  info: 'Cầu chì tự rơi (Fuse Cut Out) lắp ở đầu trạm biến áp 22 kV: khi ngắn mạch dây chì đứt, ống chì rơi xuống tạo khoảng hở nhìn thấy được. Thợ điện dùng sào cách điện để kéo ống chì ra (cắt điện) hoặc đóng lên. Chỉ được thao tác FCO khi phía hạ thế đã cắt tải (cắt ACB trước). Trong app: chạm FCO để mở/đóng; sau sự cố chạm để thay dây chì mới.'
+});
+
+def('lavan', {
+  name: 'Chống sét van LA 18 kV (bộ 3 pha)', short: 'Chống sét LA', cats: ['ind'], w: 150, h: 120, prefix: 'LA',
+  terms: [['A', 30, 0, 't'], ['B', 75, 0, 't'], ['C', 120, 0, 't'], ['E', 75, 120, 'b', 'Đất']],
+  el: () => [],
+  draw: (p, v) => box(150, 120, 'b-light', 6) + [30, 75, 120].map(x => `<rect x="${x - 8}" y="12" width="16" height="62" rx="4" class="b-dark"/>` + [0, 1, 2, 3, 4].map(i => `<rect x="${x - 12}" y="${18 + i * 11}" width="24" height="5" rx="2" class="b-base"/>`).join('') + `<path d="M${x} 74V92" class="sl"/>`).join('') +
+    `<path d="M30 92H120M75 92V108M65 108h20M69 112h12M73 116h4" class="sl"/>` + tagLbl(p, 154, 60),
+  info: 'Chống sét van đặt song song giữa mỗi pha và đất, ngay đầu vào trạm hoặc máy biến áp. Ở điện áp làm việc bình thường nó như cách điện (không có dòng); khi có sét lan truyền trên đường dây, điện trở giảm mạnh để xả xung sét xuống đất, bảo vệ máy biến áp. Dây nối đất phải ngắn, thẳng và nối vào hệ thống tiếp địa của trạm.'
+});
+
+/* ---------- Tủ máy cắt trung thế: dao cách ly + máy cắt chân không + dao tiếp địa ---------- */
+const TT_Z = [['ds', 40, 92, 120, 132], ['cb', 40, 140, 120, 196], ['es', 120, 206, 190, 252], ['cbI', 128, 98, 164, 122], ['cbO', 128, 126, 164, 150], ['rst', 128, 154, 164, 176]];
+def('tutt', {
+  name: 'Tủ máy cắt trung thế (dao cách ly + VCB + tiếp địa)', short: 'Tủ máy cắt TT', cats: ['ind'], w: 200, h: 330, prefix: 'Q', brk: 1,
+  terms: [['A', 50, 0, 't'], ['B', 100, 0, 't'], ['C', 150, 0, 't'], ['A2', 50, 330, 'b', 'A'], ['B2', 100, 330, 'b', 'B'], ['C2', 150, 330, 'b', 'C'], ['E', 200, 300, 'r', 'Đất']],
+  props: [{ k: 'lv', l: 'Cấp điện áp', o: MV_LV, d: '22000' }, { k: 'lk', l: 'Khóa liên động', o: [{ v: 'on', l: 'Có (như tủ thật)' }, { v: 'off', l: 'Tắt – để thử thao tác sai' }], d: 'on' },
+    { k: 'ds0', l: 'Dao cách ly lúc bắt đầu', o: [{ v: '', l: 'Mở' }, { v: '1', l: 'Đóng' }], d: '' }, { k: 'cb0', l: 'Máy cắt lúc bắt đầu', o: [{ v: '', l: 'Cắt' }, { v: '1', l: 'Đóng' }], d: '' }],
+  el: (p, S) => {
+    const st = T(S, p.tag), lv = +p.lv || 22000; if (st.ds === undefined) { st.ds = !!p.ds0; st.cb = !!p.cb0; st.es = false; }
+    const e = [];
+    if (st.ds && st.cb && st.on) for (const [a, b] of [['A', 'A2'], ['B', 'B2'], ['C', 'C2']]) e.push({ k: 'link', a, b, brk: p.tag });
+    if (st.es) for (const a of ['A2', 'B2', 'C2']) e.push({ k: 'link', a, b: 'E' });
+    e.push({ k: 'logic', fn: r => { const g = t => { const x = r.potOf(p.id + ':' + t); return x && x in MVP ? MVP[x][0] : x && x !== 'N' ? -1 : 0; };
+      const vb = ['A', 'B', 'C'].map(g), vc = ['A2', 'B2', 'C2'].map(g), was = JSON.stringify([st.vb, st.vc]); st.vb = vb; st.vc = vc; st.lvW = vb.concat(vc).some(x => x && x !== lv);
+      return false && was; } });
+    return e; },
+  draw: (p, v) => ttDraw(p, v.st || {}, v),
+  ops: (p, st) => [['ds', st.ds ? 'Mở dao cách ly' : 'Đóng dao cách ly'], ['cb', (st.cb && st.on) ? 'CẮT máy cắt (O)' : 'ĐÓNG máy cắt (I)', (st.cb && st.on) ? 'f0b' : 'f1b'], ['es', st.es ? 'Mở dao tiếp địa' : 'Đóng dao tiếp địa'], ['rst', 'Reset rơ le bảo vệ']],
+  op: (p, k, st) => ttOp(p, k, st),
+  tapz: TT_Z,
+  info: 'Tủ máy cắt trung thế (kiểu tủ hợp bộ trong nhà) gồm: dao cách ly (DS) tạo khoảng hở cách ly với thanh cái, máy cắt chân không (VCB) đóng cắt dòng tải và cắt ngắn mạch nhờ rơ le bảo vệ quá dòng 50/51, chạm đất 50N/51N, dao tiếp địa (ES) nối cáp ra xuống đất khi sửa chữa, và đèn báo có điện VDS ở phía cáp. Trình tự đóng điện: mở tiếp địa → đóng dao cách ly → đóng máy cắt. Trình tự cắt điện: cắt máy cắt → mở dao cách ly → kiểm tra đèn VDS tắt → đóng tiếp địa. Khóa liên động không cho thao tác dao cách ly khi máy cắt đang đóng, không cho đóng máy cắt khi tiếp địa đang đóng. Chạm trực tiếp vào ký hiệu trên mặt tủ hoặc dùng các nút trong bảng thông tin.'
+});
+function ttOp(p, k, st) {
+  if (!st.tripped && st.on === false) st.on = true;
+  const lk = p.lk !== 'off', closed = st.cb && st.on, live = a => (a || []).some(x => x);
+  if (k === 'rst') { if (!st.tripped) return { msg: 'Rơ le bảo vệ đang bình thường, không cần reset.' }; st.tripped = false; st.on = true; st.cb = false; p.on = true; return { msg: 'Đã reset rơ le. Tìm và xử lý nguyên nhân sự cố trước khi đóng lại máy cắt.' }; }
+  if (k === 'cbO') k = closed ? 'cb' : 'none'; else if (k === 'cbI') k = closed ? 'none' : 'cb';
+  if (k === 'none') return { msg: closed ? 'Máy cắt đang đóng.' : 'Máy cắt đang cắt.' };
+  if (k === 'cb') {
+    if (closed) { st.cb = false; return { msg: `${p.tag}: đã CẮT máy cắt.` }; }
+    if (st.tripped) return { warn: `${p.tag}: rơ le bảo vệ đã tác động (TRIP) – phải Reset rơ le trước khi đóng lại.` };
+    if (st.es) { if (lk) return { warn: `Khóa liên động: dao tiếp địa ${p.tag} đang đóng, không đóng được máy cắt.` }; st.cb = true; return { warn: 'Đóng máy cắt khi tiếp địa đang đóng: ngắn mạch xuống đất!' }; }
+    st.cb = true; return { msg: `${p.tag}: đã ĐÓNG máy cắt${st.ds ? '' : ' (dao cách ly đang mở nên chưa cấp điện ra – vị trí thử nghiệm)'}.` };
+  }
+  if (k === 'ds') {
+    if (closed) { if (lk) return { warn: `Khóa liên động: phải CẮT máy cắt ${p.tag} trước. Dao cách ly không được đóng cắt khi có dòng điện.` };
+      if (live(st.vb)) { st.ds = !st.ds; return { burn: true, warn: `${p.tag}: thao tác dao cách ly khi máy cắt đang đóng → HỒ QUANG điện, tủ hư hỏng! Ngoài thực tế cực kỳ nguy hiểm cho người thao tác.` }; } }
+    if (!st.ds && st.es) { if (lk) return { warn: `Khóa liên động: phải mở dao tiếp địa ${p.tag} trước khi đóng dao cách ly.` }; }
+    st.ds = !st.ds; return { msg: `${p.tag}: dao cách ly đã ${st.ds ? 'ĐÓNG' : 'MỞ'}.` };
+  }
+  if (k === 'es') {
+    if (!st.es && st.ds && lk) return { warn: `Khóa liên động: phải mở dao cách ly ${p.tag} trước khi đóng tiếp địa.` };
+    st.es = !st.es;
+    if (st.es && live(st.vc)) return { warn: `${p.tag}: đóng tiếp địa vào cáp đang CÓ ĐIỆN (đèn VDS đang sáng)! Luôn kiểm tra không điện trước khi tiếp địa.` };
+    return { msg: `${p.tag}: dao tiếp địa đã ${st.es ? 'ĐÓNG – cáp ra đã được nối đất, an toàn để làm việc' : 'MỞ'}.` };
+  }
+}
+function ttDraw(p, st, v) {
+  const lv = +p.lv || 22000, closed = st.cb && st.on !== false, init = st.ds === undefined, ds = init ? !!p.ds0 : st.ds, cb = init ? !!p.cb0 : closed, es = !!st.es;
+  const vb = st.vb || [0, 0, 0], vc = st.vc || [0, 0, 0], busOn = vb.some(x => x > 0), kv = vb.every(x => x === lv) ? (lv / 1000).toFixed(1) + ' kV' : busOn ? 'LỆCH PHA' : '0.0 kV';
+  const col = on => on ? '#d6332b' : '#1c9e4a', W = (x, y, on) => `stroke="${col(on)}"`;
+  const live = cb && ds && busOn;
+  return box(200, 330, 'b-face', 6) + `<rect x="0" y="0" width="200" height="22" rx="6" class="b-tbox"/>` + txt(100, 15, 'TỦ MÁY CẮT ' + (lv === 22000 ? '24' : '7,2') + ' kV', 'pl-w') +
+    // màn rơ le
+    `<rect x="10" y="30" width="180" height="50" rx="4" class="b-screen"/>` + txt(18, 46, 'Thanh cái: ' + kv, 'lcd', 'start') +
+    txt(18, 62, st.tripped ? 'TRIP 50/51 – QUÁ DÒNG' : st.lvW ? 'SAI CẤP ĐIỆN ÁP!' : live ? 'ĐANG CẤP ĐIỆN' : cb ? 'MÁY CẮT ĐÓNG' : 'SẴN SÀNG', st.tripped || st.lvW ? 'lcd err' : 'lcd', 'start') +
+    txt(18, 75, `${p.lk === 'off' ? 'KHÓA LĐ: TẮT' : 'Khóa liên động'}`, 'lcd', 'start') + mvLed(176, 44, busOn) + mvLed(176, 64, st.tripped, 'led-err') +
+    // sơ đồ một sợi (mimic): xanh = mở, đỏ = đóng
+    `<path d="M80 86V98" stroke-width="4" ${W(0, 0, busOn)}/>` +
+    (ds ? `<path d="M80 98V128" stroke-width="4" ${W(0, 0, 1)}/>` : `<path d="M80 98L100 124" stroke-width="4" ${W(0, 0, 0)}/>`) + `<circle cx="80" cy="98" r="3" fill="#333"/>` + txt(60, 116, 'DS', 'pl-s', 'end') +
+    `<path d="M80 128V146" stroke-width="4" stroke="#555"/><rect x="62" y="146" width="36" height="36" rx="3" fill="${col(cb)}" stroke="#333"/>` + txt(80, 169, cb ? 'I' : 'O', 'pl-w') + txt(56, 168, 'VCB', 'pl-s', 'end') +
+    `<path d="M80 182V290" stroke-width="4" stroke="#555"/><path d="M80 224H130" stroke-width="3" stroke="#555"/>` +
+    (es ? `<path d="M130 224V246" stroke-width="4" ${W(0, 0, 1)}/>` : `<path d="M130 224L148 244" stroke-width="4" ${W(0, 0, 0)}/>`) + `<path d="M118 248h24M122 253h16M126 258h8" stroke="#333" stroke-width="2"/>` + txt(152, 236, 'ES', 'pl-s', 'start') +
+    // nút đóng / cắt / reset
+    `<rect x="128" y="98" width="36" height="24" rx="4" fill="#d6332b"/>` + txt(146, 115, 'I', 'pl-w') + `<rect x="128" y="126" width="36" height="24" rx="4" fill="#1c9e4a"/>` + txt(146, 143, 'O', 'pl-w') +
+    `<rect x="128" y="154" width="36" height="22" rx="4" class="b-dark"/>` + txt(146, 169, 'RST', 'pl-w') +
+    // VDS phía cáp
+    `<rect x="10" y="266" width="62" height="28" rx="4" class="b-dark"/>` + vc.map((x, i) => mvLed(22 + i * 19, 280, x !== 0, 'led-out')).join('') + txt(41, 304, 'VDS cáp', 'pl-s') +
+    txt(100, 318, cb && ds ? '' : ds ? '' : 'Cách ly', 'pl-s') + (v.burnt ? burntMark(100, 160) : '') + tagLbl(p, 204, 160);
+}
+
+def('mba', {
+  name: 'Máy biến áp phân phối 3 pha (dầu)', short: 'Máy biến áp', cats: ['ind'], w: 190, h: 200, prefix: 'T',
+  terms: p => p.ty === '22/6.3' ? [['A', 45, 0, 't'], ['B', 95, 0, 't'], ['C', 145, 0, 't'], ['a', 45, 200, 'b'], ['b', 95, 200, 'b'], ['c', 145, 200, 'b'], ['E', 190, 170, 'r', 'Vỏ']]
+    : [['A', 45, 0, 't'], ['B', 95, 0, 't'], ['C', 145, 0, 't'], ['a', 30, 200, 'b'], ['b', 72, 200, 'b'], ['c', 114, 200, 'b'], ['n', 156, 200, 'b'], ['E', 190, 170, 'r', 'Vỏ']],
+  props: [{ k: 'ty', l: 'Loại', o: [{ v: '22/0.4', l: '22 / 0,4 kV (Dyn11)' }, { v: '22/6.3', l: '22 / 6,3 kV (Dd0)' }, { v: '6/0.4', l: '6 / 0,4 kV (Dyn11)' }], d: '22/0.4' }, { k: 'kva', l: 'Công suất (kVA)', num: 1, d: 1000 }],
+  el: (p, S) => { const st = T(S, p.tag), ty = p.ty || '22/0.4', pri = ty[0] === '6' ? 6000 : 22000, sec = ty === '22/6.3' ? ['J1', 'J2', 'J3'] : ['L1', 'L2', 'L3'];
+    const e = [{ k: 'pwr3', t: ['A', 'B', 'C'], tag: p.tag, mv: pri }];
+    if (st.psu) { ['a', 'b', 'c'].forEach((t, i) => e.push({ k: 'src', t, pot: sec[i] })); if (ty !== '22/6.3') e.push({ k: 'src', t: 'n', pot: 'N' }); }
+    return e; },
+  draw: (p, v) => { const ty = p.ty || '22/0.4', hv = ty === '22/6.3' ? [45, 95, 145] : [30, 72, 114, 156];
+    return `<rect x="14" y="30" width="162" height="140" rx="8" fill="#7d8b8c" stroke="#4b5657"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${22 + i * 19}" y="40" width="9" height="120" rx="2" fill="#94a3a4" stroke="#5f6c6d"/>`).join('') +
+      [45, 95, 145].map(x => `<rect x="${x - 7}" y="6" width="14" height="26" rx="4" fill="#c9a77a" stroke="#7a5d36"/>` + [0, 1, 2].map(i => `<rect x="${x - 10}" y="${10 + i * 7}" width="20" height="4" rx="2" fill="#b38f5e"/>`).join('')).join('') +
+      hv.map(x => `<rect x="${x - 6}" y="170" width="12" height="22" rx="3" fill="#c9a77a" stroke="#7a5d36"/>`).join('') +
+      `<rect x="44" y="88" width="102" height="48" rx="4" class="b-face"/>` + txt(95, 104, ty.replace('.', ',') + ' kV', 'pl') + txt(95, 118, (+p.kva || 1000) + ' kVA · ' + (ty === '22/6.3' ? 'Dd0' : 'Dyn11'), 'pl-s') +
+      mvLed(95, 128, v.psu) + tagLbl(p, 194, 100); },
+  info: 'Máy biến áp phân phối 3 pha ngâm dầu. Loại 22/0,4 kV (tổ đấu Dyn11) hạ áp lưới 22 kV xuống 380/220 V, có trung tính n nối đất làm dây N cho tủ hạ thế. Loại 22/6,3 kV cấp cho thanh cái 6 kV nuôi động cơ trung thế (bơm, quạt, máy nén lớn). Loại 6/0,4 kV lấy điện từ thanh cái 6 kV. Phía cao áp phải có thiết bị đóng cắt và bảo vệ (FCO hoặc tủ máy cắt), vỏ máy (E) phải nối đất.'
+});
+
+def('dctt', {
+  name: 'Động cơ trung thế 6 kV (bơm, quạt, máy nén lớn)', short: 'Động cơ 6 kV', cats: ['ind'], w: 190, h: 190, prefix: 'M',
+  terms: [['U', 45, 0, 't'], ['V', 85, 0, 't'], ['W', 125, 0, 't'], ['PE', 168, 0, 't']],
+  props: [{ k: 'kw', l: 'Công suất (kW)', num: 1, d: 400 }],
+  el: p => [{ k: 'motor3', kw: +p.kw || 400, mv: 6000 }],
+  draw: (p, v) => `<rect x="24" y="-12" width="150" height="34" rx="6" fill="#8a2f2a" stroke="#5c1d19"/>` + txt(99, 12, 'HỘP CỰC 6 kV', 'pl-w') + motorDraw(p, v, 190, 190, 92, 92, motorStatus(v.motor)) + txt(92, 182, (+p.kw || 400) + ' kW · 6 kV', 'pl-s') + tagLbl(p, 6, 186) + (v.burnt ? burntMark(92, 95) : ''),
+  info: 'Động cơ không đồng bộ trung thế 6 kV, công suất vài trăm kW đến vài MW, dùng cho bơm nước thô, quạt lò, máy nén khí lớn. Dùng điện áp cao để dòng điện nhỏ lại (500 kW ở 6 kV chỉ khoảng 55 A, ở 380 V lên tới gần 900 A). Cấp qua tủ máy cắt 7,2 kV có rơ le bảo vệ động cơ. Cấp điện 380 V thì không chạy.'
+});
+
+def('acb', {
+  name: 'Máy cắt không khí ACB 3P (tủ hạ thế tổng)', short: 'ACB 3P', cats: ['ind'], w: 150, h: 180, prefix: 'Q', brk: 1, interact: 'breaker',
+  terms: [['1', 30, 0, 't'], ['3', 75, 0, 't'], ['5', 120, 0, 't'], ['2', 30, 180, 'b'], ['4', 75, 180, 'b'], ['6', 120, 180, 'b']],
+  props: [{ k: 'ia', l: 'Dòng định mức (A)', num: 1, d: 1600 }],
+  el: (p, S) => T(S, p.tag).on ? [{ k: 'link', a: '1', b: '2', brk: p.tag }, { k: 'link', a: '3', b: '4', brk: p.tag }, { k: 'link', a: '5', b: '6', brk: p.tag }] : [],
+  draw: (p, v) => box(150, 180, 'b-dark', 6) + `<rect x="14" y="18" width="122" height="144" rx="4" class="b-base"/>` + `<rect x="28" y="30" width="94" height="30" rx="3" class="b-screen"/>` + txt(75, 50, v.tripped ? 'TRIP' : (+p.ia || 1600) + ' A', v.tripped ? 'lcd err' : 'lcd') +
+    `<rect x="28" y="70" width="40" height="24" rx="3" fill="#1c9e4a"/>` + txt(48, 86, 'OFF', 'pl-w') + `<rect x="82" y="70" width="40" height="24" rx="3" fill="#d6332b"/>` + txt(102, 86, 'ON', 'pl-w') +
+    `<rect x="40" y="104" width="70" height="22" rx="3" fill="${v.on ? '#d6332b' : '#1c9e4a'}"/>` + txt(75, 119, v.on ? 'I · ĐÓNG' : 'O · CẮT', 'pl-w') + txt(75, 148, 'ACB', 'pl-w') + tagLbl(p, 154, 90),
+  info: 'Máy cắt không khí (ACB) là thiết bị đóng cắt tổng của tủ hạ thế sau máy biến áp, dòng định mức hàng nghìn ampe, có bộ bảo vệ điện tử (quá tải, ngắn mạch, chạm đất). Thứ tự cắt điện trạm: cắt các aptomat nhánh → cắt ACB tổng → cắt phía trung thế (FCO hoặc máy cắt). Đóng điện làm ngược lại.'
+});
 
 /* ===================== VI ĐIỀU KHIỂN: trình thông dịch C rút gọn ===================== */
 /* Hỗ trợ một tập con của C dùng trong Arduino, Keil C 8051, CCS C / XC8 (PIC), STM32 HAL. */
@@ -3978,6 +4264,58 @@ const TEMPLATES = [
       desc: 'PLC S7-1200 điều khiển robot gắp thả: 3 van khí nén 5/2 một đầu điện 24 V (Y1 trục X, Y2 trục Z, Y3 kẹp) nối ngõ ra Q0.0–Q0.2, 5 cảm biến vị trí a0, a1, b0, b1 và cảm biến có phôi P nối ngõ vào I0.2–I0.6. Chương trình LAD chạy tuần tự 8 bước bằng bit nhớ M1–M8 (SET bước sau, RESET bước trước). Nút dừng khẩn S0 cắt nguồn 24 V cấp cho các van bằng phần cứng, đồng thời báo về I0.7 để PLC xóa hết các bước.',
       steps: ['Bấm ▶ Chạy. Robot ở vị trí gốc: đèn a0 (X đã về) và b0 (Z ở trên) sáng, có phôi ở trạm lấy (P sáng).', 'Nhấn S1 (Start): M0 tự giữ, đèn H1 sáng. Robot chạy 8 bước: hạ Z → kẹp 0,5 s → nâng Z → X sang phải → hạ Z → nhả 0,5 s → nâng Z → X về. Còn phôi thì lặp lại.', 'Chạm PLC1 để xem sơ đồ thang chạy trực tiếp: bước nào đang chạy thì bit M đó sáng.', 'Nhấn S2 (Stop, đấu tiếp điểm thường đóng 21-22): robot làm hết chu trình đang dở rồi dừng ở gốc.', 'Chạm robot RB1 để tắt cấp phôi: hết phôi thì robot đứng chờ, đèn H2 nháy.', 'Đang chạy, ấn dừng khẩn S0: mất 24 V ở 1L, cả 3 van mất điện, xi lanh về vị trí lò xo (X về, Z nâng, kẹp mở) nên phôi đang kẹp sẽ rơi. Đây là lý do van kẹp thực tế hay dùng van 2 đầu điện có nhớ. I0.7 mất tín hiệu nên PLC xóa hết các bước: nhả dừng khẩn robot đứng yên, phải nhấn Start lại.'] });
   },
+  () => { // Băng tải + xi lanh đẩy hàng bằng PLC
+    const t = mk('ind');
+    const no = a => ({ k: 'no', a }), nc = a => ({ k: 'nc', a }), par = (...b) => ({ k: 'par', b: b.map(x => Array.isArray(x) ? x : [x]) }), R = (s, o) => ({ s, o }), coil = a => ({ k: 'coil', a });
+    const lad = { rungs: [
+      R([par(no('I0.1'), no('M1')), nc('I0.0')], coil('M1')),
+      R([no('M1')], coil('Q0.0')),
+      R([no('M1'), nc('I0.2'), nc('I0.3'), nc('Q0.2')], coil('Q0.1')),
+      R([no('M1'), par(no('I0.2'), no('Q0.2')), nc('M2')], coil('Q0.2')),
+      R([no('I0.4')], coil('M2'))] };
+    const sym = { 'I0.0': 'Dừng (Parada)', 'I0.1': 'Chạy (Partida)', 'I0.2': 'Cảm biến 1', 'I0.3': 'Cảm biến 2', 'I0.4': 'Cảm biến 3', M1: 'Hệ thống', M2: 'Xi lanh về', 'Q0.0': 'Băng tải 2', 'Q0.1': 'Băng tải 1', 'Q0.2': 'Xi lanh' };
+    const src = t.add('nguon1', 40, 20), q1 = t.add('mcb1', 250, 10, { tag: 'Q1' });
+    const plc = t.add('plc', 40, 330, { tag: 'PLC1', model: 's71200', lang: 'lad', lad, sym });
+    const s1 = t.add('nn', 250, 170, { color: 'green', tag: 'S1' }), s2 = t.add('nn', 340, 170, { color: 'red', tag: 'S2' });
+    const st = t.add('phanloai', 700, 330, { tag: 'BT1' });
+    t.w(src, 'L', q1, '1', C.L1); t.w(q1, '2', plc, 'L', 'red'); t.w(src, 'N', plc, 'N', C.N); t.w(src, 'PE', plc, 'PE', C.PE);
+    t.w(plc, 'M', plc, '1M', 'bluewhite');
+    t.w(plc, 'L+', s1, '13', 'darkblue'); t.w(s1, '14', plc, 'I0.1', 'violet'); t.w(plc, 'L+', s2, '13', 'darkblue'); t.w(s2, '14', plc, 'I0.0', 'violet');
+    t.w(plc, 'L+', st, '+24V', 'darkblue'); t.w(plc, 'M', st, '0V', 'bluewhite');
+    [['B1', 'I0.2'], ['B2', 'I0.3'], ['B3', 'I0.4']].forEach(([a, b]) => t.w(st, a, plc, b, 'violet'));
+    t.w(plc, 'L+', plc, '1L', 'darkblue'); t.w(plc, '1L', plc, '2L', 'darkblue');
+    [['Q0.0', 'M2'], ['Q0.1', 'M1'], ['Q0.2', 'Y1']].forEach(([q, y]) => t.w(plc, q, st, y, 'violet'));
+    t.wstd = 'hoc'; { const r = wireRoles(t); for (const w of t.wires) { if (r[w.id] && WSTD.hoc.c[r[w.id]]) w.c = WSTD.hoc.c[r[w.id]]; w.auto = true; } }
+    return fin(t, { key: 'plc-bangtai', name: 'Băng tải chuyển hàng + xi lanh đẩy điều khiển bằng PLC', cat: 'Công nghiệp', lvl: 'Trung bình',
+      desc: 'PLC S7-1200 điều khiển trạm 2 băng tải: băng 1 (Q0.1) đưa thùng tới cuối băng, xi lanh (Q0.2) đẩy thùng sang băng 2 (Q0.0) để ra thùng chứa. Cảm biến 1 (I0.2) báo thùng ở cuối băng 1, cảm biến 2 (I0.3) báo đầu băng 2 còn thùng, cảm biến 3 (I0.4) báo xi lanh đã đẩy hết. Chương trình 5 mạch: M0.1 tự giữ hệ thống; băng 1 dừng khi có thùng ở cuối, khi đầu băng 2 còn thùng hoặc khi xi lanh đang đẩy; xi lanh tự giữ tới khi cảm biến 3 báo về (M0.2) thì nhả. Các địa chỉ đã được đặt tên tag.',
+      steps: ['Bấm ▶ Chạy, nhấn S1 (Chạy – I0.1): M0.1 tự giữ, băng 1 và băng 2 chạy, thùng đi dọc băng 1.', 'Thùng tới cuối băng: cảm biến 1 sáng → băng 1 dừng, xi lanh đẩy thùng xuống băng 2. Xi lanh ra hết → cảm biến 3 → M0.2 cắt xi lanh, xi lanh rút về.', 'Thùng ở đầu băng 2 (cảm biến 2 sáng) thì băng 1 chờ; thùng đi khỏi thì băng 1 chạy tiếp.', 'Chạm PLC1 để xem sơ đồ thang chạy trực tiếp kèm tên tag. Thử Force cảm biến 2 = 1: băng 1 đứng chờ mãi.', 'Nhấn S2 (Dừng – I0.0): toàn hệ thống dừng. Lưu ý: bài gốc vẽ I0.0 là tiếp điểm thường đóng với nút Dừng thường mở; ngoài thực tế nên đấu nút Dừng thường đóng (21-22) và vẽ tiếp điểm thường mở để đứt dây là máy dừng (xem Cẩm nang PLC, bài 4).', 'Chạm trạm BT1 để tắt/bật cấp hàng.'] }); },
+  () => { // Trạm biến áp 22/0,4 kV
+    const t = mk('ind');
+    const g = t.add('luoi22', 40, 20, { tag: 'X1' }), f = t.add('fco', 40, 160, { tag: 'FCO1' }), la = t.add('lavan', 300, 160, { tag: 'LA1' });
+    const tr = t.add('mba', 40, 380, { tag: 'T1', ty: '22/0.4', kva: 630 }), q1 = t.add('acb', 50, 650, { tag: 'Q1', ia: 1000 });
+    const q2 = t.add('cb3', 300, 660, { tag: 'Q2' }), m = t.add('dc3', 290, 900, { tag: 'M1', kw: 15 }), q3 = t.add('mcb1', 480, 660, { tag: 'Q3' }), h = t.add('den', 540, 900, { tag: 'H1', color: 'white' }), pv = t.add('vonke', 600, 660, { tag: 'PV1' });
+    [['A', 'A'], ['B', 'B'], ['C', 'C']].forEach(([a, b]) => t.w(g, a, f, b));
+    [['A2', 'A'], ['B2', 'B'], ['C2', 'C']].forEach(([a, b]) => { t.w(f, a, tr, b); t.w(f, a, la, b); });
+    t.w(la, 'E', g, 'E', C.PE); t.w(tr, 'E', g, 'E', C.PE);
+    [['a', '1'], ['b', '3'], ['c', '5']].forEach(([a, b]) => t.w(tr, a, q1, b));
+    [['2', '1'], ['4', '3'], ['6', '5']].forEach(([a, b]) => t.w(q1, a, q2, b));
+    [['2', 'U'], ['4', 'V'], ['6', 'W']].forEach(([a, b]) => t.w(q2, a, m, b)); t.w(m, 'PE', tr, 'n', C.PE);
+    t.w(q1, '2', q3, '1'); t.w(q3, '2', h, 'X1'); t.w(h, 'X2', tr, 'n', C.N); t.w(q1, '2', pv, '1'); t.w(q1, '4', pv, '2');
+    return fin(t, { key: 'tt-tram', name: 'Trạm biến áp 22/0,4 kV: lưới trung thế → tủ hạ thế', cat: 'Trung thế', lvl: 'Trung bình',
+      desc: 'Sơ đồ trạm treo/trạm giàn quen thuộc: lưới 22 kV → cầu chì tự rơi FCO → chống sét van LA (song song, xả xuống đất) → máy biến áp 22/0,4 kV Dyn11 → máy cắt tổng ACB → các aptomat nhánh cấp động cơ 380 V và chiếu sáng 220 V. Trung tính n của máy biến áp nối đất và làm dây N cho phía hạ thế.',
+      steps: ['Bấm ▶ Chạy: máy biến áp sáng đèn, vôn kế PV1 chỉ 400 V, động cơ M1 chạy, đèn H1 sáng.', 'Cắt điện đúng trình tự: chạm Q2, Q3 (aptomat nhánh) → chạm ACB Q1 → cuối cùng mới chạm FCO1 để mở cầu chì tự rơi. Không mở FCO khi đang mang tải.', 'Đóng điện lại theo thứ tự ngược lại: FCO1 → Q1 → Q2, Q3.', 'Thử nối thẳng một dây từ lưới 22 kV vào động cơ hạ thế: thiết bị cháy ngay – điện trung thế luôn phải qua máy biến áp.', 'Chạm từng thiết bị để đọc giải thích (FCO, chống sét van, máy biến áp, ACB).'] }); },
+  () => { // 22/6 kV cấp động cơ trung thế, thao tác đúng trình tự
+    const t = mk('ind');
+    const g = t.add('luoi22', 40, 20, { tag: 'X1' }), q1 = t.add('tutt', 40, 150, { tag: 'Q1', lv: '22000' }), tr = t.add('mba', 45, 560, { tag: 'T1', ty: '22/6.3', kva: 2500 });
+    const q2 = t.add('tutt', 40, 840, { tag: 'Q2', lv: '6000' }), m = t.add('dctt', 40, 1250, { tag: 'M1', kw: 500 });
+    [['A', 'A'], ['B', 'B'], ['C', 'C']].forEach(([a, b]) => t.w(g, a, q1, b));
+    [['A2', 'A'], ['B2', 'B'], ['C2', 'C']].forEach(([a, b]) => t.w(q1, a, tr, b));
+    [['a', 'A'], ['b', 'B'], ['c', 'C']].forEach(([a, b]) => t.w(tr, a, q2, b));
+    [['A2', 'U'], ['B2', 'V'], ['C2', 'W']].forEach(([a, b]) => t.w(q2, a, m, b));
+    t.w(q1, 'E', g, 'E', C.PE); t.w(tr, 'E', g, 'E', C.PE); t.w(q2, 'E', g, 'E', C.PE); t.w(m, 'PE', q2, 'E', C.PE);
+    return fin(t, { key: 'tt-6kv', name: 'Tủ trung thế 22 kV / 6 kV cấp động cơ 500 kW: thao tác đúng trình tự', cat: 'Trung thế', lvl: 'Nâng cao',
+      desc: 'Lưới 22 kV → tủ máy cắt đầu vào Q1 (24 kV) → máy biến áp 22/6,3 kV → tủ máy cắt xuất tuyến Q2 (7,2 kV) → động cơ trung thế 6 kV 500 kW. Mỗi tủ có dao cách ly (DS), máy cắt chân không (VCB), dao tiếp địa (ES), đèn báo có điện VDS và khóa liên động như tủ thật. Lúc bắt đầu mọi thiết bị đều mở để bạn tập thao tác.',
+      steps: ['Bấm ▶ Chạy. Chạm tủ Q1 để mở bảng thao tác (hoặc chạm thẳng ký hiệu trên mặt tủ). Đóng điện: Đóng dao cách ly → ĐÓNG máy cắt. Máy biến áp T1 có điện, thanh cái 6 kV của Q2 báo 6 kV.', 'Tủ Q2: kiểm tra tiếp địa đang mở → Đóng dao cách ly → ĐÓNG máy cắt: động cơ M1 chạy, đèn VDS phía cáp sáng.', 'Thử thao tác sai: mở dao cách ly Q2 khi máy cắt đang đóng → khóa liên động chặn lại.', 'Cắt điện để sửa động cơ: CẮT máy cắt Q2 → Mở dao cách ly Q2 → nhìn đèn VDS cáp tắt → Đóng dao tiếp địa. Lúc này mới được làm việc trên cáp và động cơ.', 'Thử đóng máy cắt Q2 khi tiếp địa đang đóng: bị khóa liên động.', 'Chọn Q2 lúc dừng mô phỏng, đặt "Khóa liên động" = Tắt rồi chạy lại để xem hậu quả: đóng tiếp địa khi cáp còn điện → ngắn mạch, máy cắt Q1 cắt; thao tác dao cách ly khi máy cắt đóng → hồ quang hỏng tủ.'] }); },
   // ===== Vi điều khiển =====
   () => { const t = mk('mcu'), u = t.add('mcu', 200, 300, { tag: 'U1', mm: 'uno', code: MCU_EX.uno[0][1] }), r = t.add('dtro', 230, 180, { tag: 'R1', ohm: '220' }), d = t.add('led5', 350, 150, { tag: 'D1', color: 'red' });
     t.w(u, 'D13', r, '1', 'orange'); t.w(r, '2', d, 'A', 'orange'); t.w(d, 'K', u, 'GND', 'black');
@@ -4150,7 +4488,7 @@ const TEMPLATES = [
     t.w(plc, 'Q0.1', h1, 'X1', 'red'); t.w(h1, 'X2', src, 'N', C.N); t.w(plc, 'Q0.2', h2, 'X1', 'red'); t.w(h2, 'X2', src, 'N', C.N);
     return fin(t, { key: 'plc-dol', name: 'PLC điều khiển động cơ: Start/Stop, báo quá tải', cat: 'Công nghiệp', lvl: 'Trung bình',
       desc: 'Mạch tự giữ làm bằng chương trình PLC thay cho tiếp điểm. Nút nhấn và tiếp điểm 97-98 của rơ le nhiệt đưa vào ngõ vào 24 V; ngõ ra rơ le Q0.0 đóng cuộn contactor, Q0.1 đèn chạy, Q0.2 đèn quá tải nhấp nháy.',
-      steps: ['Chạm PLC1 để xem sơ đồ thang (LAD) theo ký hiệu Siemens S7-1200; đổi Model để xem cùng mạch ở Mitsubishi, Omron, LS…', 'Bấm ▶ Chạy rồi chạm PLC1 để xem sơ đồ thang chạy trực tiếp.', 'Nhấn S1: I0.0 sáng, Q0.0 tự giữ, contactor K1 hút, động cơ chạy.', 'Nhấn S2 để dừng.', 'Chạy lại rồi chạm rơ le nhiệt F1: I0.2 bật, động cơ dừng, đèn H2 nháy.', 'Dừng mô phỏng, chạm vào tiếp điểm trên sơ đồ thang để đổi địa chỉ, thêm tiếp điểm, mắc song song hoặc đổi sang timer, bộ đếm.'] });
+      steps: ['Chạm PLC1 để xem sơ đồ thang (LAD) theo ký hiệu Siemens S7-1200; đổi Model để xem cùng mạch ở Mitsubishi, Omron, LS…', 'Bấm ▶ Chạy rồi chạm PLC1 để xem sơ đồ thang chạy trực tiếp.', 'Nhấn S1: I0.0 sáng, Q0.0 tự giữ, contactor K1 hút, động cơ chạy.', 'Nhấn S2 để dừng.', 'Chạy lại rồi chạm rơ le nhiệt F1: I0.2 bật, động cơ dừng, đèn H2 nháy.', 'Khi đang chạy, chạm PLC1 → chạm %I0.0 → Force = 1: động cơ chạy dù chưa nhấn S1. Thử Force = 0 cho %Q0.0, chuyển STOP/RUN, rồi bấm Bỏ hết force.', 'Tab “Sửa chương trình online”: thêm tiếp điểm khi PLC vẫn RUN, thay đổi có tác dụng ngay.', 'Dừng mô phỏng, chạm vào tiếp điểm trên sơ đồ thang để đổi địa chỉ, thêm tiếp điểm, mắc song song hoặc đổi sang timer, bộ đếm.'] });
   },
   () => { // Lò sấy
     const t = mk('ind');
@@ -4324,6 +4662,7 @@ const GP = {
       steps: [] }
   ],
   quiz: [
+    ['Đang force ngõ ra Q0.0 = 1. Chương trình tính ra Q0.0 = 0. Contactor nối vào Q0.0 sẽ thế nào?', ['Vẫn hút, vì force ưu tiên hơn chương trình', 'Nhả, vì chương trình quyết định', 'Nhấp nháy theo chu kỳ quét'], 0, 'Force ép giá trị bất kể chương trình hay dây thật – vì vậy rất nguy hiểm nếu quên gỡ. Luôn bấm Bỏ hết force khi thử xong.'],
     ['Nút Stop ngoài tủ đấu tiếp điểm thường đóng vào ngõ vào. Trong chương trình nên vẽ tiếp điểm gì?', ['Thường mở', 'Thường đóng', 'Cuộn dây'], 0, 'Lúc không nhấn, ngõ vào đang ON. Muốn mạch thông lúc bình thường thì vẽ tiếp điểm thường mở.'],
     ['PLC đọc trạng thái các ngõ vào lúc nào?', ['Ở đầu mỗi chu kỳ quét', 'Chỉ khi vừa cấp điện', 'Bất kỳ lúc nào chương trình cần'], 0, 'Mỗi chu kỳ: đọc ngõ vào → chạy chương trình từ trên xuống → xuất ngõ ra, lặp lại vài mili giây một lần.'],
     ['Cảm biến loại PNP: chân chung của ngõ vào PLC (1M, S/S, COM) nối vào đâu?', ['0 V', '+24 V', 'Không cần nối'], 0, 'PNP xuất +24 V khi tác động, nên chân chung phải là 0 V để dòng điện chạy qua ngõ vào.'],
@@ -4511,11 +4850,12 @@ const MODES = {
 };
 const PAL = {
   ind: [['Nguồn', ['nguon3', 'nguon1', 'mayphat', 'psu', 'bienap']],
-    ['Thiết bị bảo vệ', ['cb3', 'mpcb', 'mcb4', 'mcb3', 'mcb2', 'mcb1', 'rcbo4', 'rccb4', 'rcbo', 'cc1', 'cc2', 'cc3', 'cc4', 'cdcl', 'cdcl4', 'cdd', 'rn', 'eocr', 'rbvp']],
+    ['Trung thế 22 kV / 6 kV', ['luoi22', 'fco', 'lavan', 'tutt', 'mba', 'dctt']],
+    ['Thiết bị bảo vệ', ['acb', 'cb3', 'mpcb', 'mcb4', 'mcb3', 'mcb2', 'mcb1', 'rcbo4', 'rccb4', 'rcbo', 'cc1', 'cc2', 'cc3', 'cc4', 'cdcl', 'cdcl4', 'cdd', 'rn', 'eocr', 'rbvp']],
     ['PLC, bộ điều khiển', ['plc', 'tcon', 'dhs']], ['Contactor, rơ le', ['kt', 'ktaux', 'kt2', 'rl', 'rl4', 'ssr', 'ssrdc', 'ssr3', 'mucnuoc']], ['Timer', ['tm', 'tmoff', 'tmfl', 'tmtwin', 'tmyd', 'henGio']], ['Biến tần', ['bt', 'bientro']],
     ['Nút nhấn, công tắc', ['nn', 'nnl', 'nnd', 'hopnn', 'hopnn3', 'dung', 'cx', 'cx3', 'cdtn', 'ht', 'htm', 'chanNO', 'chanNC']], ['Cảm biến số (PNP/NPN)', ['ctc', 'ctcdt', 'ctcdd', 'cq', 'cqg', 'cqtp', 'csq', 'cmau', 'claser', 'csieuam', 'ctu', 'mancan']], ['Cảm biến analog', ['pt100', 'tck', 'trans']], ['Công tắc cảm biến', ['phao', 'apsuat', 'apke', 'nhiet', 'clluong', 'ccua', 'crung', 'cmua', 'cdong', 'ckhoi', 'cgas', 'canhsang']],
     ['Báo hiệu', ['den', 'dentha', 'denpha', 'coi']], ['Đồng hồ đo', ['vonke', 'ampe', 'ctd', 'ct3p', 'dhdn', 'cto3']],
-    ['Động cơ', ['dc3', 'dc6', 'dc2t', 'dc1', 'dcdc', 'dcrung', 'bom3', 'quathut3']], ['Tải khác', ['dientro', 'dientro3', 'dientro3d', 'van', 'xilanh', 'xilanh2', 'robot', 'denhq', 'chanluu', 'tacte', 'chanluudt']],
+    ['Động cơ', ['dc3', 'dc6', 'dc2t', 'dc1', 'dcdc', 'dcrung', 'bom3', 'quathut3']], ['Tải khác', ['dientro', 'dientro3', 'dientro3d', 'van', 'xilanh', 'xilanh2', 'robot', 'phanloai', 'denhq', 'chanluu', 'tacte', 'chanluudt']],
     ['Phụ kiện', ['cd', 'cdn', 'thanhN', 'daunoi', 'daioc', 'chu']]],
   dom: [['Nguồn', ['nguon1', 'mayphat1', 'cto']], ['Thiết bị bảo vệ', ['mcb2', 'mcb1', 'rcbo', 'rccb2', 'cc1', 'cc2', 'cdd', 'kt2']],
     ['Công tắc', ['ct1', 'ct1x2', 'ct2', 'ct2x2', 'ct3', 'thetu', 'dimmer', 'henGio', 'nchuong']], ['Cảm biến', ['camung', 'canhsang', 'ccua', 'ckhoi', 'cgas', 'cmua', 'phao', 'nhiet', 'mucnuoc']], ['Ổ cắm', ['oc', 'oc2', 'occt', 'gfci']],
@@ -4765,10 +5105,10 @@ function renderWires(pr, opt = {}) {
       route = { key, d, pts }; if (pr === proj) Object.assign(wCache, route); } }
   const nets = (opt.focus || (opt.num ?? wNum())) && !sch ? wireNets(pr) : null;
   let foc = null;
-  if (opt.focus && nets) { if (opt.focus.kind === 'wire') { const n = nets[opt.focus.id]; foc = new Set(pr.wires.filter(w => nets[w.id] === n).map(w => w.id)); }
+  if (opt.focus && nets && (opt.focus.kind !== 'wire' || nets[opt.focus.id] !== undefined)) { if (opt.focus.kind === 'wire') { const n = nets[opt.focus.id]; foc = new Set(pr.wires.filter(w => nets[w.id] === n).map(w => w.id)); }
     else if (opt.focus.kind === 'part') { const pre = opt.focus.id + ':'; foc = new Set(pr.wires.filter(w => w.a.startsWith(pre) || w.b.startsWith(pre)).map(w => w.id)); if (!foc.size) foc = null; } }
-  if (pr === proj) wPts.clear();
-  const html = [];
+  if (pr === proj) { wPts.clear(); focTerms.clear(); if (foc) for (const w of pr.wires) if (foc.has(w.id)) { focTerms.add(w.a); focTerms.add(w.b); } }
+  const html = [], top = [];
   for (const w of pr.wires) {
     const a = tpos(w.a, pr), b = tpos(w.b, pr); if (!a || !b) continue;
     let d;
@@ -4778,15 +5118,16 @@ function renderWires(pr, opt = {}) {
     else d = wirePath(a, b, sch);
     const W = wcol(w.c), c = W.c, isSel = opt.sel && opt.sel.kind === 'wire' && opt.sel.id === w.id, cls = foc ? (foc.has(w.id) ? ' hl' : ' dim') : '';
     let s = `<g class="wire${isSel ? ' sel' : ''}${cls}" data-wid="${w.id}"><path d="${d}" class="whit"/>`;
+    if (cls === ' hl' && !sch) s += `<path d="${d}" class="whalo"/>`;
     if (!sch) s += `<path d="${d}" class="wcase"/>`;
     s += `<path d="${d}" class="wcore${sch ? ' thin' : ''}" stroke="${c}"/>`;
     if (W.s && !sch) s += `<path d="${d}" class="wcore stripe" stroke="${W.s}"/>`;
     if (W.s2 && !sch) s += `<path d="${d}" class="wcore stripe2" stroke="${W.s2}"/>`;
     if (opt.char && opt.char.has(w.id)) { const age = (now - opt.char.get(w.id)) / 1000; s += age < 1.6 ? `<path d="${d}" class="hotw" opacity="${(1 - age / 1.6).toFixed(2)}"/>` : ''; s += `<path d="${d}" class="charw" opacity="${Math.min(0.9, age / 1.6).toFixed(2)}"/>`; }
     if (opt.sim) { const n = opt.sim.r.find(w.a); if (opt.sim.active.has(n)) s += `<path d="${d}" class="flow"/>`; else if (opt.sim.live.has(n)) s += `<path d="${d}" class="livew"/>`; }
-    html.push(s + '</g>');
+    (cls === ' hl' ? top : html).push(s + '</g>');
   }
-  return html.join('') + (labels.length ? `<g class="wnums">${labels.map(([p, n]) => { const t = String(n), w = 8 + t.length * 7; return `<rect x="${p.x - w / 2}" y="${p.y - 8}" width="${w}" height="16" rx="4"/><text x="${p.x}" y="${p.y + 4}">${t}</text>`; }).join('')}</g>` : '');
+  return `<g class="${foc ? 'wfoc' : ''}">${html.join('')}</g>` + top.join('') + (labels.length ? `<g class="wnums">${labels.map(([p, n]) => { const t = String(n), w = 8 + t.length * 7; return `<rect x="${p.x - w / 2}" y="${p.y - 8}" width="${w}" height="16" rx="4"/><text x="${p.x}" y="${p.y + 4}">${t}</text>`; }).join('')}</g>` : '');
 }
 function renderParts(pr, vf, opt = {}) {
   return pr.parts.map(p => {
@@ -4801,7 +5142,7 @@ function renderTerms(pr, opt = {}) {
   for (const w of pr.wires) { used[w.a] = 1; used[w.b] = 1; }
   for (const p of pr.parts) for (const t of termsOf(p)) {
     const k = p.id + ':' + t[0], x = p.x + t[1], y = p.y + t[2], lab = t[4] !== undefined ? t[4] : t[0];
-    const cls = (opt.pending === k ? ' pend' : '') + (opt.probes && opt.probes.includes(k) ? ' probe' + opt.probes.indexOf(k) : '') + (used[k] ? ' used' : '');
+    const cls = (opt.pending === k ? ' pend' : '') + (opt.probes && opt.probes.includes(k) ? ' probe' + opt.probes.indexOf(k) : '') + (used[k] ? ' used' : '') + (focTerms.has(k) ? ' fhl' : '');
     const ly = t[3] === 't' ? y - 10 : t[3] === 'l' || t[3] === 'r' ? y + 4 : y + 18, lx = t[3] === 'l' ? x - 10 : t[3] === 'r' ? x + 10 : x, la = t[3] === 'l' ? 'end' : t[3] === 'r' ? 'start' : 'middle';
     s += `<g class="trm${cls}${pr.mode === 'sch' ? ' s' : ''}" data-k="${k}"><circle class="hit" cx="${x}" cy="${y}" r="13"/><circle class="dot" cx="${x}" cy="${y}" r="${pr.mode === 'sch' ? 3.2 : 5.5}"/>${lab && !opt.nolab && (pr.mode !== 'sch' || opt.labels) ? `<text x="${lx}" y="${ly}" class="tl" text-anchor="${la}">${esc(lab)}</text>` : ''}</g>`;
   }
@@ -4839,7 +5180,7 @@ const snapOf = () => JSON.stringify({ parts: proj.parts, wires: proj.wires, n: p
 function snap() { hist.push(snapOf()); if (hist.length > 80) hist.shift(); redo = []; }
 function undo() { if (running || !hist.length) return; redo.push(snapOf()); const h = JSON.parse(hist.pop()); proj.parts = h.parts; proj.wires = h.wires; proj.n = h.n; sel = null; pending = null; autosave(); draw(); sheet(); toolbar(); }
 function redoF() { if (running || !redo.length) return; hist.push(snapOf()); const h = JSON.parse(redo.pop()); proj.parts = h.parts; proj.wires = h.wires; proj.n = h.n; sel = null; pending = null; autosave(); draw(); sheet(); toolbar(); }
-let toastT = 0; function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); }
+let toastT = 0; function toast(m, ms) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms || 1800); }
 function newProj(mode, from) {
   const cnt = listProjects().filter(x => x.mode === mode).length + 1;
   const pr = from ? JSON.parse(JSON.stringify(from)) : { mode, parts: [], wires: [], n: 1 };
@@ -4863,6 +5204,7 @@ function defaultTag(type) {
 function startRun() {
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
   fxs = []; charred = new Map();
+  plcPick = ''; plcDraft = {};
   running = true; S = {}; kwh = 0; angles = {}; log = []; t0 = performance.now(); now = 0; probes = []; meterOut = ''; pending = null;
   for (const p of proj.parts) if (P[p.type].brk || P[p.type].iso) { const st = T(S, p.tag); st.on = p.on !== false; }
   step(); timer = setInterval(step, 50);
@@ -4910,10 +5252,13 @@ const labelOf = k => { const i = k.indexOf(':'); const p = byId(k.slice(0, i)); 
 
 /* ---------- editor DOM ---------- */
 const cv = () => $('#cv');
+let hov = null; const focTerms = new Set();
+function drawWires() { $('#lw').innerHTML = renderWires(proj, { sel, focus: hov || sel, sim: running ? sim : null, char: running ? charred : null }); }
+function setHov(h) { if ((h && h.id) === (hov && hov.id)) return; hov = h; if (!proj || !$('#lw')) return; drawWires(); $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl }); }
 function draw() {
   if (!proj || !$('#world')) return;
   $('#world').setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`);
-  $('#lw').innerHTML = renderWires(proj, { sel, focus: sel, sim: running ? sim : null, char: running ? charred : null });
+  drawWires();
   $('#lp').innerHTML = renderParts(proj, vOf, { sel });
   $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl });
   $('#lf').innerHTML = fxSVG();
@@ -4993,10 +5338,13 @@ function sheet() {
     if (d.ana) { const an = typeof d.ana === 'function' ? d.ana(p) : d.ana, manual = !an.manual || p[an.manual] === 'tay', val = st.val ?? (+p.val ?? an.min);
       h += manual ? `<label class="ana"><span>${esc(an.label)}: <b id="anav">${(+val).toFixed(an.step < 1 ? 1 : 0)} ${esc(an.unit)}</b></span><input type="range" id="f-ana" min="${an.min}" max="${an.max}" step="${an.step}" value="${val}"></label>`
         : `<div class="muted">Nhiệt độ đang theo lò mô phỏng: ${Math.round(S.__temp ?? 28)} °C. Đổi sang "Chỉnh tay" trong thuộc tính nếu muốn kéo thanh trượt.</div>`; }
-    if (p.type === 'plc') h += `<div class="io" id="plcio"></div><div class="ladder" id="ladder"></div>`;
+    if (p.type === 'plc') h += plcOnHTML(p);
     if (p.type === 'bt') h += vfdPanel(p);
     if (p.type === 'mcu') h += mcuPanel(p);
+    if (p.type === 'phanloai') { const s = st.sens || {}; lines.push(`Đã chuyển ${st.cnt || 0} thùng · cảm biến: ${['B1', 'B2', 'B3'].filter(k => s[k]).join(', ') || 'không'} · ${st.act ? 'đã TẮT cấp hàng (chạm trạm để bật lại)' : 'đang cấp hàng (chạm trạm để tắt)'}`); if (st.warn) lines.push(st.warn); }
     if (p.type === 'robot') { const s = st.sens || {}; lines.push(`Đã gắp ${st.cnt || 0} phôi · cảm biến: ${['a0', 'a1', 'b0', 'b1', 'P'].filter(k => s[k]).join(', ') || 'không'} · ${st.act ? 'đã TẮT cấp phôi (chạm robot để bật lại)' : 'đang cấp phôi (chạm robot để tắt)'}`); if (st.warn) lines.push(st.warn); }
+    if (p.type === 'tutt') { const kv = x => x > 0 ? (x / 1000) + ' kV' : x < 0 ? 'hạ thế!' : '0'; lines.push(`Dao cách ly ${st.ds ? 'ĐÓNG' : 'MỞ'} · máy cắt ${st.cb && st.on ? 'ĐÓNG' : 'CẮT'}${st.tripped ? ' (TRIP)' : ''} · tiếp địa ${st.es ? 'ĐÓNG' : 'MỞ'} · thanh cái ${(st.vb || []).some(x => x) ? 'có điện' : 'không điện'} · cáp ra ${(st.vc || []).some(x => x) ? 'CÓ ĐIỆN' : 'không điện'}`); }
+    if (d.ops && !p.burnt) h += `<div class="row wrap mvops">${d.ops(p, st).map(([k, l, c]) => `<button class="btn ${c || ''}" data-mvop="${k}">${esc(l)}</button>`).join('')}</div>`;
     if (p.type === 'tcon') lines.push(`PV ${st.pv == null ? '—' : Math.round(st.pv) + ' °C'} · SV ${+p.sv || 80} °C · ngõ ra ${st.out ? 'BẬT' : 'TẮT'}`);
     h += `<div class="muted">${lines.map(esc).join(' · ') || (d.ana ? '' : 'Chạm trực tiếp vào thiết bị trên bàn để thao tác.')}</div><div class="row wrap">`;
     if (p.type === 'rcbo' || d.leak) h += `<button class="btn" data-act="leak">Thử dòng rò (nút T)</button>`;
@@ -5009,13 +5357,7 @@ function sheet() {
     if (p.type === 'bt') h += vfdPanel(p);
     if (p.type === 'mcu') h += mcuPanel(p);
     for (const pp of d.props) {
-      if (pp.code) { const pr = plcProgOf(p), M = modelOf(p), lg = langOf(p);
-        h += `<div class="plced"><div class="pm2"><label>Model PLC<select id="f-model">${Object.entries(PLC_MODELS).map(([k, m]) => `<option value="${k}"${k === (p.model || 'generic') ? ' selected' : ''}>${esc(m.n)}</option>`).join('')}</select></label>
-          <label>Ngôn ngữ<select id="f-lang">${M.langs.map(([k, n]) => `<option value="${k}"${k === lg ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
-          <div class="row wrap" style="margin-top:6px"><select id="f-preset" aria-label="Chương trình mẫu">${PLC_PRESETS.map((x, i) => (/TOF/.test(x[1]) && !M.tof) ? '' : `<option value="${i}">${esc(x[0])}</option>`).join('')}</select><button class="btn sm" data-act="preset">Nạp mẫu</button></div>
-          ${lg === 'lad' ? `<div class="ladder" id="ladwrap">${ladSVG(p.lad || { rungs: [] }, M, { sel: ladSel })}</div><div id="ladpanel">${ladPanel(p, M)}</div>` : `<textarea data-prop="prog" id="f-prog" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(p.prog ?? pp.d)}</textarea>`}<div id="progmsg" class="${pr.err ? 'perr' : 'pok'}">${pr.err ? esc(pr.err) : '✓ Hợp lệ · ' + pr.stmts.length + ' lệnh xuất'}</div>
-          <details class="psyn"><summary>Địa chỉ và cú pháp ${esc(M.short)} – ${esc((M.langs.find(x => x[0] === lg) || [, ''])[1])}</summary><p>${esc(M.help)}</p>${plcSyntax(M, lg)}</details>
-          ${lg === 'lad' ? `<details class="psyn" id="codebox"><summary>Mã lệnh tương đương (${esc(M.langs[1][1].split(' (')[0])})</summary><pre class="codepv" id="codepv">${esc(ladCode(p))}</pre></details>` : `<div class="ladder" id="ladder">${pr.err ? '' : ladderSVG(pr, null, M)}</div>`}<a class="glink" href="#plc" data-gmset="${esc(p.model || 'generic')}">📘 Mới học PLC? Mở Cẩm nang PLC</a></div>`;
+      if (pp.code) { h += plcEdHTML(p, false);
         continue; }
       if (pp.str) { h += `<label>${esc(pp.l)}<input data-prop="${pp.k}" value="${esc(p[pp.k] ?? pp.d)}" maxlength="60"></label>`; continue; }
       if (pp.o) h += `<label>${esc(pp.l)}<select data-prop="${pp.k}">${pp.o.map(o => `<option value="${esc(o.v)}"${String(p[pp.k]) === String(o.v) ? ' selected' : ''}>${esc(o.l)}</option>`).join('')}</select></label>`;
@@ -5026,6 +5368,25 @@ function sheet() {
   }
   el.innerHTML = h; el.classList.toggle('wide', p.type === 'plc' || p.type === 'bt' || p.type === 'mcu');
   if (running) plcLive();
+}
+function plcEdHTML(p, online) {
+  const pr = plcProgOf(p), M = modelOf(p), lg = langOf(p), pp = P.plc.props[0];
+  if (online) { const st = S[p.tag] || {}, draft = plcDraft[p.id] ?? p.prog ?? pp.d;
+    return `<div class="plced"><div class="onl">⚡ Đang sửa <b>ONLINE</b>: ${lg === 'lad' ? 'mỗi thay đổi được nạp ngay xuống PLC đang chạy' : 'sửa xong bấm <b>Nạp xuống PLC</b>'} (giống “Download in RUN” ngoài thực tế). Chương trình mới bị lỗi thì PLC vẫn chạy bản cũ. Timer, bộ đếm giữ nguyên giá trị nếu không đổi địa chỉ.</div>
+      ${lg === 'lad' ? `<div class="ladder" id="ladwrap">${ladSVG(p.lad || { rungs: [] }, M, { sel: ladSel, sym: p.sym })}</div><div id="ladpanel">${ladPanel(p, M)}</div>` : `<textarea id="f-progon" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(draft)}</textarea><div class="row"><button class="btn primary" data-act="plcdl">⬇ Nạp xuống PLC</button>${draft !== (p.prog ?? pp.d) ? '<span class="muted">Có thay đổi chưa nạp</span>' : ''}</div>`}
+      <div id="progmsg" class="${pr.err ? 'perr' : 'pok'}">${pr.err ? esc(pr.err) + (st.good ? ' – PLC vẫn chạy bản cũ.' : '') : '✓ Chương trình trong PLC hợp lệ · ' + pr.stmts.length + ' lệnh xuất'}</div>
+      ${lg === 'lad' ? '' : '<div class="ladder" id="ladder"></div>'}${plcTagHTML(p)}<details class="psyn"><summary>Địa chỉ và cú pháp ${esc(M.short)}</summary><p>${esc(M.help)}</p>${plcSyntax(M, lg)}</details></div>`; }
+  return `<div class="plced"><div class="pm2"><label>Model PLC<select id="f-model">${Object.entries(PLC_MODELS).map(([k, m]) => `<option value="${k}"${k === (p.model || 'generic') ? ' selected' : ''}>${esc(m.n)}</option>`).join('')}</select></label>
+          <label>Ngôn ngữ<select id="f-lang">${M.langs.map(([k, n]) => `<option value="${k}"${k === lg ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
+          <div class="row wrap" style="margin-top:6px"><select id="f-preset" aria-label="Chương trình mẫu">${PLC_PRESETS.map((x, i) => (/TOF/.test(x[1]) && !M.tof) ? '' : `<option value="${i}">${esc(x[0])}</option>`).join('')}</select><button class="btn sm" data-act="preset">Nạp mẫu</button></div>
+          ${lg === 'lad' ? `<div class="ladder" id="ladwrap">${ladSVG(p.lad || { rungs: [] }, M, { sel: ladSel, sym: p.sym })}</div><div id="ladpanel">${ladPanel(p, M)}</div>` : `<textarea data-prop="prog" id="f-prog" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(p.prog ?? pp.d)}</textarea>`}<div id="progmsg" class="${pr.err ? 'perr' : 'pok'}">${pr.err ? esc(pr.err) : '✓ Hợp lệ · ' + pr.stmts.length + ' lệnh xuất'}</div>
+          <details class="psyn"><summary>Địa chỉ và cú pháp ${esc(M.short)} – ${esc((M.langs.find(x => x[0] === lg) || [, ''])[1])}</summary><p>${esc(M.help)}</p>${plcSyntax(M, lg)}</details>
+          ${lg === 'lad' ? `<details class="psyn" id="codebox"><summary>Mã lệnh tương đương (${esc(M.langs[1][1].split(' (')[0])})</summary><pre class="codepv" id="codepv">${esc(ladCode(p))}</pre></details>` : `<div class="ladder" id="ladder">${pr.err ? '' : ladderSVG(pr, null, M)}</div>`}<a class="glink" href="#plc" data-gmset="${esc(p.model || 'generic')}">📘 Mới học PLC? Mở Cẩm nang PLC</a></div>` + plcTagHTML(p);
+}
+function plcTagHTML(p) {
+  const pr = plcProgOf(p), sy = p.sym || {}; if (pr.err) return '';
+  const as = plcAddrs(pr), n = as.filter(x => sy[x]).length;
+  return `<details class="psyn" id="tagbox"${n ? '' : ''}><summary>🏷 Bảng tag – đặt tên cho địa chỉ (${n}/${as.length})</summary><p class="muted">Tên tag hiện dưới ký hiệu trên sơ đồ thang và trong bảng theo dõi, giống cột “Tag/Symbol” trong TIA Portal, GX Works.</p><table class="wtab tagt"><thead><tr><th>Địa chỉ</th><th>Tên tag</th></tr></thead><tbody>${as.map(x => `<tr><td><b>${esc(plcNm(p, x))}</b></td><td><input data-sym="${x}" value="${esc(sy[x] || '')}" maxlength="20" placeholder="vd. Start, Băng tải 1" autocomplete="off"></td></tr>`).join('')}</tbody></table></details>`;
 }
 function plcSyntax(M, lg) {
   const li = s => `<li>${s}</li>`;
@@ -5090,7 +5451,7 @@ function ladPanel(p, M) {
 }
 function ladRefresh(p) {
   const M = modelOf(p), pr = plcProgOf(p);
-  const w = $('#ladwrap'); if (w) w.innerHTML = ladSVG(p.lad || { rungs: [] }, M, { sel: ladSel });
+  const w = $('#ladwrap'); if (w) w.innerHTML = ladSVG(p.lad || { rungs: [] }, M, { sel: ladSel, sym: p.sym });
   const pn = $('#ladpanel'); if (pn) pn.innerHTML = ladPanel(p, M);
   const m = $('#progmsg'); if (m) { m.className = pr.err ? 'perr' : 'pok'; m.textContent = pr.err || '✓ Hợp lệ · ' + pr.stmts.length + ' lệnh xuất'; }
   const c = $('#codepv'); if (c) c.textContent = ladCode(p);
@@ -5211,11 +5572,59 @@ function mcuPinsHTML(p) { const st = S[p.tag] || {}, M = mcuM(p);
 function mcuLive() { const p = sel && sel.kind === 'part' && byId(sel.id); if (!p || p.type !== 'mcu' || !running) return; const st = S[p.tag] || {}, a = $('#mcuser'); if (!a) return;
   const txt = st.ser || ''; if (a.textContent !== txt) { const end = a.scrollTop + a.clientHeight >= a.scrollHeight - 8; a.textContent = txt; if (end) a.scrollTop = a.scrollHeight; }
   $('#mcupins').innerHTML = mcuPinsHTML(p); $('#mcuerr').textContent = st.err || ''; }
+let plcTab = 'mon', plcPick = '', plcDraft = {};
+const plcNm = (p, a) => { const M = modelOf(p); return /^AI/.test(a) ? M.ai(+a[2]) : ladName(M, a); };
+const PLC_KIND = { I: 'Ngõ vào', Q: 'Ngõ ra', M: 'Bit nhớ', T: 'Timer', C: 'Bộ đếm', A: 'Analog' };
+function plcVal(st, a) {
+  const F = st.force || {}, f = a in F ? F[a] : undefined, tm = (st.tm || {})[a];
+  if (/^AI/.test(a)) return { on: false, txt: Math.round((st.ais || [])[+a[2]] || 0) + ' %', f };
+  const phys = a[0] === 'I' ? !!(st.ins || [])[+a[3]] : null, on = f !== undefined ? f : a[0] === 'I' ? phys : !!(st.v || {})[a];
+  let txt = on ? 'ON' : 'OFF';
+  if (tm) txt += tm.k === 'CTU' ? ` · đếm ${tm.cv}/${tm.pv}` : ` · ${(tm.et / 1000).toFixed(1)}/${+(tm.pt / 1000).toFixed(2)} s`;
+  if (a[0] === 'I' && f !== undefined && phys !== f) txt += ` (dây thật: ${phys ? 'ON' : 'OFF'})`;
+  return { on, txt, f };
+}
+const plcRung = (p, a) => langOf(p) === 'lad' && p.lad ? (p.lad.rungs || []).find(r => r.o && r.o.a === a && /^(ton|tof|ctu)$/.test(r.o.k)) : null;
+function plcAddrAt(p, key) {
+  if (!p.lad || /^\d+$/.test(key)) return '';
+  const ks = key.split('/'), r = p.lad.rungs[+ks[0]]; if (!r) return '';
+  if (ks[1] === 'o') return (r.o && r.o.a) || ''; if (ks[1] === 'r') return (r.o && r.o.r) || '';
+  try { const path = ladParse(key), el = ladSeries(p.lad, path)[path[path.length - 1]]; return el && el.a && el.a[0] !== '#' ? el.a : ''; } catch (e) { return ''; }
+}
+function plcPickHTML(p) {
+  const a = plcPick;
+  if (!a) return `<div class="ladhint">👆 Chạm vào một ngõ vào/ra ở trên, một tiếp điểm/cuộn dây trên sơ đồ thang hoặc một dòng trong bảng theo dõi để <b>force</b> hoặc sửa giá trị khi PLC đang chạy.</div>`;
+  const k = a[0], nm = plcNm(p, a), r = plcRung(p, a), B = (v, l, c = '') => `<button class="btn sm ${c}" data-pf="${v}">${l}</button>`;
+  let h = `<div class="ppick"><div class="pph"><b>${esc(nm)}</b>${(p.sym || {})[a] ? `<span class="wsym">${esc(p.sym[a])}</span>` : ''}<span class="muted">${PLC_KIND[k] || ''}${nm !== a ? ' · ' + esc(a) : ''}</span><span class="ppv" data-w="${esc(a)}"><span class="wv"></span><span class="wf"></span></span><button class="x" data-pf="close" aria-label="Bỏ chọn">✕</button></div><div class="row wrap">`;
+  if (/^[IQM]/.test(k)) h += B('1', 'Force = 1 (ON)', 'f1b') + B('0', 'Force = 0 (OFF)', 'f0b') + B('x', 'Bỏ force') + (k !== 'I' ? B('t', 'Đảo giá trị 1 lần') : '');
+  if (k === 'T') h += r ? `<label class="pin">Thời gian đặt PT (giây)<input type="number" inputmode="decimal" min="0.1" step="0.1" data-ppt="${esc(a)}" value="${+r.o.t || 1}"></label>` : '<span class="muted">Đổi thời gian đặt ở tab “Sửa chương trình online”.</span>';
+  if (k === 'C') h += B('cr', 'Reset bộ đếm về 0') + (r ? `<label class="pin">Giá trị đặt PV<input type="number" inputmode="numeric" min="1" step="1" data-ppv="${esc(a)}" value="${+r.o.pv || 1}"></label>` : '');
+  const tip = { I: 'Force ngõ vào: PLC bỏ qua tín hiệu dây thật và dùng giá trị bạn ép – thử chương trình khi chưa có nút nhấn, cảm biến.', Q: 'Force ngõ ra: rơ le ngõ ra đóng/cắt theo giá trị ép dù chương trình nói gì – dùng để kiểm tra dây tới contactor, van, đèn. “Đảo giá trị 1 lần” chỉ ghi một lần, chương trình sẽ ghi đè ở lần quét sau nếu có cuộn dây điều khiển nó.', M: 'Bit nhớ: force giữ cố định; “Đảo giá trị 1 lần” giống Modify – hữu ích để nhảy bước trong chương trình tuần tự (SET/RESET).', T: 'Sửa thời gian đặt khi đang chạy: timer đang đếm vẫn giữ thời gian đã trôi.', C: 'Reset bộ đếm hoặc đổi giá trị đặt khi đang chạy.', A: 'Giá trị analog lấy từ dây 4–20 mA thật.' }[k];
+  return h + `</div><div class="ptip">${esc(tip || '')}${/^[IQ]/.test(k) ? ' <b>Ngoài thực tế:</b> force ngõ ra có thể làm máy chạy bất ngờ – báo người xung quanh và luôn gỡ force khi xong.' : ''}</div></div>`;
+}
+function plcOnHTML(p) {
+  const st = S[p.tag] || {}, M = modelOf(p), stop = st.mode === 'stop', pr = plcProgOf(p);
+  let h = `<div class="plcon"><div class="pmode"><div class="seg2"><button data-pm="run" class="${stop ? '' : 'on'}">▶ RUN</button><button data-pm="stop" class="${stop ? 'on' : ''}">■ STOP</button></div><span id="pmtxt"></span><button class="btn sm" data-pm="unforce" id="unforce">Bỏ hết force</button></div>
+    <div class="seg2 ptab"><button data-ptab="mon" class="${plcTab === 'mon' ? 'on' : ''}">👁 Giám sát & Force</button><button data-ptab="edit" class="${plcTab === 'edit' ? 'on' : ''}">✎ Sửa chương trình online</button></div>`;
+  if (plcTab === 'edit') return h + plcEdHTML(p, true) + '</div>';
+  const sy = p.sym || {}, chip = a => `<button class="ioc" data-pick="${a}" data-w="${a}">${esc(plcNm(p, a))}<i class="wf"></i>${sy[a] ? `<small>${esc(sy[a])}</small>` : ''}</button>`;
+  const addrs = plcAddrs(st.good || pr);
+  h += `<div class="io" id="plcio"><div class="iom">${esc(M.n)} · ${esc(langName(p))}</div><div>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => chip('I0.' + i)).join('')}</div><div>${[0, 1, 2, 3, 4, 5].map(i => chip('Q0.' + i)).join('')}</div></div>
+    <div id="plcpick">${plcPickHTML(p)}</div><div class="ladder" id="ladder"></div>
+    <details class="psyn" open><summary>Bảng theo dõi (Watch table) · ${addrs.length} địa chỉ</summary><table class="wtab"><thead><tr><th>Địa chỉ</th><th>Loại</th><th>Giá trị</th><th></th></tr></thead><tbody>${addrs.map(a => `<tr data-pick="${a}" data-w="${a}"><td><b>${esc(plcNm(p, a))}</b>${sy[a] ? `<small class="wsym">${esc(sy[a])}</small>` : ''}</td><td>${PLC_KIND[a[0]] || ''}</td><td class="wv"></td><td class="wf"></td></tr>`).join('')}</tbody></table></details>`;
+  return h + '</div>';
+}
 function plcLive() {
   const p = sel && sel.kind === 'part' && byId(sel.id); if (!p || p.type !== 'plc' || !running) return;
-  const st = S[p.tag] || {}, pr = plcProgOf(p), M = modelOf(p), io = $('#plcio'), ld = $('#ladder'); if (!io || !ld) return;
-  io.innerHTML = `<div class="iom">${esc(M.n)} · ${esc(langName(p))}</div><div>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${(st.ins || [])[i] ? 'on' : ''}">${esc(M.in(i))}</span>`).join('')}</div><div>${[0, 1, 2, 3, 4, 5].map(i => `<span class="${st.v && st.v['Q0.' + i] ? 'on q' : ''}">${esc(M.out(i))}</span>`).join('')}<span>${esc(M.ai(0))} ${Math.round((st.ais || [0])[0] * M.aiMax / 100)}</span><span>${esc(M.ai(1))} ${Math.round((st.ais || [0, 0])[1] * M.aiMax / 100)}</span></div>` + (st.err ? `<div class="perr">${esc(st.err)}</div>` : !st.psu ? '<div class="perr">PLC chưa có nguồn 220 V (L, N).</div>' : '');
-  ld.innerHTML = pr.err ? '' : langOf(p) === 'lad' ? ladSVG(p.lad || { rungs: [] }, M, { st, map: pr.map }) : ladderSVG(pr, st, M);
+  const st = S[p.tag] || {}, M = modelOf(p), cur = plcProgOf(p), pr = cur.err && st.good ? st.good : cur, lad = langOf(p) === 'lad';
+  const set = (el, h) => { if (el && el._h !== h) { el._h = h; el.innerHTML = h; } };
+  const nF = Object.keys(st.force || {}).length, uf = $('#unforce'); if (uf) { uf.disabled = !nF; uf.textContent = 'Bỏ hết force' + (nF ? ` (${nF})` : ''); }
+  const mt = $('#pmtxt'); if (mt) { const [c, t] = !st.psu ? ['perr', 'PLC chưa có nguồn 220 V (L, N)'] : st.err ? ['perr', 'Lỗi chương trình – CPU dừng: ' + st.err] : st.mode === 'stop' ? ['pwarn', 'CPU STOP – không quét chương trình, mọi ngõ ra TẮT'] : st.editErr ? ['pwarn', 'RUN với bản cũ – bản đang sửa lỗi: ' + st.editErr] : ['pok', 'CPU RUN – đang quét chương trình' + (nF ? ` · ${nF} địa chỉ đang force` : '')]; mt.className = c; mt.textContent = t; }
+  for (const el of document.querySelectorAll('#sheet [data-w]')) { const v = plcVal(st, el.dataset.w); el.classList.toggle('on', v.on); el.classList.toggle('f1', v.f === true); el.classList.toggle('f0', v.f === false); el.classList.toggle('psel', el.dataset.w === plcPick);
+    const t = el.querySelector('.wv'); if (t && t.textContent !== v.txt) t.textContent = v.txt; const f = el.querySelector('.wf'); if (f) f.textContent = v.f === undefined ? '' : 'F' + (v.f ? 1 : 0); }
+  const opt = { st, map: pr.map, force: st.force, tm: st.tm, sym: p.sym };
+  if (plcTab === 'edit') { if (lad) set($('#ladwrap'), ladSVG(p.lad || { rungs: [] }, M, cur.err ? { sel: ladSel, sym: p.sym } : Object.assign({ sel: ladSel }, opt))); else set($('#ladder'), pr.err ? '' : ladderSVG(pr, st, M)); return; }
+  set($('#ladder'), pr.err ? '' : lad ? ladSVG(p.lad || { rungs: [] }, M, opt) : ladderSVG(pr, st, M));
 }
 function ladderSVG(pr, st, M = PLC_MODELS.generic) {
   const CW = 78, CH = 50, live = !!st;
@@ -5286,8 +5695,18 @@ function termTap(k) {
   }
   draw(); status(); toolbar();
 }
+function mvDo(p, k) {
+  const d = P[p.type], r = d.op(p, k, T(S, p.tag), S) || {};
+  if (r.burn) { p.burnt = true; S.__mvBoom = (S.__mvBoom || 0) + 1; }
+  if (r.warn || r.msg) toast(r.warn || r.msg, r.warn ? 5000 : 2600);
+  step(); if (sel && sel.kind === 'part' && sel.id === p.id) sheet();
+}
 function interact(p, phase, lx, ly) {
   const d = P[p.type]; if (p.burnt) return;
+  if (d.tapz) {
+    const z = d.tapz.find(z => lx >= z[1] && lx <= z[3] && ly >= z[2] && ly <= z[4]); if (!z || phase !== 'down') return;
+    mvDo(p, z[0]); return;
+  }
   if (d.zones) {
     const z = d.zones.find(z => lx >= z[1] && lx <= z[3] && ly >= z[2] && ly <= z[4]); if (!z) return;
     const key = p.tag + '.' + z[0], st = T(S, key);
@@ -5304,18 +5723,29 @@ function interact(p, phase, lx, ly) {
   if (d.interact === 'breaker') { if (st.tripped) { st.tripped = false; st.on = true; } else st.on = !st.on; for (const q of proj.parts) if (q.tag === p.tag) q.on = st.on; if (st.on && S.__srcTrip) S.__srcTrip = false; autosave(); }
   if (d.interact === 'ol') st.tripped = !st.tripped;
 }
+/* tìm cực gần ngón tay nhất (bán kính tính theo pixel màn hình, không phụ thuộc mức zoom) */
+function nearTerm(cx, cy, px) {
+  const w = toWorld(cx, cy), R = px / view.k; let best = null, bd = R * R;
+  for (const p of proj.parts) { if (p.x - R > w.x || p.y - R > w.y || p.x + dw(p) + R < w.x || p.y + P[p.type].h + R < w.y) continue;
+    for (const t of termsOf(p)) { const dx = p.x + t[1] - w.x, dy = p.y + t[2] - w.y, d = dx * dx + dy * dy; if (d <= bd) { bd = d; best = p.id + ':' + t[0]; } } }
+  return best;
+}
 function bindEditor() {
   const svg = cv();
+  // iOS Safari: chặn phóng to cả trang bằng 2 ngón và nhấn đúp khi đang ở bàn làm việc
+  for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => { if (document.body.classList.contains('editing')) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   svg.addEventListener('pointerdown', e => {
     svg.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 2) { const [a, b] = [...pts.values()]; gest = { kind: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), k: view.k, vx: view.x, vy: view.y, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; return; }
-    const tEl = e.target.closest('[data-k]'), pEl = e.target.closest('[data-pid]'), wEl = e.target.closest('[data-wid]');
+    let tEl = e.target.closest('[data-k]'); const pEl = e.target.closest('[data-pid]'), wEl = e.target.closest('[data-wid]');
+    if ((!running || tool === 'meter') && !locked) { const nk = nearTerm(e.clientX, e.clientY, e.pointerType === 'mouse' ? 9 : pEl ? 12 : 24); if (nk) tEl = { dataset: { k: nk } }; }
     if (tool === 'meter' && tEl) { const k = tEl.dataset.k; probes = probes.length >= 2 ? [k] : [...probes, k]; if (probes.length === 2) measure(); else meterOut = ''; draw(); status(); gest = null; return; }
     if (!running && tEl && !locked) { termTap(tEl.dataset.k); gest = null; return; }
     if (pEl) {
       const p = byId(pEl.dataset.pid);
-      if (running) { const wp = toWorld(e.clientX, e.clientY); interact(p, 'down', wp.x - p.x, wp.y - p.y); const info = p.burnt || P[p.type].leak || P[p.type].ana || /^(plc|tcon|dhdn|dhs|rcbo|rn|eocr|mpcb|tm|tmoff|tmfl|tmyd|tmtwin|bt|robot|mcu|relay5|servo|lcd16|npn|lm7805|l298n|rbvp|dc3|dc6|dc2t|dcrung|dcdc|bom3|quathut3|s_olnc|s_olno|s_ol3|s_tcoil|s_tcoffd|s_m3|s_m6)$/.test(p.type); sel = info ? { kind: 'part', id: p.id } : null; sheet(); step(); gest = null; return; }
+      if (running) { const wp = toWorld(e.clientX, e.clientY); interact(p, 'down', wp.x - p.x, wp.y - p.y); const info = p.burnt || P[p.type].leak || P[p.type].ana || /^(plc|tcon|dhdn|dhs|rcbo|rn|eocr|mpcb|tm|tmoff|tmfl|tmyd|tmtwin|bt|robot|phanloai|tutt|mba|dctt|mcu|relay5|servo|lcd16|npn|lm7805|l298n|rbvp|dc3|dc6|dc2t|dcrung|dcdc|bom3|quathut3|s_olnc|s_olno|s_ol3|s_tcoil|s_tcoffd|s_m3|s_m6)$/.test(p.type); sel = info ? { kind: 'part', id: p.id } : null; sheet(); step(); gest = null; return; }
       if (locked) { sel = { kind: 'part', id: p.id }; sheet(); draw(); gest = { kind: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: true }; return; }
       const w = toWorld(e.clientX, e.clientY);
       gest = { kind: 'drag', p, ox: w.x - p.x, oy: w.y - p.y, sx: e.clientX, sy: e.clientY, moved: false };
@@ -5326,6 +5756,7 @@ function bindEditor() {
     gest = { kind: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false };
   });
   svg.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && !pts.size) { const wEl = e.target.closest('[data-wid]'); setHov(wEl ? { kind: 'wire', id: wEl.dataset.wid } : null); }
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (!gest) return;
@@ -5351,6 +5782,7 @@ function bindEditor() {
     if (!pts.size) gest = null;
     if (pressedTags.size) { for (const t of pressedTags) T(S, t).pressed = false; pressedTags.clear(); if (running) step(); }
   };
+  svg.addEventListener('pointerleave', () => setHov(null));
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
   svg.addEventListener('wheel', e => {
     e.preventDefault();
@@ -5375,9 +5807,27 @@ function bindEditor() {
     proj.parts.push(p); sel = { kind: 'part', id: p.id }; autosave(); draw(); sheet(); status(); toolbar();
     $('#psheet').hidden = true; toast('Đã thêm ' + P[type].short + (p.tag ? ' ' + p.tag : ''));
   });
+  $('#sheet').addEventListener('pointerdown', e => {
+    if (!running || !sel || sel.kind !== 'part') return; const p = byId(sel.id); if (!p || p.type !== 'plc') return;
+    const lp = e.target.closest('[data-lp]'); if (!lp) return;
+    if (plcTab === 'edit') { ladSel = lp.dataset.lp; ladRefresh(p); plcLive(); return; }
+    const a = plcAddrAt(p, lp.dataset.lp); if (a) { plcPick = a; $('#plcpick').innerHTML = plcPickHTML(p); plcLive(); }
+  });
   $('#sheet').addEventListener('click', e => {
+    { const mo = e.target.closest('[data-mvop]'); if (mo && running && sel && sel.kind === 'part') { const p = byId(sel.id); if (p && P[p.type].op) { mvDo(p, mo.dataset.mvop); return; } } }
+    { const pm = e.target.closest('[data-pm]'), pt = e.target.closest('[data-ptab]'), pk = e.target.closest('[data-pick]'), pf = e.target.closest('[data-pf]'), p = sel && sel.kind === 'part' && byId(sel.id);
+      if (p && p.type === 'plc' && running && (pm || pt || pk || pf)) { const st = T(S, p.tag);
+        if (pt) { plcTab = pt.dataset.ptab; sheet(); return; }
+        if (pm) { const v = pm.dataset.pm; if (v === 'unforce') { st.force = {}; toast('Đã gỡ toàn bộ force'); } else { st.mode = v; toast(v === 'stop' ? 'PLC chuyển sang STOP' : 'PLC chuyển sang RUN'); } step(); if (v !== 'unforce') sheet(); else { $('#plcpick') && ($('#plcpick').innerHTML = plcPickHTML(p)); plcLive(); } return; }
+        if (pk) { plcPick = pk.dataset.pick === plcPick ? '' : pk.dataset.pick; $('#plcpick').innerHTML = plcPickHTML(p); plcLive(); return; }
+        if (pf) { const v = pf.dataset.pf, a = plcPick; st.force = st.force || {};
+          if (v === 'close') { plcPick = ''; $('#plcpick').innerHTML = plcPickHTML(p); plcLive(); return; }
+          if (v === '1' || v === '0') st.force[a] = v === '1'; else if (v === 'x') delete st.force[a];
+          else if (v === 't') { if (a in st.force) { toast('Đang force – bỏ force trước khi đảo giá trị'); return; } st.v = st.v || {}; st.v[a] = !st.v[a]; }
+          else if (v === 'cr') { for (const k in st.fb || {}) if (k.startsWith(a + '@')) st.fb[k].c = 0; (st.val || {})[a] = 0; toast('Đã reset ' + plcNm(p, a)); }
+          step(); plcLive(); return; } } }
     const lp = e.target.closest('[data-lp]'), la = e.target.closest('[data-lad]');
-    if ((lp || la) && sel && sel.kind === 'part' && !running) { const p = byId(sel.id); if (p && p.type === 'plc') { if (lp) { ladSel = lp.dataset.lp; ladRefresh(p); } else ladAction(p, la.dataset.lad); return; } }
+    if ((lp && !running || la && (!running || plcTab === 'edit')) && sel && sel.kind === 'part') { const p = byId(sel.id); if (p && p.type === 'plc') { if (lp) { ladSel = lp.dataset.lp; ladRefresh(p); } else ladAction(p, la.dataset.lad); return; } }
     const a = e.target.closest('[data-act]'), wc = e.target.closest('[data-wc]');
     const vk = e.target.closest('[data-vk]'); if (vk) { const pp = sel && byId(sel.id); if (pp && pp.type === 'bt') vfdKey(pp, vk.dataset.vk); return; }
     if (a && a.dataset.act === 'wires') { wireSheet(); return; }
@@ -5396,11 +5846,15 @@ function bindEditor() {
     if (act === 'mex' && p) { snap(); p.code = MCU_EX[p.mm || 'uno'][+$('#f-mex').value][1]; autosave(); sheet(); draw(); }
     if (act === 'vquick' && p) { snap(); const q = VQUICK[+$('#f-vq').value][1], M = vfdM(p); p.vp = Object.assign(p.vp || {}, { cmd: q.cmd, ref: q.ref === 'ms' ? (M.msRef ?? 0) : q.ref }); delete p.vp.m79; autosave(); sheet(); if (running) step(); else draw(); toast('Đã cài: ' + VQUICK[+$('#f-vq').value][0]); }
     if (act === 'vreset' && p) { snap(); vfdReset(p); autosave(); sheet(); if (running) step(); else draw(); toast('Đã khôi phục cài đặt gốc'); }
+    if (act === 'plcdl' && p) { const d = plcDraft[p.id] ?? p.prog, c = plcCompileFor(p.model || 'generic', langOf(p), d), m = $('#progmsg');
+      if (c.err) { m.className = 'perr'; m.textContent = 'Không nạp được – ' + c.err + '. PLC vẫn chạy chương trình cũ.'; return; }
+      snap(); p.prog = d; delete plcDraft[p.id]; autosave(); step(); sheet(); toast('Đã nạp chương trình xuống PLC (đang RUN)'); return; }
     if (act === 'preset' && p) { snap(); const t = presetText(+$('#f-preset').value, p.model || 'generic', langOf(p)); if (langOf(p) === 'lad') { p.lad = JSON.parse(t); ladSel = ''; } else p.prog = t; autosave(); sheet(); draw(); }
   });
   $('#sheet').addEventListener('input', e => {
     if (e.target.id === 'f-ana') { const p = byId(sel.id), an = typeof P[p.type].ana === 'function' ? P[p.type].ana(p) : P[p.type].ana; T(S, p.tag).val = +e.target.value; $('#anav').textContent = (+e.target.value).toFixed(an.step < 1 ? 1 : 0) + ' ' + an.unit; if (running) step(); return; }
     if (e.target.id === 'f-code') { const p = byId(sel.id); p.code = e.target.value.slice(0, 20000); autosave(); const c = mcCompile(p.code), m = $('#mcumsg'); m.className = c.err ? 'perr' : 'pok'; m.textContent = c.err ? c.err : '✓ Biên dịch được · ' + Object.keys(c.prog.fns).length + ' hàm'; return; }
+    if (e.target.id === 'f-progon') { const p = byId(sel.id); plcDraft[p.id] = e.target.value.slice(0, 6000); const c = plcCompileFor(p.model || 'generic', langOf(p), plcDraft[p.id]), m = $('#progmsg'); m.className = c.err ? 'perr' : 'pok'; m.textContent = c.err ? 'Bản đang sửa lỗi: ' + c.err : '✓ Bản đang sửa hợp lệ · ' + c.stmts.length + ' lệnh xuất – bấm Nạp xuống PLC'; return; }
     if (e.target.id === 'f-prog') { const p = byId(sel.id); p.prog = e.target.value.slice(0, 6000); autosave(); const pr = plcProgOf(p); const m = $('#progmsg'); m.className = pr.err ? 'perr' : 'pok'; m.textContent = pr.err || '✓ Hợp lệ · ' + pr.stmts.length + ' lệnh xuất'; $('#ladder').innerHTML = pr.err ? '' : ladderSVG(pr, null, modelOf(p)); draw(); return; }
     if (e.target.id === 'f-name') { proj.name = e.target.value.slice(0, 60) || 'Dự án'; autosave(); return; }
     if (e.target.id === 'f-snd') { sndOn = e.target.checked; LS.set('xdd.snd', sndOn); return; }
@@ -5426,6 +5880,10 @@ function bindEditor() {
       if (e.target.dataset.vpar !== undefined) { snap(); vfdSet(p, vfdRows(p)[+e.target.dataset.vpar], e.target.value); autosave(); $('#vtblw').innerHTML = vfdTable(p); vfdRefresh(p); if (running) step(); else draw(); return; }
     }
     if (!p || p.type !== 'plc') return;
+    if (e.target.dataset.sym) { const k = e.target.dataset.sym, v = e.target.value.trim().slice(0, 20); snap(); p.sym = Object.assign({}, p.sym); if (v) p.sym[k] = v; else delete p.sym[k]; if (!Object.keys(p.sym).length) delete p.sym; autosave(); if (langOf(p) === 'lad') ladRefresh(p); return; }
+    if (e.target.dataset.ppt || e.target.dataset.ppv) { const a = e.target.dataset.ppt || e.target.dataset.ppv, r = plcRung(p, a); if (!r) return; snap();
+      if (e.target.dataset.ppt) r.o.t = Math.max(0.1, Math.round((+e.target.value || 1) * 10) / 10); else r.o.pv = Math.max(1, Math.round(+e.target.value || 1));
+      autosave(); if (running) step(); toast('Đã nạp giá trị mới xuống PLC'); return; }
     const lf = e.target.dataset.lf;
     if (lf) { const s = ladGetSel(p), v = e.target.value; snap();
       if (s.t === 'el') { const el = s.el; if (lf === 'k') el.k = v; else if (lf === 'a') { el.a = v; if (el.k === 'cmp' && /^C/.test(v)) el.v = Math.max(1, Math.round(+el.v || 1)); } else if (lf === 'op') el.op = v; else if (lf === 'v') { const M = modelOf(p); el.v = /^AI/.test(el.a) ? Math.max(0, Math.min(100, +v / M.aiMax * 100)) : Math.round(+v || 0); } }
@@ -5547,7 +6005,7 @@ const fmtDate = t => t ? new Date(t).toLocaleString('vi-VN', { day: '2-digit', m
 const projRow = x => `<div class="prow"><button class="pthumb" data-open="${esc(x.id)}">${staticSVG(x, 20)}</button><div class="pinfo"><b>${esc(x.name)}</b><span>${esc(MODES[x.mode] ? MODES[x.mode].n : '')} · ${x.parts.length} thiết bị · ${x.wires.length} dây · ${fmtDate(x.updated)}</span></div><div class="pact"><button class="btn sm" data-open="${esc(x.id)}">Mở</button><button class="btn sm" data-export="${esc(x.id)}">Xuất</button><button class="btn sm danger" data-delp="${esc(x.id)}">Xoá</button></div></div>`;
 function pageTemplates() {
   return `<section class="band"><h1 class="pt">Bài mẫu</h1><p class="lead">Mỗi bài mở thành một bản sao của bạn để chỉnh sửa, kèm các bước thao tác. Mạch đã được kiểm tra chạy đúng.</p>
-  ${['Công nghiệp', 'Dân dụng', 'Vi điều khiển', 'Sơ đồ nguyên lý'].map(c => `<h2>${c}</h2><div class="tgrid">${TPL.map((t, i) => t.cat === c ? `<article class="tbig"><button class="thumb" data-tpl="${i}" aria-label="Mở ${esc(t.name)}">${staticSVG(t, 30)}</button><div class="tb-b"><span class="tc-cat">${esc(t.lvl)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><button class="btn primary sm" data-tpl="${i}">Mở bài</button></div></article>` : '').join('')}</div>`).join('')}</section>`;
+  ${['Công nghiệp', 'Trung thế', 'Dân dụng', 'Vi điều khiển', 'Sơ đồ nguyên lý'].map(c => `<h2>${c}</h2><div class="tgrid">${TPL.map((t, i) => t.cat === c ? `<article class="tbig"><button class="thumb" data-tpl="${i}" aria-label="Mở ${esc(t.name)}">${staticSVG(t, 30)}</button><div class="tb-b"><span class="tc-cat">${esc(t.lvl)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><button class="btn primary sm" data-tpl="${i}">Mở bài</button></div></article>` : '').join('')}</div>`).join('')}</section>`;
 }
 function pageLibrary() {
   const groups = [...PAL.ind, ...PAL.dom.map(([g, ts]) => ['Dân dụng · ' + g, ts]), ...PAL.mcu.map(([g, ts]) => ['Vi điều khiển · ' + g, ts.map(t => t.startsWith('mcu:') ? 'mcu' : t)])];
@@ -5565,7 +6023,7 @@ function pageSymbols() {
 }
 const GM_LABEL = { s71200: 'Siemens S7-1200', s7200: 'S7-200 SMART', fx: 'Mitsubishi FX3U', dvp: 'Delta DVP', cp1e: 'Omron CP1E', xbc: 'LS XBC', generic: 'Chuẩn IEC' };
 const gmKey = () => { const k = LS.get('xdd.gmodel', 's71200'); return PLC_MODELS[k] ? k : 's71200'; };
-const GSEC = [['g-gioi', 'PLC là gì'], ['g-quet', 'Chu kỳ quét'], ['g-day', 'Đấu dây vào / ra'], ['g-dc', 'Địa chỉ theo hãng'], ['g-bai', 'Bài học LAD'], ['g-qt', 'Quy trình làm bài'], ['g-loi', 'Lỗi thường gặp'], ['g-at', 'An toàn'], ['g-kt', 'Tự kiểm tra']];
+const GSEC = [['g-gioi', 'PLC là gì'], ['g-quet', 'Chu kỳ quét'], ['g-day', 'Đấu dây vào / ra'], ['g-dc', 'Địa chỉ theo hãng'], ['g-bai', 'Bài học LAD'], ['g-qt', 'Quy trình làm bài'], ['g-onl', 'Giám sát online & Force'], ['g-loi', 'Lỗi thường gặp'], ['g-at', 'An toàn'], ['g-kt', 'Tự kiểm tra']];
 function gLesson(L, i, key) {
   const M = PLC_MODELS[key], noTof = !M.tof && L.ladNoTof, lad = noTof ? L.ladNoTof : L.lad;
   const c = plcCompileFor(key, 'lad', JSON.stringify(lad)), alt = M.langs.find(l => l[0] !== 'lad' && l[0] !== 'expr');
@@ -5668,7 +6126,27 @@ function pagePLC() {
       <li><b>Lưu chương trình, ghi chú tên các địa chỉ</b> và in bảng I/O dán trong cánh tủ.</li></ol>
   </section>
 
-  <section class="gsec" id="g-loi"><h2>7. Lỗi thường gặp và cách xử lý</h2>
+  <section class="gsec" id="g-onl"><h2>7. Giám sát online, Force và sửa chương trình khi đang chạy</h2>
+    <p>Khi PLC đang <b>RUN</b>, kỹ thuật viên ít khi dừng máy để tìm lỗi. Phần mềm lập trình cho phép “nhìn vào bên trong” PLC và tác động trực tiếp. Trong app: bấm <b>▶ Chạy</b>, chạm vào PLC là có đủ các công cụ dưới đây.</p>
+    <div class="gscroll"><table class="gtbl"><thead><tr><th>Công cụ</th><th>Làm gì</th><th>Dùng khi nào</th></tr></thead><tbody>
+      ${[['Giám sát online (Monitor)', 'Sơ đồ thang tô màu theo dòng điện thật: nhánh nào thông thì sáng, timer hiện thời gian đã đếm (ET), bộ đếm hiện số đếm (CV).', 'Tìm vì sao một ngõ ra không lên: lần từ cuộn dây ngược về, tiếp điểm nào chưa thông là chỗ cần kiểm tra.'],
+        ['Bảng theo dõi (Watch table)', 'Liệt kê các địa chỉ trong chương trình và giá trị hiện tại.', 'Theo dõi nhiều bit nhớ, timer, bộ đếm cùng lúc.'],
+        ['Force (ép giá trị)', 'Ép một ngõ vào, ngõ ra hoặc bit nhớ luôn = 1 hoặc = 0, bất kể dây thật hay chương trình. PLC báo đèn F (FORCE).', 'Thử chương trình khi chưa có cảm biến; kiểm tra dây từ ngõ ra tới contactor, van.'],
+        ['Modify / đảo giá trị 1 lần', 'Ghi giá trị một lần; lần quét sau chương trình có thể ghi đè.', 'Nhảy bước trong chương trình tuần tự (SET/RESET bit nhớ), reset bộ đếm.'],
+        ['Sửa online (Download in RUN)', 'Sửa sơ đồ thang hoặc mã lệnh và nạp xuống khi PLC vẫn chạy; timer, bộ đếm giữ giá trị.', 'Đổi thời gian timer, thêm điều kiện an toàn mà không cần dừng dây chuyền.'],
+        ['RUN / STOP', 'STOP: PLC ngừng quét, mọi ngõ ra tắt. Chuyển lại RUN thì bit nhớ thường, timer, bộ đếm được xoá về 0.', 'Trước khi sửa lớn hoặc khi cần dừng an toàn.']].map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="gtip"><b>Tên gọi trong phần mềm các hãng:</b> Siemens TIA Portal: Monitor (biểu tượng kính), Watch table, Force table, Modify. S7-200 SMART: Program Status, Status Chart, Force. Mitsubishi GX Works: Monitor, Device test (Modify value), Online program change. Delta ISPSoft/WPLSoft: Monitor, Force ON/OFF, Online edit. Omron CX-Programmer: Monitor, Force On/Off, Online Edit. LS XG5000: Monitor, Forced I/O, Online editing.</div>
+    <ol class="gsteps">
+      <li>Mở bài <b>PLC điều khiển động cơ</b>, bấm <b>▶ Chạy</b>, chạm vào PLC.</li>
+      <li>Chạm <b>${esc(M.in(0))}</b> → <b>Force = 1</b>: động cơ chạy dù chưa nhấn nút Start. Bấm <b>Bỏ force</b>: động cơ vẫn chạy vì đã tự giữ.</li>
+      <li>Chạm <b>${esc(M.out(0))}</b> → <b>Force = 0</b>: contactor nhả dù chương trình đang giữ – đây là cách kiểm tra dây ngõ ra.</li>
+      <li>Chuyển sang tab <b>Sửa chương trình online</b>, thêm một tiếp điểm vào mạch 1: thay đổi có tác dụng ngay mà không cần dừng.</li>
+      <li>Bấm <b>Bỏ hết force</b> trước khi kết thúc. Ngoài thực tế, quên gỡ force là lỗi nguy hiểm: máy chạy sai mà chương trình nhìn vẫn đúng.</li></ol>
+    <div class="gtip warn"><b>An toàn:</b> force ngõ ra làm thiết bị chạy bất ngờ, bỏ qua mọi khoá liên động trong chương trình. Chỉ force khi đã báo người xung quanh, có người đứng ở nút dừng khẩn, và ghi lại những gì đã force.</div>
+  </section>
+
+  <section class="gsec" id="g-loi"><h2>8. Lỗi thường gặp và cách xử lý</h2>
     <div class="gscroll"><table class="gtbl"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Cách xử lý</th></tr></thead><tbody>
       ${[['Nhấn nút mà đèn ngõ vào trên PLC không sáng', 'Chưa nối chân chung ' + M.lab['1M'] + ', hoặc nối sai cực so với cảm biến PNP/NPN; nút chưa có +24 V', 'Đo điện áp giữa ngõ vào và chân chung khi nhấn: phải có khoảng 24 V'],
         ['Đèn ngõ vào sáng nhưng chương trình không phản ứng', 'PLC đang STOP, chưa nạp chương trình, hoặc vẽ sai địa chỉ', 'Chuyển RUN, xem sơ đồ thang online, đối chiếu bảng I/O'],
@@ -5684,7 +6162,7 @@ function pagePLC() {
         ...(key === 'cp1e' ? [['Timer chạy sai thời gian', 'Ghi TIM 000 50 thiếu dấu #', 'Ghi đúng TIM 000 #50']] : [])].map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
   </section>
 
-  <section class="gsec" id="g-at"><h2>8. An toàn khi làm PLC</h2>
+  <section class="gsec" id="g-at"><h2>9. An toàn khi làm PLC</h2>
     <ul class="gread">
       <li>Cắt nguồn, khóa aptomat và treo biển trước khi đấu hoặc sửa dây. Ngõ ra Relay có thể đang mang điện 220 V từ chân chung.</li>
       <li><b>Dừng khẩn (E-Stop) phải cắt bằng phần cứng</b>: nối tiếp trực tiếp vào nguồn cuộn dây contactor, đồng thời báo thêm một tiếp điểm về PLC. Không chỉ dựa vào chương trình, vì PLC có thể treo hoặc chương trình có thể sai.</li>
@@ -5694,7 +6172,7 @@ function pagePLC() {
       <li>Sao lưu chương trình đang chạy trước khi sửa. Hạn chế sửa trực tiếp (online edit) khi máy đang chạy nếu chưa chắc chắn.</li></ul>
   </section>
 
-  <section class="gsec" id="g-kt"><h2>9. Tự kiểm tra</h2>
+  <section class="gsec" id="g-kt"><h2>10. Tự kiểm tra</h2>
     <p class="muted">Chọn đáp án để xem giải thích.</p>
     ${GP.quiz.map((q, qi) => { const ord = [0, 1, 2].sort((a, b) => ((a * 7 + qi * 3) % 5) - ((b * 7 + qi * 3) % 5)); return `<div class="qz"><p><b>Câu ${qi + 1}.</b> ${esc(q[0])}</p><div class="qopts">${ord.map(o => `<button class="qopt" data-gq="${qi}" data-o="${o}">${esc(q[1][o])}</button>`).join('')}</div><p class="qex" hidden>${esc(q[3])}</p></div>`; }).join('')}
   </section>

@@ -3,6 +3,9 @@
 Bàn thực hành điện ảo chạy trên trình duyệt: đấu dây tủ điện công nghiệp, đi dây điện nhà và chạy thử sơ đồ nguyên lý.
 
 ## Tính năng
+- **Trung thế 22 kV / 6 kV**: lưới 22 kV, FCO, chống sét van, tủ máy cắt (dao cách ly + VCB + tiếp địa + khóa liên động), máy biến áp 22/0,4 – 22/6,3 – 6/0,4 kV, động cơ 6 kV, ACB tổng hạ thế
+- **Bài PLC băng tải + xi lanh đẩy hàng** (trạm 2 băng tải có hoạt hình) và **bảng tag** đặt tên cho địa chỉ PLC
+- **PLC online**: khi đang chạy có thể Force ngõ vào/ra/bit nhớ, chuyển RUN/STOP, xem ET/CV của timer – bộ đếm, sửa chương trình online (Download in RUN)
 - 3 chế độ: **Đấu dây công nghiệp**, **Điện dân dụng**, **Sơ đồ nguyên lý** (ký hiệu IEC chạy mô phỏng được)
 - 174 linh kiện: aptomat, RCBO, cầu chì, contactor, rơ le nhiệt, timer, biến tần, SSR, động cơ 3 pha / 6 đầu / 2 tốc độ / DC, điện trở nhiệt 3 pha, đèn huỳnh quang, công tơ, ampe kế, vôn kế, biến dòng 3 pha, đồng hồ đa năng…
 - Đủ loại cảm biến: tiệm cận cảm ứng / điện dung, quang khuếch tán / gương / thu-phát, sợi quang, màu, laser, siêu âm, cảm biến từ xi lanh, màn chắn an toàn, PT100, can nhiệt K, cảm biến 4–20 mA, báo khói, gas, mưa, rung, dòng chảy, từ cửa…
