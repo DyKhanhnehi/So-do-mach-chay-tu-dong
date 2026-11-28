@@ -5735,10 +5735,16 @@ function bindEditor() {
   // iOS Safari: chặn phóng to cả trang bằng 2 ngón và nhấn đúp khi đang ở bàn làm việc
   for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => { if (document.body.classList.contains('editing')) e.preventDefault(); }, { passive: false });
   svg.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // iOS đôi khi không gửi pointerup cho ngón thứ hai → ngón "ma" kẹt lại làm 1 ngón chạm cũng bị hiểu là chụm 2 ngón (zoom loạn, không nối được dây)
+  const tEnd = e => { if (!e.touches.length) { pts.clear(); if (gest && gest.kind === 'pinch') gest = null; } };
+  svg.addEventListener('touchend', tEnd); svg.addEventListener('touchcancel', tEnd);
+  for (const ev of ['blur', 'pagehide']) window.addEventListener(ev, () => { pts.clear(); gest = null; });
+  document.addEventListener('visibilitychange', () => { pts.clear(); gest = null; });
   svg.addEventListener('pointerdown', e => {
-    svg.setPointerCapture(e.pointerId);
+    if (e.pointerType !== 'mouse' && e.isPrimary) pts.clear();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; gest = { kind: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), k: view.k, vx: view.x, vy: view.y, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; return; }
+    if (pts.size >= 2) { const ids = [...pts.keys()].slice(-2), [a, b] = ids.map(i => pts.get(i)); gest = { kind: 'pinch', ids, d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), k: view.k, vx: view.x, vy: view.y, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; if (pending) { pending = null; status(); } return; }
     let tEl = e.target.closest('[data-k]'); const pEl = e.target.closest('[data-pid]'), wEl = e.target.closest('[data-wid]');
     if ((!running || tool === 'meter') && !locked) { const nk = nearTerm(e.clientX, e.clientY, e.pointerType === 'mouse' ? 9 : pEl ? 12 : 24); if (nk) tEl = { dataset: { k: nk } }; }
     if (tool === 'meter' && tEl) { const k = tEl.dataset.k; probes = probes.length >= 2 ? [k] : [...probes, k]; if (probes.length === 2) measure(); else meterOut = ''; draw(); status(); gest = null; return; }
@@ -5760,8 +5766,8 @@ function bindEditor() {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (!gest) return;
-    if (gest.kind === 'pinch' && pts.size === 2) {
-      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), k = Math.min(3, Math.max(0.15, gest.k * d / gest.d));
+    if (gest.kind === 'pinch') {
+      const a = pts.get(gest.ids[0]), b = pts.get(gest.ids[1]); if (!a || !b) return; const d = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), k = Math.min(3, Math.max(0.15, gest.k * d / gest.d));
       const r = svg.getBoundingClientRect(), mx = gest.mx - r.left, my = gest.my - r.top;
       view.k = k; view.x = mx - (mx - gest.vx) * k / gest.k + ((a.x + b.x) / 2 - gest.mx); view.y = my - (my - gest.vy) * k / gest.k + ((a.y + b.y) / 2 - gest.my);
       draw(); return;
@@ -5778,7 +5784,7 @@ function bindEditor() {
     pts.delete(e.pointerId);
     if (gest && gest.kind === 'drag' && gest.moved) autosave();
     if (gest && gest.kind === 'pan' && !gest.moved) { if (sel || pending) { sel = null; pending = null; sheet(); draw(); status(); } if (tool === 'meter') { probes = []; meterOut = ''; draw(); status(); } }
-    if (pts.size < 2 && gest && gest.kind === 'pinch') gest = null;
+    if (gest && gest.kind === 'pinch' && gest.ids.includes(e.pointerId)) gest = null;
     if (!pts.size) gest = null;
     if (pressedTags.size) { for (const t of pressedTags) T(S, t).pressed = false; pressedTags.clear(); if (running) step(); }
   };
