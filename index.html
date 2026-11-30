@@ -441,8 +441,22 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .h3btn{display:none}.hero-p.has3d .h3btn{display:inline-flex;position:absolute;right:12px;bottom:12px;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;background:#fff;color:#0f3290;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer}
 @media (max-width:760px){.v3ctl{top:auto;bottom:54px;transform:none;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 90px)}.v3ctl button{width:40px;height:40px}}
 /* ===== bảng bài học: Hướng dẫn / Mạch điện / Tính toán ===== */
-.guide{display:flex;flex-direction:column;padding:0;overflow:hidden;left:12px;right:auto;top:62px;bottom:auto;width:372px;max-height:calc(100% - 128px);border-radius:16px;transition:width .25s,max-height .25s}
-.guide.big{width:min(780px,calc(100% - 110px));max-height:calc(100% - 80px)}
+/* khung bài học: cột trái (màn ngang) hoặc tấm dưới đáy (màn dọc/hẹp) – mô phỏng tự thu vào phần còn trống */
+.guide{display:flex;flex-direction:column;padding:0;overflow:hidden;left:12px;right:auto;top:62px;bottom:auto;width:372px;max-height:calc(100% - 118px);border-radius:16px}
+.guide.big{max-height:calc(100% - 110px)}
+.ed.gbot .guide{left:8px;right:64px;top:auto;bottom:8px;width:auto;border-radius:18px}
+.ed.gbot .lp-h{padding-top:14px}
+.ed.gside .v3ctl{left:calc(var(--lpr,384px) + 12px)}
+.ed.gbot .v3ctl{top:56px;bottom:auto;transform:none;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 90px)}
+.ed.gbot .v3ctl button{width:40px;height:40px}
+.lpgrip{position:absolute;z-index:2;touch-action:none}
+.ed.gside .lpgrip{top:0;bottom:0;right:0;width:10px;cursor:ew-resize}
+.ed.gbot .lpgrip{left:0;right:0;top:0;height:13px;cursor:ns-resize}
+.lpgrip::after{content:'';position:absolute;border-radius:3px;background:var(--line);transition:background .15s}
+.ed.gside .lpgrip::after{right:3px;top:50%;width:4px;height:44px;margin-top:-22px}
+.ed.gbot .lpgrip::after{top:5px;left:50%;width:44px;height:4px;margin-left:-22px}
+.lpgrip:hover::after,.guide.drag .lpgrip::after{background:var(--co)}
+.guide.drag{user-select:none;-webkit-user-select:none}
 .lp-h{display:flex;align-items:center;gap:6px;padding:10px 10px 8px 10px}
 .lp-h .x{margin-left:0;width:34px;height:34px;border-radius:10px}
 .lpn,.lpb{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 20px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -519,16 +533,11 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .cord{fill:none;stroke:light-dark(#3b4450,#b8c2cc);stroke-width:2.6;stroke-linecap:round}
 .ap-n{paint-order:stroke;stroke:var(--plate);stroke-width:4px;stroke-linejoin:round}
 .plug0{fill:light-dark(#3b4450,#b8c2cc)}
-@media (min-width:761px){.ed.gopen .v3ctl{left:396px}.ed.gopen:has(.guide.big) .v3ctl{left:auto;right:84px}}
 @media (max-width:760px){
- .guide{left:8px;right:64px;top:auto;bottom:8px;width:auto;max-height:46%;padding:0;border-radius:18px}
- .guide.big{width:auto;max-height:calc(100% - 70px)}
  .lp-h{padding:8px 8px 6px}.lpn,.lpb,.lp-h .x{width:32px;height:32px}
  .lpt b{font-size:14px;-webkit-line-clamp:1}
  .lptabs button{min-height:32px;font-size:13px}
  .lpbody{padding:8px 10px 12px}
- .ed.gopen .v3ctl{bottom:auto;top:56px}
- .ed.gopen .status{bottom:auto}
 }
 </style>
 </head>
@@ -6212,12 +6221,7 @@ function ladderSVG(pr, st, M = PLC_MODELS.generic) {
 }
 function fit() {
   if (v3on && v3) { v3.home(); return; }
-  const st = $('#stage').getBoundingClientRect(), b = bbox(proj), pad = 40;
-  const g = $('#guide'), gOn = !g.hidden, mob = st.width <= 760;
-  const gw = gOn && !mob && st.width > 900 ? 390 : 0, gh = gOn && mob ? Math.min(st.height * 0.6, g.getBoundingClientRect().height + 6) : 0;
-  const W = st.width - gw - 80, Hh = st.height - pad * 2 - 60 - gh;
-  const k = Math.min(1.4, Math.max(0.2, Math.min((W - pad * 2) / (b.x1 - b.x0 || 1), Hh / (b.y1 - b.y0 || 1))));
-  view.k = k; view.x = gw + (W - (b.x1 - b.x0) * k) / 2 - b.x0 * k; view.y = pad + 24 + Math.max(0, (Hh - (b.y1 - b.y0) * k) / 2) * (gh ? 1 : 0) - b.y0 * k;
+  refitT++; Object.assign(view, fitView());
   draw();
 }
 function openEditor(pr) {
@@ -6402,7 +6406,7 @@ function bindEditor() {
     if (act === 'replace' && p) { p.burnt = false; autosave(); if (running) step(); else draw(); sheet(); }
     if (act === 'leak' && p) { const st = T(S, p.tag); st.on = false; st.tripped = true; p.on = false; log.unshift({ m: `${p.tag}: phát hiện dòng rò ≥ 30 mA → RCBO cắt điện. Gạt lên lại để đóng điện.`, t: now }); step(); sheet(); }
     if (act === 'oltrip' && p) { const st = T(S, p.tag); st.tripped = !st.tripped; step(); sheet(); }
-    if (act === 'hideguide') { showGuide = false; guide(); }
+    if (act === 'hideguide') { showGuide = false; guide(); toolbar(); lpRefit(); }
     if (act === 'mex' && p) { snap(); p.code = MCU_EX[p.mm || 'uno'][+$('#f-mex').value][1]; autosave(); sheet(); draw(); }
     if (act === 'vquick' && p) { snap(); const q = VQUICK[+$('#f-vq').value][1], M = vfdM(p); p.vp = Object.assign(p.vp || {}, { cmd: q.cmd, ref: q.ref === 'ms' ? (M.msRef ?? 0) : q.ref }); delete p.vp.m79; autosave(); sheet(); if (running) step(); else draw(); toast('Đã cài: ' + VQUICK[+$('#f-vq').value][0]); }
     if (act === 'vreset' && p) { snap(); vfdReset(p); autosave(); sheet(); if (running) step(); else draw(); toast('Đã khôi phục cài đặt gốc'); }
@@ -6490,7 +6494,7 @@ function bindEditor() {
   $('#savebtn').onclick = () => { saveProj(); toast('Đã lưu dự án “' + proj.name + '”'); };
   $('#tcol').onclick = () => $('#tools').classList.toggle('min');
   $('#lockbtn').onclick = () => { locked = !locked; pending = null; toolbar(); toast(locked ? 'Đã khoá bố trí: chỉ xem và thao tác' : 'Đã mở khoá bố trí'); };
-  $('#guidebtn').onclick = () => { showGuide = !showGuide; guide(); toolbar(); };
+  $('#guidebtn').onclick = () => { showGuide = !showGuide; guide(); toolbar(); lpRefit(); };
   $('#clearbtn').onclick = () => {
     if (Date.now() - clearArm < 3000) { snap(); proj.parts = []; proj.wires = []; sel = null; pending = null; autosave(); draw(); sheet(); status(); clearArm = 0; $('#clearbtn').classList.remove('warn'); toolbar(); toast('Đã xoá hết · bấm Hoàn tác để lấy lại'); }
     else { clearArm = Date.now(); $('#clearbtn').classList.add('warn'); toast('Bấm thêm lần nữa để xoá hết bàn'); setTimeout(() => $('#clearbtn').classList.remove('warn'), 3000); }
@@ -6509,7 +6513,7 @@ function bindEditor() {
       if (act) { act(); e.preventDefault(); return; } }
     if (e.key === ' ' && !e.repeat) { running ? stopRun() : startRun(); e.preventDefault(); }
   });
-  window.addEventListener('resize', () => { if (location.hash === '#xuong') draw(); });
+  { let rz = 0; window.addEventListener('resize', () => { if (location.hash !== '#xuong') return; lpSize(); draw(); clearTimeout(rz); rz = setTimeout(() => { if (!$('#guide').hidden) { lpScale(); lpRefit(); } }, 250); }); }
 }
 function zoomBy(f) { if (v3on && v3) { v3.zoomAt(f); return; } const r = $('#stage').getBoundingClientRect(), mx = r.width / 2, my = r.height / 2, k = Math.min(3, Math.max(0.15, view.k * f)); view.x = mx - (mx - view.x) * k / view.k; view.y = my - (my - view.y) * k / view.k; view.k = k; draw(); }
 
@@ -6891,7 +6895,7 @@ function route() {
   if (h === 'xuong') {
     if (!proj) { const last = LS.get('xdd.last', null), x = listProjects().find(p => p.id === last); if (x) { openEditor(x); return; } location.hash = 'home'; return; }
     ed.hidden = false; document.body.classList.add('editing');
-    const want3 = v3Want;
+    const want3 = v3Want; lpSize(); lpScale();
     if (needFit) { needFit = false; if (noFitOnce) { noFitOnce = false; draw(); } else requestAnimationFrame(() => { fit(); if (introWant && !v3on && !want3) { introWant = false; introStart(); } }); } else draw(); status();
     if (v3Want) { v3Want = false; requestAnimationFrame(() => { v3Toggle(true); if (introWant && v3) { introWant = false; v3.assemble(); } }); } else if (v3on && v3) { v3.kick(); if (introWant) { introWant = false; requestAnimationFrame(() => v3.assemble()); } } return;
   }
@@ -7035,7 +7039,7 @@ function make3D(cvs, cfg) {
   let W = 0, H = 0, dpr = 1, c1 = 1, s1 = 0, cp = 1, sp = 0, G = null, gKey = '', raf = 0, lastF = 0, flows = null, focus = null, loading = 0, hitCache = { objs: [], terms: [], wires: [] }, fitted = false;
   const ptex = new Map();
   const trig = () => { c1 = Math.cos(cam.yaw); s1 = Math.sin(cam.yaw); cp = Math.cos(cam.pitch); sp = Math.sin(cam.pitch); };
-  let XF = null, AN = null; // XF: biến đổi tạm của một thiết bị khi đang chạy hoạt hình (dịch, phóng to/thu nhỏ quanh tâm)
+  let XF = null, AN = null, CT = null; // XF: biến đổi tạm của một thiết bị khi đang chạy hoạt hình (dịch, phóng to/thu nhỏ quanh tâm)
   const P3 = (x, y, z) => { if (XF) { x = XF.cx + (x - XF.cx) * XF.s + XF.dx; z = XF.cz + (z - XF.cz) * XF.s + XF.dz; y = y * XF.s + XF.dy; } const dx = x - cam.cx, dz = z - cam.cz, xr = dx * c1 - dz * s1, zr = dx * s1 + dz * c1; return [cam.ox + cam.k * xr, cam.oy + cam.k * (zr * sp - y * cp), zr * cp + y * sp]; };
   const vis = n => (n[0] * s1 + n[2] * c1) * cp + n[1] * sp > 1e-3;
   const aff = (o, u, v) => { const a = P3(o[0], o[1], o[2]), b = P3(o[0] + u[0], o[1] + u[1], o[2] + u[2]), c = P3(o[0] + v[0], o[1] + v[1], o[2] + v[2]); return [b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1], a[0], a[1]]; };
@@ -7854,11 +7858,12 @@ function make3D(cvs, cfg) {
     if (cfg.auto && !cfg.still) cam.yaw = cfg.auto(t, cam.yaw);
     loading = 0; render(t);
     if (AN && tNow() - AN.t0 > AN.end) { const cb = AN.done; AN = null; if (cb) setTimeout(cb, 0); }
-    const busy = !!AN || (cfg.busy && cfg.busy()) || tgt.yaw !== null || tgt.pitch !== null || loading || (cfg.auto && !cfg.still) || (flows && flows.size && !cfg.still) || G && G.objs.some(o => o.p.burnt);
+    const busy = !!AN || !!CT || (cfg.busy && cfg.busy()) || tgt.yaw !== null || tgt.pitch !== null || loading || (cfg.auto && !cfg.still) || (flows && flows.size && !cfg.still) || G && G.objs.some(o => o.p.burnt);
     if (busy) raf = requestAnimationFrame(frame);
   }
   function render(t) {
     const at = AN ? tNow() - AN.t0 : 0; if (AN) animCam(at);
+    if (CT) { const e = eIO(cl01((tNow() - CT.t0) / CT.d)); for (const k of ['k', 'cx', 'cz', 'ox', 'oy']) cam[k] = CT.a[k] + (CT.b[k] - CT.a[k]) * e; if (e >= 1) CT = null; }
     trig(); const pl = pal(); reset();
     if (cfg.hero) ctx.clearRect(0, 0, W, H); else { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, pl.bg0); g.addColorStop(1, pl.bg1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     if (!G) return;
@@ -8074,6 +8079,9 @@ function make3D(cvs, cfg) {
     snapshot() { build(); const pr = cfg.pr(); return G ? { G, pr: { parts: pr.parts.map(p => Object.assign({}, p)), wires: pr.wires.map(w => Object.assign({}, w)) }, cam: { k: cam.k, cx: cam.cx, cz: cam.cz, ox: cam.ox, oy: cam.oy } } : null; },
     morph(prev, done) { const e = plan(prev); if (AN) AN.done = done; return e; },
     assemble(done) { const e = plan(null); if (AN) AN.done = done; return e; },
+    refit(ms) { // khung bên cạnh đổi kích thước: đưa bàn vào vùng trống, giữ góc xoay
+      resize(); build(); if (!G || !W) { fitted = false; kick(); return; } const C = () => ({ k: cam.k, cx: cam.cx, cz: cam.cz, ox: cam.ox, oy: cam.oy }), a = C(); fit(); const b = C();
+      if (AN && AN.cam) { AN.cam.b = b; Object.assign(cam, a); kick(1); return; } if (!ms || AN) return; Object.assign(cam, a); CT = { t0: tNow(), d: ms, a, b }; kick(1); },
     animWire(id) { build(); if (!G) return; const g = G.wires.find(x => x.w.id === id); if (!g) return; if (!AN) AN = { t0: tNow(), objs: new Map(), wires: new Map(), out: null, end: 0, cam: null }; const at = tNow() - AN.t0; AN.wires.set(id, { t: at, d: 340, dir: 1 }); AN.end = Math.max(AN.end, at + 400); kick(1); },
     animPart(id) { build(); if (!G) return; const o = G.objs.find(x => x.p.id === id); if (!o) return; if (!AN) AN = { t0: tNow(), objs: new Map(), wires: new Map(), out: null, end: 0, cam: null }; const at = tNow() - AN.t0; AN.objs.set(o, { k: 'pop', t: at, d: 420 }); AN.end = Math.max(AN.end, at + 480); kick(1); },
     get animating() { return !!AN; },
@@ -8096,7 +8104,7 @@ function v3Init() {
   if (v3) return v3;
   const c = $('#cv3');
   v3 = make3D(c, { pr: () => proj, vf: vOf, sim: () => running ? sim : null, ang: p => angles[p.id] || 0, sel: () => sel && sel.kind === 'part' ? sel.id : null, focus: () => sel, labels: () => false, vals: () => calcVals(),
-    marks: () => ({ pending, probes }), fx: () => fxs, inset: (w, h) => { const g = $('#guide'), gOn = g && !g.hidden; return w < 760 ? { l: 6, r: 66, t: 60, b: gOn ? Math.min(h * 0.6, g.getBoundingClientRect().height + 12) : 62 } : { l: !gOn || w < 1000 ? 66 : 396, r: 84, t: 56, b: 24 }; }, now: () => running ? performance.now() - t0 : now, busy: () => running || fxs.length > 0 });
+    marks: () => ({ pending, probes }), fx: () => fxs, inset: () => simInset(true), now: () => running ? performance.now() - t0 : now, busy: () => running || fxs.length > 0 });
   v3Bind(c);
   return v3;
 }
@@ -8163,7 +8171,7 @@ function hero3D(c) {
 }
 
 /* ===================== BẢNG BÀI HỌC: Hướng dẫn · Mạch điện · Tính toán + chuyển bài có hoạt hình ===================== */
-let lpTab = LS.get('xdd.lpTab', 'g'), calc = null, calcU = LS.get('xdd.calcU', 220), lpSig = '', lpBig = false, showVals = LS.get('xdd.vals', true);
+let lpTab = LS.get('xdd.lpTab', 'g'), calc = null, calcU = LS.get('xdd.calcU', 220), lpSig = '', lpBig = false, showVals = LS.get('xdd.vals', true), lpW = LS.get('xdd.lpW', 0), lpH = LS.get('xdd.lpH', 0);
 let intro = null; // hoạt hình 2D: { t0, parts: Map(id → delay), wires: Map(id → {t, d, dir}), end }
 const OVL = new Map();
 const SERIES = { dt: 'Những mạch điện đầu tiên' };
@@ -8207,14 +8215,66 @@ function lpSeries() {
 }
 function guide() {
   const g = $('#guide'), ed = $('#ed');
-  if (!proj || !showGuide || (proj.mode === 'sch' && !proj.tpl)) { g.hidden = true; ed.classList.remove('gopen'); return; }
+  if (!proj || !showGuide || (proj.mode === 'sch' && !proj.tpl)) { g.hidden = true; ed.classList.remove('gopen', 'gside', 'gbot'); return; }
   g.hidden = false; ed.classList.add('gopen'); g.classList.toggle('big', lpBig);
   const ser = lpSeries(), hasG = !!(proj.tpl && proj.tpl.steps && proj.tpl.steps.length), sch = proj.mode === 'sch';
   const tabs = [hasG && ['g', 'Hướng dẫn'], !sch && ['m', 'Mạch điện'], !sch && ['c', 'Tính toán']].filter(Boolean);
   if (!tabs.some(t => t[0] === lpTab)) lpTab = tabs[0][0];
   g.innerHTML = `<div class="lp-h">${ser ? `<button class="lpn" data-lp="-1" aria-label="Bài trước"${ser.i <= 0 ? ' disabled' : ''}>‹</button>` : ''}<div class="lpt">${ser ? `<small>Bài ${ser.i + 1}/${ser.list.length} · ${esc(ser.name)}</small>` : '<small>Mạch đang mở</small>'}<b>${esc(proj.tpl ? proj.tpl.name : proj.name || 'Mạch của bạn')}</b></div>${ser ? `<button class="lpn" data-lp="1" aria-label="Bài sau"${ser.i >= ser.list.length - 1 ? ' disabled' : ''}>›</button>` : ''}<button class="lpb" data-act="lpbig" aria-label="${lpBig ? 'Thu nhỏ bảng' : 'Phóng to bảng'}">${lpBig ? '⤡' : '⤢'}</button><button class="x" data-act="hideguide" aria-label="Ẩn bảng">✕</button></div>` +
-    `<div class="lptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-lt="${k}" class="${lpTab === k ? 'on' : ''}" aria-selected="${lpTab === k}">${l}</button>`).join('')}</div><div class="lpbody" id="lpbody"></div>`;
-  lpSig = ''; lpLive(true);
+    `<div class="lptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-lt="${k}" class="${lpTab === k ? 'on' : ''}" aria-selected="${lpTab === k}">${l}</button>`).join('')}</div><div class="lpbody" id="lpbody"></div><div class="lpgrip" data-grip="1" title="Kéo để đổi kích thước khung" aria-hidden="true"></div>`;
+  lpSize(); lpSig = ''; lpLive(true);
+}
+/* ---- bố trí khung bài học: không che mô phỏng ----
+   màn ngang rộng: khung là cột bên trái, mô phỏng thu vào phần còn lại bên phải;
+   màn dọc / hẹp: khung là tấm dưới đáy, mô phỏng ở nửa trên. Kéo mép khung để đổi kích thước. */
+function lpSide() { const st = $('#stage').getBoundingClientRect(); return st.width >= 980 || (st.width > 760 && st.width > st.height * 1.3); }
+function lpSize() {
+  const g = $('#guide'), ed = $('#ed'); if (!g || g.hidden) { ed && ed.classList.remove('gside', 'gbot'); return; }
+  const st = $('#stage').getBoundingClientRect(), side = lpSide();
+  ed.classList.toggle('gside', side); ed.classList.toggle('gbot', !side);
+  if (side) { const max = Math.max(300, st.width - 480), w = Math.round(lpBig ? Math.min(max, Math.max(440, Math.min(760, st.width * 0.5))) : Math.min(max, lpW ? Math.max(300, lpW) : 372));
+    g.style.width = w + 'px'; g.style.height = ''; g.style.maxHeight = ''; ed.style.setProperty('--lpr', (12 + w) + 'px'); }
+  else { const h = Math.round(lpBig ? st.height * 0.72 : lpH ? Math.max(150, Math.min(st.height * 0.8, lpH)) : Math.max(200, st.height * 0.44));
+    g.style.width = ''; g.style.height = h + 'px'; g.style.maxHeight = 'none'; ed.style.removeProperty('--lpr'); }
+}
+// vùng trống cho mô phỏng (px tính từ mép bàn) – dùng cho cả 2D và 3D
+function simInset(is3d) {
+  const st = $('#stage').getBoundingClientRect(), g = $('#guide'), ed = $('#ed'), mob = st.width <= 760;
+  const I = mob ? { l: is3d ? 6 : 0, r: 66, t: is3d ? 60 : 24, b: is3d ? 62 : 24 } : { l: is3d ? 66 : 0, r: 84, t: is3d ? 56 : 24, b: 24 };
+  if (g && !g.hidden && ed.classList.contains('gopen')) { const r = g.getBoundingClientRect();
+    if (ed.classList.contains('gside')) I.l = Math.max(I.l, r.right - st.left + (is3d ? 66 : 14));
+    else { I.b = Math.max(is3d ? 10 : 0, st.bottom - r.top + 8); if (is3d) I.t = 108; } }
+  return I;
+}
+// 2D: khung nhìn vừa vùng trống
+function fitView() {
+  const st = $('#stage').getBoundingClientRect(), b = bbox(proj), pad = 40, I = simInset(false);
+  const W = st.width - I.l - I.r, H = st.height - I.t - I.b, bw = b.x1 - b.x0 || 1, bh = b.y1 - b.y0 || 1;
+  const k = Math.min(1.4, Math.max(0.2, Math.min((W - pad * 2) / bw, (H - pad * 2) / bh)));
+  return { k, x: I.l + (W - bw * k) / 2 - b.x0 * k, y: I.t + pad + Math.max(0, (H - pad * 2 - bh * k) / 2) - b.y0 * k };
+}
+// khung đổi kích thước / bật tắt → mô phỏng lướt êm vào vùng trống mới
+let refitT = 0;
+function lpRefit() {
+  if (!proj || !$('#world')) return;
+  if (v3on && v3) { v3.refit(380); return; }
+  const a = { x: view.x, y: view.y, k: view.k }, z = fitView(), t0 = performance.now(), D = 380, id = ++refitT;
+  const f = t => { if (id !== refitT) return; const u = Math.min(1, (t - t0) / D), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+    view.x = a.x + (z.x - a.x) * e; view.y = a.y + (z.y - a.y) * e; view.k = a.k + (z.k - a.k) * e;
+    $('#world').setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`); if (u < 1) requestAnimationFrame(f); else draw(); };
+  requestAnimationFrame(f);
+}
+// co giãn sơ đồ trong khung theo bề rộng khung
+function lpScale() { const svg = $('#lpbody') && $('#lpbody').querySelector('.scsvg'); if (!svg) return; const wrap = svg.parentElement, W = +svg.getAttribute('width'), Hh = +svg.getAttribute('height'), k = Math.max(0.84, Math.min(1.15, (wrap.clientWidth - 28) / W)); svg.style.width = W * k + 'px'; svg.style.height = Hh * k + 'px'; }
+// kéo mép khung: cạnh phải (cột trái) hoặc cạnh trên (tấm dưới đáy)
+function lpGrip(e) {
+  const g = $('#guide'), side = $('#ed').classList.contains('gside'), st = $('#stage').getBoundingClientRect(), r0 = g.getBoundingClientRect();
+  e.preventDefault(); g.classList.add('drag');
+  const mv = ev => { if (side) lpW = Math.round(Math.max(300, Math.min(st.width - 480, ev.clientX - r0.left))); else lpH = Math.round(Math.max(150, Math.min(st.height * 0.8, st.bottom - ev.clientY)));
+    if (lpBig) { lpBig = false; g.classList.remove('big'); } lpSize(); lpScale(); };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); g.classList.remove('drag');
+    LS.set('xdd.lpW', lpW); LS.set('xdd.lpH', lpH); guide(); lpRefit(); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
 }
 function lpLive(force) {
   const b = $('#lpbody'); if (!b || $('#guide').hidden) return;
@@ -8225,7 +8285,7 @@ function lpLive(force) {
   const sc = b.querySelector('.scwrap'), sl = sc ? sc.scrollLeft : 0;
   if (lpTab === 'm') b.innerHTML = `<p class="lpx">${esc(circuitText(calc, proj, S))}</p>${lpChips()}<div class="scwrap">${circuitSVG(calc) || '<p class="mut">Chưa có mạch kín: nối từ nguồn qua thiết bị rồi về trung tính để thấy sơ đồ.</p>'}</div>${lpSrc()}`;
   else b.innerHTML = lpSrc() + `<label class="chk lpv"><input type="checkbox" data-act="vals"${showVals ? ' checked' : ''}> Hiện số đo (V · A) ngay trên thiết bị</label><div class="calc">${circuitCalcHTML(calc)}</div>`;
-  const svg = b.querySelector('.scsvg'); if (svg) { svg.style.setProperty('--ad', -(performance.now() % 700) + 'ms'); const wrap = svg.parentElement, W = +svg.getAttribute('width'), Hh = +svg.getAttribute('height'), k = Math.max(0.84, Math.min(1.15, (wrap.clientWidth - 28) / W)); svg.style.width = W * k + 'px'; svg.style.height = Hh * k + 'px'; wrap.scrollLeft = sl; }
+  const svg = b.querySelector('.scsvg'); if (svg) { svg.style.setProperty('--ad', -(performance.now() % 700) + 'ms'); lpScale(); svg.parentElement.scrollLeft = sl; }
 }
 function lpItems() {
   const items = [];
@@ -8251,11 +8311,11 @@ function lpTap(pid, z, phase) { const p = byId(pid); if (!p || !running) return;
   if (phase === 'down') { step(); lpSig = ''; lpLive(); } }
 function lpBind() {
   const g = $('#guide');
-  g.addEventListener('pointerdown', e => { const b = e.target.closest('[data-lq]'); if (!b || !b.dataset.press) return; e.preventDefault(); lpTap(b.dataset.lq, b.dataset.lz, 'down'); const up = () => { releasePress(); lpSig = ''; lpLive(); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); }; window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); });
+  g.addEventListener('pointerdown', e => { if (e.target.closest('[data-grip]')) { lpGrip(e); return; } const b = e.target.closest('[data-lq]'); if (!b || !b.dataset.press) return; e.preventDefault(); lpTap(b.dataset.lq, b.dataset.lz, 'down'); const up = () => { releasePress(); lpSig = ''; lpLive(); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); }; window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); });
   g.addEventListener('click', e => {
     const t = e.target.closest('button, input, .sc-el'); if (!t) return;
-    if (t.dataset.act === 'hideguide') { showGuide = false; guide(); toolbar(); return; }
-    if (t.dataset.act === 'lpbig') { lpBig = !lpBig; guide(); return; }
+    if (t.dataset.act === 'hideguide') { showGuide = false; guide(); toolbar(); lpRefit(); return; }
+    if (t.dataset.act === 'lpbig') { lpBig = !lpBig; guide(); lpRefit(); return; }
     if (t.dataset.act === 'lprun') { running ? stopRun() : startRun(); lpSig = ''; lpLive(true); return; }
     if (t.dataset.act === 'vals') { showVals = t.checked; LS.set('xdd.vals', showVals); if (v3) v3.kick(); draw(); return; }
     if (t.dataset.lt) { lpTab = t.dataset.lt; LS.set('xdd.lpTab', lpTab); guide(); return; }
