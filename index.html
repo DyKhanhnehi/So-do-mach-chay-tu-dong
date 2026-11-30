@@ -440,6 +440,96 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .hero-p.has3d .hero3d{display:block}.hero-p.has3d .hero-svg{display:none}
 .h3btn{display:none}.hero-p.has3d .h3btn{display:inline-flex;position:absolute;right:12px;bottom:12px;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;background:#fff;color:#0f3290;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer}
 @media (max-width:760px){.v3ctl{top:auto;bottom:54px;transform:none;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 90px)}.v3ctl button{width:40px;height:40px}}
+/* ===== bảng bài học: Hướng dẫn / Mạch điện / Tính toán ===== */
+.guide{display:flex;flex-direction:column;padding:0;overflow:hidden;left:12px;right:auto;top:62px;bottom:auto;width:372px;max-height:calc(100% - 128px);border-radius:16px;transition:width .25s,max-height .25s}
+.guide.big{width:min(780px,calc(100% - 110px));max-height:calc(100% - 80px)}
+.lp-h{display:flex;align-items:center;gap:6px;padding:10px 10px 8px 10px}
+.lp-h .x{margin-left:0;width:34px;height:34px;border-radius:10px}
+.lpn,.lpb{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 20px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.lpn:not(:disabled):hover,.lpb:hover{border-color:var(--co);color:var(--co)}.lpn:disabled{opacity:.3;cursor:default}
+.lpb{font-size:16px;border:0;background:var(--soft)}
+.lpt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:0 2px}
+.lpt small{font-size:11.5px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpt b{font-size:14.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lptabs{display:flex;gap:4px;margin:0 10px;padding:3px;background:var(--soft);border-radius:12px}
+.lptabs button{flex:1;min-height:34px;border:0;border-radius:9px;background:none;color:var(--mut);font:700 13.5px/1 system-ui,sans-serif;cursor:pointer}
+.lptabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.lpbody{flex:1;min-height:0;overflow:auto;padding:10px 12px 14px;-webkit-overflow-scrolling:touch}
+.lpbody ol{margin:0;padding-left:20px;font-size:14px;line-height:1.45}.lpbody li{margin:5px 0}
+.lpx{margin:0 0 8px;font-size:14px;line-height:1.45}
+.lpq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip2{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.chip2:hover{border-color:var(--co)}
+.chip2.on{background:color-mix(in srgb,var(--live) 14%,var(--card));border-color:var(--live);color:light-dark(#a23f00,#ffb27a)}
+.chip2.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.chip2.go{background:var(--live);border-color:var(--live);color:#fff;min-height:40px;padding:0 16px;font-size:14px}
+.chip2.sm{min-height:28px;padding:0 9px;font-size:12px}
+.lpsrc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.lpsrc span{margin-left:4px}
+.lpv{margin:10px 0 4px;font-size:13px!important}
+.scwrap{overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:2px 12px 4px;scrollbar-width:thin}
+.mut{color:var(--mut);font-size:13px}
+/* sơ đồ nguyên lý trực tiếp */
+.scsvg{display:block;font-family:inherit;overflow:visible}
+.scsvg .sc-ln{stroke:light-dark(#a7aeb7,#5b6673);stroke-width:1.6;fill:none}
+.scsvg .sc-ph{stroke:#e39b35}
+.scsvg .sc-n{stroke:#6b93d6}
+.scsvg .sc-cur{stroke:#f0a90f;stroke-width:2.4;stroke-dasharray:7 5;animation:scf .7s linear infinite;animation-delay:var(--ad,0ms)}
+@keyframes scf{to{stroke-dashoffset:-12}}
+.scsvg .sc-el rect:not(.sc-hit),.scsvg .sc-el circle{fill:var(--card);stroke:inherit}
+.scsvg .sc-el .sc-cur rect,.scsvg .sc-el .sc-cur circle{stroke-dasharray:none;animation:none}
+.scsvg .sc-el .sc-glow{fill:#ffe9a3}
+.scsvg .sc-el .sc-dot{fill:currentColor;stroke:none}
+.scsvg .sc-thin{stroke-width:1.1}
+.scsvg .sc-blown{stroke:#d8341f!important}
+.scsvg .sc-dim{stroke-dasharray:3 3}
+.scsvg .sc-dup{opacity:.55}
+.scsvg .sc-t{font-size:10px;font-weight:800;text-anchor:middle;fill:var(--ink);stroke:none}
+.scsvg .sc-t.s{font-size:7px}
+.scsvg .sc-tag{font-size:11px;font-weight:800;text-anchor:middle;fill:var(--ink)}
+.scsvg .sc-val{font-size:10.5px;font-weight:600;text-anchor:middle;fill:var(--mut)}
+.scsvg .sc-val.hot{fill:light-dark(#c27c00,#ffc04d)}
+.scsvg .sc-val.warn{fill:#d8341f}
+.scsvg .sc-h{font-size:11px;font-weight:800;fill:var(--mut);letter-spacing:.02em}
+.scsvg .sc-src circle{fill:var(--card);stroke:light-dark(#a7aeb7,#5b6673);stroke-width:1.8}.scsvg .sc-src path{stroke:light-dark(#a7aeb7,#5b6673);stroke-width:1.6}
+.scsvg .sc-src.on circle,.scsvg .sc-src.on path{stroke:#e39b35}
+.scsvg .sc-el .sc-hit{fill:transparent;stroke:none;cursor:pointer}
+.scsvg .sc-el:hover .sc-hit{fill:rgba(240,169,15,.1)}
+.calc .cf{display:flex;gap:10px;align-items:baseline;font-size:13px;margin:2px 0}.calc .cf b{font-family:ui-monospace,Menlo,monospace;min-width:88px}.calc .cf span{color:var(--mut)}
+.calc .cr{border-top:1px solid var(--line);padding:7px 0;font-size:13px}.calc .cr code{display:block;font:12px/1.45 ui-monospace,Menlo,monospace;color:light-dark(#38414b,#c3ccd6);margin-top:2px;white-space:normal}.calc .cr code.hot{color:light-dark(#a86400,#ffbf4a)}
+.calc .cr.tot{border-top:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.scsvg .sc-cur{animation:none}}
+/* hoạt hình 2D: dây mọc dần từ nguồn, linh kiện bật vào */
+.wire.wdr .wcase,.wire.wdr .wcore:not(.stripe):not(.stripe2){stroke-dasharray:1 1;stroke-dashoffset:var(--w0);animation:wdraw var(--wd) cubic-bezier(.25,.7,.35,1) var(--wl) both}
+.wire.wdr .stripe,.wire.wdr .stripe2,.wire.wdr .flow,.wire.wdr .livew,.wire.wdr .whalo{animation:wshow 1ms linear calc(var(--wl) + var(--wd)) both}
+@keyframes wdraw{to{stroke-dashoffset:0}}@keyframes wshow{from{opacity:0}to{opacity:1}}
+.ppop{transform-box:fill-box;transform-origin:50% 100%;animation:ppop .42s cubic-bezier(.34,1.56,.64,1) var(--pl,0ms) both}
+.pmov{animation:pmov .62s cubic-bezier(.45,0,.2,1) var(--pl,0ms) both}@keyframes pmov{from{transform:translate(var(--mx),var(--my))}to{transform:none}}
+.vpill{pointer-events:none}.vpill rect{fill:rgba(22,30,40,.86)}.vpill text{fill:#ffd25a;font:700 11.5px system-ui,sans-serif;text-anchor:middle}
+.trm.tpop{animation:wshow .25s ease var(--pl,0ms) both}
+@keyframes ppop{from{opacity:0;transform:translateY(18px) scale(.35)}60%{opacity:1}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wire.wdr .wcase,.wire.wdr .wcore,.ppop{animation-duration:1ms}}
+/* ổ cắm kéo dài + thiết bị */
+.ap .ap-b{fill:light-dark(#eef1f4,#2b333d);stroke:light-dark(#566271,#9aa6b4);stroke-width:1.6}
+.ap .ap-l{stroke:light-dark(#566271,#9aa6b4);stroke-width:2.6;stroke-linecap:round;fill:none}
+.ap .ap-l2{fill:light-dark(#cdd5dd,#3a4450);stroke:light-dark(#566271,#9aa6b4);stroke-width:1.2}
+.ap.off{opacity:.42}.ap.on .ap-b{stroke:#d98a00}.ap.on .ap-l2{fill:#ffd36b}
+.ap-glow{fill:rgba(255,210,80,.38);stroke:none;pointer-events:none}
+.ap-heat{fill:rgba(255,90,30,.16);stroke:rgba(255,90,30,.55);stroke-width:1.5;pointer-events:none}
+.cord{fill:none;stroke:light-dark(#3b4450,#b8c2cc);stroke-width:2.6;stroke-linecap:round}
+.ap-n{paint-order:stroke;stroke:var(--plate);stroke-width:4px;stroke-linejoin:round}
+.plug0{fill:light-dark(#3b4450,#b8c2cc)}
+@media (min-width:761px){.ed.gopen .v3ctl{left:396px}.ed.gopen:has(.guide.big) .v3ctl{left:auto;right:84px}}
+@media (max-width:760px){
+ .guide{left:8px;right:64px;top:auto;bottom:8px;width:auto;max-height:46%;padding:0;border-radius:18px}
+ .guide.big{width:auto;max-height:calc(100% - 70px)}
+ .lp-h{padding:8px 8px 6px}.lpn,.lpb,.lp-h .x{width:32px;height:32px}
+ .lpt b{font-size:14px;-webkit-line-clamp:1}
+ .lptabs button{min-height:32px;font-size:13px}
+ .lpbody{padding:8px 10px 12px}
+ .ed.gopen .v3ctl{bottom:auto;top:56px}
+ .ed.gopen .status{bottom:auto}
+}
 </style>
 </head>
 <body>
@@ -767,7 +857,7 @@ def('bd', {
   terms: [['L', 20, 100, 'b'], ['N', 50, 100, 'b']],
   props: [{ k: 'watt', l: 'Công suất (W)', num: 1, d: 60 }],
   el: p => [{ k: 'lamp', a: 'L', b: 'N', v: '230AC', w: +p.watt || 60 }],
-  draw: (p, v) => (v.lit ? `<circle cx="35" cy="38" r="40" class="halo"/>` : '') + `<path d="M35 8a28 28 0 0 1 16 51v10H19V59A28 28 0 0 1 35 8z" class="${v.lit ? 'bulb on' : 'bulb'}"/>` +
+  draw: (p, v, br = v.lit && v.br !== undefined && v.br < 0.95 ? v.br : 1) => (v.lit ? `<circle cx="35" cy="38" r="40" class="halo"${br < 1 ? ` style="opacity:${(br * 0.8).toFixed(2)}"` : ''}/>` : '') + `<path d="M35 8a28 28 0 0 1 16 51v10H19V59A28 28 0 0 1 35 8z" class="${v.lit ? 'bulb on' : 'bulb'}"${br < 1 ? ` style="fill-opacity:${(0.3 + 0.7 * br).toFixed(2)}"` : ''}/>` +
     `<path d="M28 58l4-18 3 8 3-8 4 18" class="filament${v.lit ? ' on' : ''}"/><rect x="19" y="70" width="32" height="18" rx="3" class="b-metal"/><path d="M19 75h32M19 81h32" class="sl thin"/>` + tagLbl(p, 74, 50) + (v.burnt ? burntMark(35, 40) : ''),
   info: 'Bóng đèn 220 V. Dây pha (qua công tắc) vào cực L, dây trung tính vào cực N. Cấp nhầm 380 V (giữa 2 pha) đèn sẽ cháy.'
 });
@@ -2583,6 +2673,46 @@ def('dientro3d', {
   draw: (p, v) => `<rect x="20" y="-54" width="140" height="66" rx="6" class="b-tbox"/>` + heatDraw(p, v, 180),
   info: 'Bộ điện trở 3 pha đưa ra 6 đầu như động cơ: đấu SAO (nối U2-V2-W2) cho công suất bằng 1/3 so với đấu TAM GIÁC (nối U1-W2, V1-U2, W1-V2). Dùng để chọn 2 cấp công suất gia nhiệt.'
 });
+
+/* ===== Đợt 5: ổ cắm kéo dài có thiết bị cắm vào, định mức dòng cho aptomat / cầu chì ===== */
+const OCKD_APP = [['den', 'Đèn bàn', 60], ['quat', 'Quạt', 60], ['am', 'Ấm siêu tốc', 2000], ['suoi', 'Máy sưởi', 2000]];
+const OCKD_X = [32, 97, 162, 227], OCKD_OX = [44, 96, 148, 200];
+const ockdIcon = (k, x, y, on, plugged) => {
+  const c = plugged ? (on ? 'ap on' : 'ap') : 'ap off';
+  if (k === 'den') return `<g class="${c}"><path d="M${x - 15} ${y - 6}l7-22h16l7 22z" class="ap-b"/><path d="M${x} ${y - 6}v26M${x - 12} ${y + 22}h24" class="ap-l"/></g>` + (on ? `<circle cx="${x}" cy="${y - 2}" r="16" class="ap-glow"/>` : '');
+  if (k === 'quat') return `<g class="${c}"><circle cx="${x}" cy="${y - 10}" r="17" class="ap-b"/>${[0, 120, 240].map(a => `<ellipse cx="${x}" cy="${y - 19}" rx="4" ry="9" transform="rotate(${a} ${x} ${y - 10})" class="ap-l2"/>`).join('')}<path d="M${x} ${y + 7}v13M${x - 12} ${y + 22}h24" class="ap-l"/></g>`;
+  if (k === 'am') return `<g class="${c}"><path d="M${x - 13} ${y + 20}l3-34h20l3 34z" class="ap-b"/><path d="M${x + 11} ${y - 8}q12 4 2 20" class="ap-l" fill="none"/><rect x="${x - 16}" y="${y + 18}" width="32" height="5" rx="2" class="ap-l2"/></g>` + (on ? `<path d="M${x - 4} ${y - 18}q-5-6 0-12M${x + 4} ${y - 18}q-5-6 0-12" class="steam"/>` : '');
+  return `<g class="${c}">${[0, 1, 2, 3, 4].map(i => `<rect x="${x - 19 + i * 8}" y="${y - 20}" width="6" height="38" rx="3" class="ap-b"/>`).join('')}<path d="M${x - 16} ${y + 22}h32" class="ap-l"/></g>` + (on ? `<rect x="${x - 21}" y="${y - 22}" width="42" height="42" rx="8" class="ap-heat"/>` : '');
+};
+def('ockd', {
+  name: 'Ổ cắm kéo dài 4 lỗ (có nút bảo vệ quá tải)', short: 'Ổ kéo dài', cats: ['dom'], w: 260, h: 140, prefix: 'XS',
+  terms: [['N', 0, 97, 'l'], ['E', 0, 117, 'l'], ['L', 0, 137, 'l']],
+  props: [{ k: 'in', l: 'Dòng định mức của ổ', o: [{ v: 10, l: '10 A (≈ 2200 W)' }, { v: 16, l: '16 A (≈ 3500 W)' }], d: 10 }, ...OCKD_APP.map(([k, n, w], i) => ({ k: 'w' + i, l: n + ' (W)', num: 1, d: w }))],
+  zones: zones(['o0', 0, 0, 65, 100, 'toggle'], ['o1', 65, 0, 130, 100, 'toggle'], ['o2', 130, 0, 195, 100, 'toggle'], ['o3', 195, 0, 260, 100, 'toggle'], ['rs', 214, 100, 260, 140, 'press']),
+  zl: { o0: 'Đèn bàn', o1: 'Quạt', o2: 'Ấm siêu tốc', o3: 'Máy sưởi', rs: 'Reset' },
+  el: (p, S) => { const st = T(S, p.tag), e = [{ k: 'logic', fn: () => { const r = zst(S, p, 'rs'); if (r.pressed && (st.tripped || st.on === false)) { st.tripped = false; st.on = true; p.on = true; return true; } return false; } }];
+    if (st.on !== false && !st.tripped) e.push({ k: 'link', a: 'L', b: 'Li', brk: p.tag });
+    OCKD_APP.forEach(([k, n, w], i) => { if (zst(S, p, 'o' + i).act) e.push({ k: 'lamp', a: 'Li', b: 'N', v: '230AC', w: +p['w' + i] || w, part: 'o' + i, plug: 1 }); });
+    return e; },
+  draw: (p, v) => { const st = v.st || {}, on = v.lamps || {}, tr = st.tripped || st.on === false;
+    let s = '';
+    let lb = '';
+    OCKD_APP.forEach(([k, n], i) => { const pl = !!v.z('o' + i).act, x = OCKD_X[i]; s += ockdIcon(k, x, 46, !!on['o' + i], pl); lb += txt(x, 92, n, 'pl-s ap-n');
+      s += pl ? `<path d="M${x} ${68}C${x} 92 ${OCKD_OX[i]} 92 ${OCKD_OX[i]} 110" class="cord"/>` : `<rect x="${x - 6}" y="76" width="12" height="7" rx="2" class="plug0"/>`; });
+    s += lb;
+    s += `<path d="M0 97H5Q9 97 9 105M0 117H9M0 137H5Q9 137 9 129" class="cord"/><rect x="8" y="102" width="244" height="30" rx="8" class="b-light"/>` + OCKD_OX.map(x => `<rect x="${x - 14}" y="108" width="28" height="18" rx="5" class="b-face"/><rect x="${x - 7}" y="113" width="3" height="8" rx="1" class="hole"/><rect x="${x + 4}" y="113" width="3" height="8" rx="1" class="hole"/>`).join('') +
+      `<rect x="224" y="108" width="20" height="18" rx="4" class="${tr ? 'btn-red' : 'btn-green'}"/><circle cx="234" cy="104" r="3" class="${tr ? 'led-err' : v.on && v.powered ? 'led-on' : 'led-off'}"/>` + (tr ? txt(130, 15, 'QUÁ TẢI – nhấn nút reset', 'pl-r') : '');
+    return s + tagLbl(p, 264, 70); },
+  interact: 'toggle',
+  info: 'Ổ cắm kéo dài 4 lỗ có nút bảo vệ quá tải (thường 10 A ≈ 2200 W). Mỗi lỗ cắm một thiết bị: đèn bàn 60 W, quạt 60 W, ấm siêu tốc 2000 W, máy sưởi 2000 W. Các lỗ mắc song song nên dòng điện cộng dồn qua dây và phích của ổ. Khi đang Chạy, chạm vào từng thiết bị để cắm / rút; cắm cùng lúc ấm và máy sưởi sẽ vượt 10 A và nút bảo vệ nhảy, nhấn nút đỏ để reset.'
+});
+/* định mức dòng (A) cho aptomat, cầu chì – dùng để tính % tải và cho nhảy khi quá tải */
+(() => { const IN = [2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 250].map(v => ({ v, l: v + ' A' }));
+  for (const [t, dflt, lab] of [['mcb1', 10, 'C10'], ['mcb2', 20, 'C20'], ['mcb3', 16, 'C16'], ['mcb4', 32, 'C32'], ['rcbo', 20], ['rcbo4', 32, 'C32'], ['cb3', 63], ['cc1', 6, '6A'], ['cc3', 16]]) {
+    const d = P[t]; if (!d || d.props.some(x => x.k === 'in')) continue;
+    d.props.push({ k: 'in', l: 'Dòng định mức', o: IN, d: dflt });
+    if (lab) { const d0 = d.draw; d.draw = (p, v) => { const s = d0(p, v), r = +p.in || dflt; return r === dflt ? s : s.replace('>' + lab, '>' + lab.replace(/\d+/, r)); }; }
+  } })();
 
 /* ===================== BIẾN TẦN: model, thông số, mô phỏng ===================== */
 /* Thông số lưu ở dạng chuẩn chung (p.vp) – mỗi hãng chỉ là cách đặt tên/mã và cách ghi giá trị khác nhau. */
@@ -4572,6 +4702,33 @@ const TEMPLATES = [
 ];
 
 if (typeof module !== 'undefined') module.exports = { TEMPLATES, mk };
+/* ===== Chuỗi bài "Những mạch điện đầu tiên": chuyển bài có hoạt hình, xem sơ đồ + tính toán ===== */
+{
+  const base = (t, q) => { const x = t.add('nguon1', 40, 20, { tag: 'X1' }), qq = t.add('mcb1', 80, 160, { tag: 'Q1', in: q || 10 }); t.w(x, 'L', qq, '1', C.L1); return [x, qq]; };
+  const lamps = (t, n) => Array.from({ length: n }, (_, i) => t.add('bd', 380 + i * 140, 330, { tag: 'E' + (i + 1), watt: 60 }));
+  TEMPLATES.push(
+    () => { const t = mk('dom'); const [x, q] = base(t), s = t.add('ct1', 230, 350, { tag: 'S1' }), [e] = lamps(t, 1);
+      t.w(q, '2', s, 'L', C.L1); t.w(s, '1', e, 'L', 'red'); t.w(e, 'N', x, 'N', C.N);
+      return fin(t, { key: 'dt-1', series: 'dt', name: 'Mạch đầu tiên: nguồn – aptomat – công tắc – bóng đèn', cat: 'Mạch điện đầu tiên', lvl: 'Cơ bản',
+        desc: 'Mạch kín đơn giản nhất: dòng điện đi từ dây pha qua aptomat, công tắc, bóng đèn rồi về dây trung tính. Mở bảng Mạch điện để xem sơ đồ và dòng điện chạy.',
+        steps: ['Bấm ▶ Chạy để cấp điện 220 V.', 'Chạm công tắc S1: mạch kín, bóng E1 sáng.', 'Tab Mạch điện: dòng điện chạy thành vòng từ nguồn qua Q1, S1, E1 rồi về N. Tắt S1 thì mạch hở, dòng bằng 0.', 'Tab Tính toán: I = P ÷ U = 60 W ÷ 220 V ≈ 0,27 A.', 'Bấm › để sang bài 2: thêm bóng đèn thứ hai.'] }); },
+    () => { const t = mk('dom'); const [x, q] = base(t), s = t.add('ct1', 230, 350, { tag: 'S1' }), [e1, e2] = lamps(t, 2);
+      t.w(q, '2', s, 'L', C.L1); t.w(s, '1', e1, 'L', 'red'); t.w(e1, 'N', e2, 'L', 'black'); t.w(e2, 'N', x, 'N', C.N);
+      return fin(t, { key: 'dt-2', series: 'dt', name: 'Thêm bóng thứ hai: mắc nối tiếp', cat: 'Mạch điện đầu tiên', lvl: 'Cơ bản',
+        desc: 'Hai bóng nối tiếp trên cùng một đường: điện áp chia đôi, mỗi bóng chỉ còn khoảng 110 V nên sáng mờ; một bóng đứt là cả hai cùng tắt.',
+        steps: ['Bấm ▶ Chạy rồi bật S1.', 'Hai bóng chỉ sáng mờ: mỗi bóng nhận khoảng 110 V, dòng chung khoảng 0,14 A.', 'Tab Tính toán: R mỗi bóng = 220² ÷ 60 ≈ 807 Ω, R tổng ≈ 1613 Ω, I = 220 ÷ 1613 ≈ 0,14 A, mỗi bóng chỉ còn khoảng 15 W.', 'Mắc nối tiếp chỉ có một đường cho dòng điện: hở ở đâu là tắt hết.', 'Bấm › để xem cách mắc song song.'] }); },
+    () => { const t = mk('dom'); const [x, q] = base(t), s = t.add('ct1', 230, 350, { tag: 'S1' }), [e1, e2] = lamps(t, 2);
+      t.w(q, '2', s, 'L', C.L1); t.w(s, '1', e1, 'L', 'red'); t.w(e1, 'L', e2, 'L', 'red'); t.w(e2, 'N', e1, 'N', C.N); t.w(e1, 'N', x, 'N', C.N);
+      return fin(t, { key: 'dt-3', series: 'dt', name: 'Hai bóng mắc song song', cat: 'Mạch điện đầu tiên', lvl: 'Cơ bản',
+        desc: 'Mỗi bóng có đường riêng về nguồn nên đều nhận đủ 220 V và sáng bình thường; dòng tổng bằng tổng dòng các nhánh. Điện trong nhà đều mắc song song như vậy.',
+        steps: ['Bấm ▶ Chạy rồi bật S1: cả hai bóng sáng đủ.', 'Mỗi bóng 220 V · 0,27 A; dòng qua Q1 = 0,27 + 0,27 ≈ 0,55 A.', 'Bật thêm thiết bị song song thì dòng tổng tăng lên – đó là lý do aptomat có dòng định mức.', 'Bấm › để thử cắm nhiều thiết bị vào ổ cắm kéo dài.'] }); },
+    () => { const t = mk('dom'); const [x, q] = base(t, 20), k = t.add('ockd', 230, 320, { tag: 'XS1', in: 10 });
+      t.w(q, '2', k, 'L', C.L1); t.w(k, 'N', x, 'N', C.N); t.w(x, 'PE', k, 'E', C.PE);
+      return fin(t, { key: 'dt-4', series: 'dt', name: 'Ổ cắm kéo dài có chịu nổi không?', cat: 'Mạch điện đầu tiên', lvl: 'Trung bình',
+        desc: 'Ổ kéo dài 10 A cắm đèn, quạt, ấm siêu tốc, máy sưởi. Các lỗ cắm mắc song song nên dòng cộng dồn qua phích và dây của ổ: ấm 2000 W cộng máy sưởi 2000 W là vượt 10 A, nút bảo vệ quá tải sẽ nhảy.',
+        steps: ['Bấm ▶ Chạy để cấp điện.', 'Chạm từng thiết bị (hoặc nút ở tab Mạch điện) để cắm vào ổ: đèn 0,27 A, quạt 0,27 A, ấm 9,1 A, máy sưởi 9,1 A.', 'Cắm cả ấm và máy sưởi: tổng khoảng 18 A, gần gấp đôi 10 A – sau vài giây nút bảo vệ của ổ nhảy, mọi thiết bị tắt.', 'Rút bớt thiết bị rồi nhấn nút đỏ trên ổ để reset.', 'Tab Tính toán: I = P ÷ U của từng thiết bị và tổng dòng qua ổ, so với 10 A.'] }); }
+  );
+}
 
 /* ===================== CẨM NANG PLC CHO NGƯỜI MỚI ===================== */
 /* Nội dung bài học dùng địa chỉ chuẩn (I0.0, Q0.0, M0, T0, C0, AI0); khi hiển thị tự đổi sang địa chỉ của model đang chọn. */
@@ -4826,6 +4983,380 @@ const EXTRA_SYMS = [
 ];
 if (typeof module !== 'undefined') module.exports = { EXTRA_SYMS };
 
+/* ===================== PHÂN TÍCH MẠCH: SƠ ĐỒ THANG TỰ ĐỘNG + TÍNH TOÁN U, I, P =====================
+   Từ dây nối thật trên bàn, tìm mọi tiếp điểm có thể có của từng thiết bị (thử các trạng thái), gộp cực
+   nhiều pha, rút gọn nối tiếp / song song thành cây sơ đồ thang, rồi giải mạch trở kháng để ra áp – dòng. */
+const CK_LOADK = new Set(['lamp', 'motor1', 'coil', 'pwr', 'tube', 'motor3', 'motor6', 'motor2s', 'pwr3', 'motordc']);
+const CK_KEEP = new Set(['cto', 'cto3', 'ampe', 'chanluu', 'chanluudt']);
+const CK_CTRL = /^(1[1-8]|2[1-8]|3[1-8]|4[1-8]|5[3-8]|6[1-8]|9[5-8]|A1|A2|X1|X2|COM|NO|NC)$/;
+const CK_SYS = { L1: 'AC', L2: 'AC', L3: 'AC', G1: 'AC', G2: 'AC', G3: 'AC', N: 'AC', X1: 'X', X0: 'X', 'D+': 'DC', D0: 'DC' };
+const CK_RET = new Set(['N', 'X0', 'D0']);
+const CK_ALLQ = new Proxy({}, { get: (o, k) => typeof k === 'string' && /^[QYK]/.test(k) });
+const CK_VARS = [
+  { coil: true, pressed: true, act: true, on: true, tripped: false, done: true, latch: true, psu: true, pos: 1, fwd: true, rev: false, out: true, v: CK_ALLQ },
+  { coil: false, pressed: false, act: false, on: false, tripped: false, done: false, latch: false, psu: false, pos: 0, fwd: false, rev: false, out: false },
+  { coil: false, pressed: false, act: false, on: true, tripped: false, done: false, psu: false, pos: 2, fwd: false, rev: true },
+  { coil: false, pressed: false, act: false, on: true, tripped: true, done: false, psu: false, pos: 0 }
+];
+function ckProxy(base) { const m = {}; return new Proxy(m, { get(o, k) { if (typeof k !== 'string' || k.startsWith('__')) return undefined; return o[k] || (o[k] = Object.assign({ since: 0, delay: 5 }, base)); }, set(o, k, v) { o[k] = v; return true; } }); }
+const ckEls = (p, S) => { try { return P[p.type].el(p, S) || []; } catch (e) { return []; } };
+const ckKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+let CK_CACHE = { key: '', st: null };
+function ckStruct(proj) {
+  const key = proj.parts.map(p => p.id + p.type + (p.n || '') + (p.ty || '') + (p.burnt ? 'x' : '')).join(',') + '#' + proj.wires.map(w => w.a + '>' + w.b).join(',');
+  if (CK_CACHE.key === key) return CK_CACHE.st;
+  const par = {}, f = x => { if (par[x] === undefined) par[x] = x; while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }, u = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; };
+  for (const p of proj.parts) if (P[p.type]) for (const t of termsOf(p)) f(p.id + ':' + t[0]);
+  for (const w of proj.wires) u(w.a, w.b);
+  const parts = [], srcs = [], plugs = new Set();
+  for (const p of proj.parts) {
+    if (!P[p.type] || p.burnt) continue;
+    const vs = CK_VARS.map(v => ckEls(p, ckProxy(v))), lk = new Map(), pt0 = []; let only = true;
+    vs.forEach((els, vi) => { for (const e of els) {
+      if (e.k === 'link') { const k = ckKey(e.a, e.b); let L = lk.get(k); if (!L) lk.set(k, L = { a: e.a, b: e.b, vin: new Set(), fl: e }); L.vin.add(vi); }
+      else { only = false; if (e.k === 'src' && vi === 0) srcs.push({ key: p.id + ':' + e.t, pot: e.pot, pe: !!e.pe, pid: p.id }); if ((e.k === 'pwr3' || e.k === 'pwr') && vi === 0) pt0.push(e); if (e.plug) plugs.add(p.id); if (e.k === 'starter' && vi === 0) lk.set('st|' + e.a, { a: e.a, b: e.b, vin: new Set([9]), fl: { starter: 1 } }); } } });
+    if (p.type === 'denhq') { u(p.id + ':A1', p.id + ':A2'); u(p.id + ':B1', p.id + ':B2'); }
+    const flagged = [...lk.values()].some(L => L.fl.meter || L.fl.am || L.fl.ol), links = [];
+    for (const L of lk.values()) {
+      const perm = L.vin.size === vs.length && !L.fl.brk;
+      const keep = !perm || L.fl.meter || L.fl.am || L.fl.ol || CK_KEEP.has(p.type) || (!only && !flagged);
+      if (!keep) { u(p.id + ':' + L.a, p.id + ':' + L.b); continue; }
+      links.push({ a: L.a, b: L.b, perm, nc: L.vin.has(1), no: L.vin.has(0) && !L.vin.has(1), brk: L.fl.brk, ol: L.fl.ol, meter: L.fl.meter || L.fl.am, starter: L.fl.starter, vin: [...L.vin] });
+    }
+    parts.push({ p, links, pin: pt0 });
+  }
+  // bộ biến đổi AC→AC (biến tần): ngõ ra không phải nguồn lưới mà nối tiếp sau thiết bị
+  const conv = new Map();
+  for (const pt of parts) { const ac = srcs.filter(s => s.pid === pt.p.id && CK_SYS[s.pot] === 'AC' && !CK_RET.has(s.pot)); if (ac.length && pt.pin.length) conv.set(pt.p.id, { inT: pt.pin[0].t ? pt.pin[0].t[0] : pt.pin[0].a, outT: ac[0].key.split(':')[1] }); }
+  const st = { f, parts, srcs: srcs.filter(s => !conv.has(s.pid)), plugs, conv };
+  CK_CACHE = { key, st };
+  return st;
+}
+// điện trở tương đương của một tải ở điện áp tính toán U (mô hình công suất không đổi ở điện áp định mức)
+function ckLoadR(e, p, U, sys) {
+  const Ur = sys === 'DC' ? 24 : U;
+  if (e.k === 'coil') return Ur * Ur / (e.v === '24DC' ? 3 : 8);
+  if (e.k === 'pwr') return Ur * Ur / Math.max(0.2, e.w || 5);
+  if (e.k === 'motor1') { const P0 = e.w || 75, I = P0 / (Ur * 0.85); return Ur / I; }
+  if (e.k === 'motordc') return Ur * Ur / (e.w || 60);
+  if (e.k === 'tube') return Ur * Ur / (e.w || 36);
+  if (e.k === 'motor3' || e.k === 'motor6' || e.k === 'motor2s' || e.k === 'pwr3') { const I = ckI3(e); return I > 0 ? Ur / I : Infinity; }
+  return Ur * Ur / Math.max(0.5, e.w || 60);
+}
+let CK_U = 220;
+const ckULL = () => Math.round(CK_U * Math.sqrt(3) / 10) * 10;
+function ckI3(e) { // dòng dây của tải 3 pha
+  if (e.k === 'pwr3') return (e.w || 10) / (Math.sqrt(3) * ckULL());
+  const kw = (e.kw || 3) * 1000; return e.heat ? kw / (Math.sqrt(3) * ckULL()) : kw / (Math.sqrt(3) * ckULL() * 0.85 * 0.85);
+}
+
+/* ---------- dựng đồ thị + rút gọn nối tiếp / song song ---------- */
+function circuitCalc(proj, S, sim, opt = {}) {
+  if (!proj || !proj.parts.length || proj.mode === 'sch') return null;
+  CK_U = opt.U || CK_U;
+  const st = ckStruct(proj), f = st.f;
+  // trạng thái hiện tại
+  const cur = new Map();
+  if (sim && sim.r) { for (const e of sim.r.els) { let a = cur.get(e.p.id); if (!a) cur.set(e.p.id, a = []); a.push(e); } }
+  else for (const p of proj.parts) if (P[p.type] && !p.burnt) cur.set(p.id, ckEls(p, S));
+  const closed = new Set(); for (const [pid, els] of cur) for (const e of els) if (e.k === 'link') closed.add(pid + '#' + ckKey(e.a, e.b)); else if (e.k === 'starter') {}
+  // nguồn theo hệ
+  const srcNet = new Map(); // net -> pot
+  for (const s of st.srcs) { if (s.pe) continue; srcNet.set(f(s.key), s.pot); }
+  const sysOf = n => CK_SYS[srcNet.get(n)];
+  // nhận dạng pha của từng nút (coi mọi tiếp điểm là đóng) để gộp cực nhiều pha
+  const adj = new Map(), add = (a, b) => { let l = adj.get(a); if (!l) adj.set(a, l = []); l.push(b); };
+  for (const pt of st.parts) for (const L of pt.links) { const a = f(pt.p.id + ':' + L.a), b = f(pt.p.id + ':' + L.b); add(a, b); add(b, a); }
+  // BFS đồng thời từ các pha: nút thuộc pha nào tới trước (điểm sao, đấu tam giác không làm lẫn pha)
+  const ph = new Map(), dd = new Map(), q = [];
+  for (const [n, pot] of srcNet) { if (CK_RET.has(pot)) continue; const pp = pot.replace('G', 'L'); if (ph.has(n) && ph.get(n) !== pp) ph.set(n, null); else ph.set(n, pp); dd.set(n, 0); q.push(n); }
+  for (let i = 0; i < q.length; i++) { const x = q[i], px = ph.get(x); if (!px) continue; for (const y of adj.get(x) || []) { if (srcNet.has(y) && CK_RET.has(srcNet.get(y))) continue; if (!dd.has(y)) { dd.set(y, dd.get(x) + 1); ph.set(y, px); q.push(y); } else if (dd.get(y) === dd.get(x) + 1 && ph.get(y) !== px) ph.set(y, null); } }
+  const phOf = n => ph.get(n) || null;
+  const bpar = {}, bf = x => { if (bpar[x] === undefined) bpar[x] = x; while (bpar[x] !== x) { bpar[x] = bpar[bpar[x]]; x = bpar[x]; } return x; }, bu = (a, b) => { a = bf(a); b = bf(b); if (a !== b) bpar[a] = b; };
+  for (const pt of st.parts) { const c = pt.links.filter(L => !CK_CTRL.test(L.a) && !CK_CTRL.test(L.b)).map(L => ({ L, na: f(pt.p.id + ':' + L.a), nb: f(pt.p.id + ':' + L.b) })).map(x => Object.assign(x, { pa: phOf(x.na) || phOf(x.nb) })).filter(x => x.pa);
+    const byPh = new Map(); for (const x of c) if (!byPh.has(x.pa)) byPh.set(x.pa, x);
+    if (byPh.size >= 2) { const xs = [...byPh.values()]; for (let i = 1; i < xs.length; i++) { bu(xs[0].na, xs[i].na); bu(xs[0].nb, xs[i].nb); } } }
+  // ba chân động cơ / tải 3 pha cũng gộp
+  for (const [pid, els] of cur) for (const e of els) if (e.k === 'motor3' || e.k === 'motor6' || e.k === 'motor2s' || e.k === 'pwr3') { const t3 = e.t || (e.k === 'motor3' ? ['U', 'V', 'W'] : ['U1', 'V1', 'W1']); for (let i = 1; i < 3; i++) bu(f(pid + ':' + t3[0]), f(pid + ':' + t3[i])); }
+  for (const [pid, cv] of st.conv) { const pp = proj.parts.find(q => q.id === pid); if (!pp) continue; const ts = termsOf(pp).map(t => t[0]); for (const g of [['R', 'S', 'T'], ['U', 'V', 'W'], ['L1', 'L2', 'L3'], ['T1', 'T2', 'T3']]) if (g.every(t => ts.includes(t))) for (let i = 1; i < 3; i++) bu(f(pid + ':' + g[0]), f(pid + ':' + g[i])); }
+  const node = key => { const n = f(key), pot = srcNet.get(n); if (pot) return (CK_RET.has(pot) ? 'T' : 'S') + CK_SYS[pot]; const b = bf(n); for (const [m, pt] of srcNet) if (!CK_RET.has(pt) && bf(m) === b) return 'S' + CK_SYS[pt]; return b; };
+  // cạnh
+  const edges = [], byPart = new Map(), idx = new Map();
+  const mkEdge = (u, v, el) => { if (u === v) return; const e = { u, v, el }; edges.push(e); };
+  for (const pt of st.parts) { const p = pt.p, d = P[p.type], groups = new Map();
+    for (const L of pt.links) { const u0 = node(p.id + ':' + L.a), v0 = node(p.id + ':' + L.b); if (u0 === v0) continue; const gk = ckKey(String(u0), String(v0)); let g = groups.get(gk); if (!g) groups.set(gk, g = { u: u0, v: v0, poles: [] }); g.poles.push(L); }
+    for (const g of groups.values()) { const isC = g.poles.map(L => L.starter ? false : closed.has(p.id + '#' + ckKey(L.a, L.b))), L0 = g.poles[0];
+      const el = { t: 'c', pid: p.id, p, poles: g.poles.length, nc: L0.nc, perm: L0.perm, vin: L0.vin, brk: !!L0.brk || !!d.brk, ol: !!L0.ol, meter: !!L0.meter, starter: !!L0.starter, closed: isC.every(Boolean), part: isC.some(Boolean) && !isC.every(Boolean), term: L0.a + '–' + L0.b };
+      mkEdge(g.u, g.v, el); } }
+  for (const p of proj.parts) { const pid = p.id, els = cur.get(pid) || []; if (!P[p.type] || p.burnt) continue;
+    const cv = st.conv.get(pid);
+    if (cv) { const on = els.some(e => e.k === 'src' && /^[LG]/.test(e.pot)); mkEdge(node(pid + ':' + cv.inT), node(pid + ':' + cv.outT), { t: 'c', pid, p, conv: 1, closed: on, poles: 3, term: 'vào–ra' }); continue; }
+    for (const e of els) { if (!CK_LOADK.has(e.k)) continue;
+      if (e.k === 'motor3' || e.k === 'motor6' || e.k === 'motor2s' || e.k === 'pwr3') { const t3 = e.t || (e.k === 'motor3' ? ['U', 'V', 'W'] : ['U1', 'V1', 'W1']), a = node(pid + ':' + t3[0]), sysT = typeof a === 'string' && a[0] === 'S' ? 'T' + a.slice(1) : 'TAC'; mkEdge(a, sysT, { t: 'l', pid, p, e, ph3: 1 }); continue; }
+      const a = e.k === 'tube' ? node(pid + ':A1') : node(pid + ':' + e.a), b = e.k === 'tube' ? node(pid + ':B1') : node(pid + ':' + e.b);
+      mkEdge(a, b, { t: 'l', pid, p, e }); }
+    if (st.plugs.has(pid) && !els.some(e => e.plug)) { const d = P[p.type], ts = termsOf(p).map(t => t[0]); if (ts.includes('L') && ts.includes('N')) mkEdge(node(pid + ':L'), node(pid + ':N'), { t: 'l', pid, p, e: null, empty: 1 }); } }
+  // tách theo hệ nguồn
+  const out = { U: CK_U, systems: [], loads: new Map(), devs: new Map(), running: !!(sim && sim.r) };
+  for (const sys of ['AC', 'X', 'DC']) {
+    const Sn = 'S' + sys, Tn = 'T' + sys;
+    if (!edges.some(e => e.u === Sn || e.v === Sn)) continue;
+    // thành phần liên thông chứa S
+    const nb = new Map(); for (const e of edges) { for (const [x, y] of [[e.u, e.v], [e.v, e.u]]) { let l = nb.get(x); if (!l) nb.set(x, l = []); l.push(y); } }
+    const comp = new Set([Sn]), q = [Sn]; while (q.length) { const x = q.shift(); for (const y of nb.get(x) || []) if (!comp.has(y)) { comp.add(y); q.push(y); } }
+    if (!comp.has(Tn)) continue;
+    let es = edges.filter(e => comp.has(e.u) && comp.has(e.v)).map(e => Object.assign({}, e));
+    // phía trung tính: các tiếp điểm chỉ nối các nút về N (cực N của RCBO, công tơ...) – gộp vào N cho gọn
+    { const ret = new Set([Tn]), q3 = [Tn]; while (q3.length) { const x = q3.shift(); for (const e of es) { if (e.el.t !== 'c' || e.el.starter) continue; const y = e.u === x ? e.v : e.v === x ? e.u : null; if (y !== null && y !== Sn && !ret.has(y)) { ret.add(y); q3.push(y); } } }
+      const reach = new Set([Sn]), q4 = [Sn]; while (q4.length) { const x = q4.shift(); for (const e of es) { if (e.el.t !== 'c' || e.el.starter) continue; const y = e.u === x ? e.v : e.v === x ? e.u : null; if (y !== null && !reach.has(y)) { reach.add(y); q4.push(y); } } }
+      const toT = n => ret.has(n) && !reach.has(n) ? Tn : n;
+      es = es.filter(e => !(e.el.t === 'c' && !e.el.starter && ret.has(e.u) && ret.has(e.v) && !reach.has(e.u) && !reach.has(e.v))).map(e => Object.assign(e, { u: toT(e.u), v: toT(e.v) })).filter(e => e.u !== e.v); }
+    // tỉa nhánh cụt
+    for (let k = 0; k < 200; k++) { const deg = new Map(); for (const e of es) { deg.set(e.u, (deg.get(e.u) || 0) + 1); deg.set(e.v, (deg.get(e.v) || 0) + 1); }
+      const dead = new Set([...deg].filter(([n, c]) => c < 2 && n !== Sn && n !== Tn).map(([n]) => n)); if (!dead.size) break; es = es.filter(e => !dead.has(e.u) && !dead.has(e.v)); }
+    if (!es.length) continue;
+    const dist = new Map([[Sn, 0]]); { const q2 = [Sn]; while (q2.length) { const x = q2.shift(); for (const e of es) { const y = e.u === x ? e.v : e.v === x ? e.u : null; if (y !== null && !dist.has(y)) { dist.set(y, dist.get(x) + 1); q2.push(y); } } } }
+    const D = n => n === Tn ? 1e9 : dist.has(n) ? dist.get(n) : 1e8;
+    for (const e of es) if (D(e.u) > D(e.v)) { const t = e.u; e.u = e.v; e.v = t; }
+    const root = ckReduce(es, Sn, Tn, D);
+    if (!root) continue;
+    out.systems.push({ sys, root, U: sys === 'DC' ? 24 : CK_U, three: [...srcNet.values()].some(pt => /^[LG][23]$/.test(pt)) && sys === 'AC' });
+  }
+  // giải trở kháng
+  for (const sy of out.systems) {
+    const U = sy.U, energized = !!(sim && sim.r) && st.srcs.some(s => !s.pe && CK_SYS[s.pot] === sy.sys && !CK_RET.has(s.pot) && sim.r.potOf(s.key));
+    sy.on = !!(sim && sim.r) && energized;
+    ckZ(sy.root, U, sy.sys);
+    const Z = sy.root.Z, I = !sy.on ? 0 : Z === 0 ? Infinity : U / Z;
+    sy.I = I; sy.short = sy.on && Z === 0;
+    ckSolve(sy.root, sy.on ? U : 0, isFinite(I) ? I : 0);
+    ckPath(sy.root, true, true);
+    ckWalk(sy.root, el => { if (el.t === 'l') { const lk = el.e && el.e.part ? el.pid + '|' + el.e.part : el.pid, prev = out.loads.get(lk); const P0 = el.e ? (el.ph3 ? null : el.e.w) : 0; const val = { V: el.V, I: el.I, P: el.ph3 ? (el.I > 0 ? Math.sqrt(3) * ckULL() * el.I * (el.e.heat ? 1 : 0.72) : 0) : el.V * el.I, R: el.Z, Pr: P0, el, sys: sy.sys };
+        if (!prev || val.I > prev.I) out.loads.set(lk, val); }
+      if (el.t === 'c') { const prev = out.devs.get(el.pid); if (!prev || el.I > prev.I) out.devs.set(el.pid, { I: el.I, V: el.V, closed: el.closed, el, sys: sy.sys }); } });
+    let pt = 0; for (const x of out.loads.values()) if (x.sys === sy.sys && x.I > 0) pt += x.P; sy.P = pt;
+  }
+  return out;
+}
+function ckReduce(es, Sn, Tn, D) {
+  const flip = el => el.t === 's' ? { t: 's', items: el.items.slice().reverse().map(flip) } : el.t === 'p' ? { t: 'p', items: el.items.map(flip) } : el;
+  const ser = items => ({ t: 's', items: items.flatMap(x => x.t === 's' ? x.items : [x]) });
+  const par = items => ({ t: 'p', items: items.flatMap(x => x.t === 'p' ? x.items : [x]) });
+  for (let guard = 0; guard < 2000; guard++) {
+    let ch = false;
+    const g = new Map(); for (const e of es) { const k = ckKey(String(e.u), String(e.v)); let a = g.get(k); if (!a) g.set(k, a = []); a.push(e); }
+    for (const a of g.values()) if (a.length > 1) { const u = a[0].u, v = a[0].v, items = a.map(e => e.u === u ? e.el : flip(e.el)); es = es.filter(e => !a.includes(e)); es.push({ u, v, el: par(items) }); ch = true; }
+    if (ch) continue;
+    const inc = new Map(); for (const e of es) for (const n of [e.u, e.v]) { let a = inc.get(n); if (!a) inc.set(n, a = []); a.push(e); }
+    for (const [n, a] of inc) { if (n === Sn || n === Tn || a.length !== 2 || a[0] === a[1]) continue;
+      const [e1, e2] = a, x = e1.u === n ? e1.v : e1.u, y = e2.u === n ? e2.v : e2.u, i1 = e1.v === n ? e1.el : flip(e1.el), i2 = e2.u === n ? e2.el : flip(e2.el);
+      es = es.filter(e => e !== e1 && e !== e2); if (D(x) <= D(y)) es.push({ u: x, v: y, el: ser([i1, i2]) }); else es.push({ u: y, v: x, el: ser([flip(i2), flip(i1)]) }); ch = true; break; }
+    if (!ch) break;
+  }
+  if (es.length === 1 && es[0].u === Sn && es[0].v === Tn) return es[0].el;
+  // không rút gọn được hết (mạch cầu): liệt kê các đường đi từ nguồn tới trung tính
+  const paths = [], adj = new Map(); for (const e of es) for (const [a, b, el] of [[e.u, e.v, e.el], [e.v, e.u, flip(e.el)]]) { let l = adj.get(a); if (!l) adj.set(a, l = []); l.push([b, el, e]); }
+  const walk = (n, seen, acc, used) => { if (paths.length >= 12) return; if (n === Tn) { paths.push(acc.slice()); return; } for (const [m, el, e] of adj.get(n) || []) { if (seen.has(m) || used.has(e)) continue; seen.add(m); used.add(e); acc.push(el); walk(m, seen, acc, used); acc.pop(); used.delete(e); seen.delete(m); } };
+  walk(Sn, new Set([Sn]), [], new Set());
+  // bỏ các đường không thể xảy ra (một công tắc không thể cùng lúc ở 2 vị trí)
+  const atoms = el => el.t === 'c' || el.t === 'l' ? [el] : el.items.flatMap(atoms);
+  const ok = pth => { const m = new Map(); for (const a of pth.flatMap(atoms)) { if (a.t !== 'c' || !a.vin) continue; const prev = m.get(a.pid); const s = prev ? prev.filter(v => a.vin.includes(v)) : a.vin; if (!s.length) return false; m.set(a.pid, s); } return true; };
+  let ps = paths.filter(ok); if (!ps.length) ps = paths;
+  ps.sort((a, b) => b.flatMap(atoms).every(x => x.t !== 'c' || x.closed) - a.flatMap(atoms).every(x => x.t !== 'c' || x.closed));
+  if (!ps.length) return null;
+  // tách phần chung đầu / cuối
+  let pre = 0; while (ps.every(p => p.length > pre + 1 && p[pre] === ps[0][pre])) pre++;
+  let suf = 0; while (ps.every(p => p.length > pre + suf + 1 && p[p.length - 1 - suf] === ps[0][ps[0].length - 1 - suf])) suf++;
+  const mids = ps.map(p => p.slice(pre, p.length - suf)), dup = new Map(); for (const m of mids) for (const a of m.flatMap(atoms)) dup.set(a, (dup.get(a) || 0) + 1);
+  const clone = el => el.t === 'c' || el.t === 'l' ? (dup.get(el) > 1 ? Object.assign({}, el, { dup: 1, src0: el }) : el) : Object.assign({}, el, { items: el.items.map(clone) });
+  const items = mids.map(m => m.length === 1 ? clone(m[0]) : { t: 's', items: m.map(clone) });
+  const mid = items.length === 1 ? items[0] : { t: 'p', items, bridge: 1 };
+  const r = pre || suf ? { t: 's', items: [...ps[0].slice(0, pre), mid, ...ps[0].slice(ps[0].length - suf)] } : mid; r.bridge = 1; return r;
+}
+function ckZ(el, U, sys) {
+  if (el.t === 's') { el.Z = el.items.reduce((s, x) => s + ckZ(x, U, sys), 0); return el.Z; }
+  if (el.t === 'p') { let g = 0, zero = false; for (const x of el.items) { const z = ckZ(x, U, sys); if (z === 0) zero = true; else if (isFinite(z)) g += 1 / z; } el.Z = zero ? 0 : g ? 1 / g : Infinity; return el.Z; }
+  if (el.t === 'c') { el.Z = el.starter ? Infinity : (el.closed || el.part) ? 0 : Infinity; return el.Z; }
+  el.Z = el.empty || !el.e ? Infinity : ckLoadR(el.e, el.p, U, sys); return el.Z;
+}
+function ckSolve(el, V, I) {
+  el.V = V; el.I = I;
+  if (el.t === 's') {
+    if (!isFinite(el.Z)) { const op = el.items.filter(x => !isFinite(x.Z)); for (const x of el.items) ckSolve(x, op.includes(x) ? V / op.length : 0, 0); }
+    else for (const x of el.items) ckSolve(x, I * x.Z, I);
+  } else if (el.t === 'p') {
+    const zs = el.items.filter(x => x.Z === 0);
+    for (const x of el.items) ckSolve(x, V, zs.length ? (x.Z === 0 ? I / zs.length : 0) : isFinite(x.Z) && x.Z > 0 ? V / x.Z : 0);
+  }
+}
+// đánh dấu đoạn nào nối được về pha (s) / về trung tính (t) qua các tiếp điểm đang đóng
+function ckPath(el, sIn, tOut) { // trả về [s ra, t vào]
+  el.sIn = sIn; el.tOut = tOut;
+  if (el.t === 'c') { const pass = el.closed || el.part; return [sIn && pass, tOut && pass]; }
+  if (el.t === 'l') return [false, false];
+  if (el.t === 's') { let s = sIn; const sArr = []; for (const x of el.items) { sArr.push(s); s = ckPass(x) && s; } let t = tOut; for (let i = el.items.length - 1; i >= 0; i--) { ckPath(el.items[i], sArr[i], t); t = ckPass(el.items[i]) && t; } return [s, t]; }
+  for (const x of el.items) ckPath(x, sIn, tOut); return [sIn && el.items.some(ckPass), tOut && el.items.some(ckPass)];
+}
+const ckPass = el => el.t === 'c' ? (el.closed || el.part) : el.t === 'l' ? false : el.t === 's' ? el.items.every(ckPass) : el.items.some(ckPass);
+function ckWalk(el, fn) { fn(el); if (el.items) for (const x of el.items) ckWalk(x, fn); }
+
+/* ---------- vẽ sơ đồ thang (SVG) ---------- */
+const ckFmt = (v, d = 2) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); const s = a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(d); return s.replace('.', ','); };
+const ckA = I => I >= 1 ? ckFmt(I, 1) + ' A' : I >= 0.01 ? ckFmt(I, 2) + ' A' : I > 0 ? Math.round(I * 1000) + ' mA' : '0 A';
+const ckW = Pw => Pw >= 1000 ? ckFmt(Pw / 1000, 2) + ' kW' : Math.round(Pw) + ' W';
+function ckRating(p) { const pd = (P[p.type].props || []).find(x => x.k === 'in'), v = +p.in || (pd ? +pd.d : 0) || +p.amp || +p.ia || 0; if (v) return v; const m = /C(\d+)/.exec(P[p.type].draw.toString().match(/'C\d+[^']*'/) || ''); return m ? +m[1] : 0; }
+function ckNm(el) { const p = el.p, z = el.e && el.e.part && (P[p.type].zl || {})[el.e.part]; return z || p.tag || P[p.type].short || ''; }
+function ckRL(p, r) { return /^(cc|ockd)/.test(p.type) ? r + ' A' : 'C' + r; }
+function ckKind(el) {
+  const ty = el.p.type, d = P[ty];
+  if (el.t === 'l') { if (el.empty) return 'plug0'; const k = el.e.k; if (k === 'coil') return 'coil'; if (k === 'tube') return 'tube'; if (/^(motor|motordc)/.test(k) || /^(dc|bom|quathut|qt$)/.test(ty)) return el.e.heat ? 'heat' : 'motor';
+    if (k === 'pwr' || k === 'pwr3') return 'box'; if (/^(dientro|nonglanh|s_heat)/.test(ty) || el.e.heat) return 'heat'; if (ty === 'ockd' && el.e.part) return ['lamp', 'motor', 'heat', 'heat'][+el.e.part.slice(1)] || 'box'; if (el.e.plug || /^(oc|ockd)/.test(ty)) return 'plug'; return 'lamp'; }
+  if (el.conv) return 'conv'; if (el.starter) return 'starter'; if (el.meter) return ty === 'ampe' ? 'amm' : 'meter'; if (ty === 'chanluu' || ty === 'chanluudt') return 'ballast';
+  if (el.ol) return 'ol'; if (/^(cc|s_fuse|fco)/.test(ty)) return 'fuse'; if (el.brk) return 'brk';
+  if (/^(nn|dung|htm|nchuong|tact|hopnn|s_nn|s_dung)/.test(ty)) return 'push'; if (/^(tm|tmoff|tmfl|tmyd|tmtwin|henGio)/.test(ty)) return 'timer';
+  return 'sw';
+}
+const CK_NAME = { lamp: 'đèn', coil: 'cuộn hút', motor: 'động cơ', heat: 'điện trở nhiệt', plug: 'ổ cắm', plug0: 'ổ cắm', tube: 'đèn huỳnh quang', box: 'thiết bị' };
+function ckSym(kind, el, x, y, cls) { // vẽ ký hiệu trong ô 60 x (y-12..y+12), dây vào ở x, ra ở x+60
+  const L = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`, c = el.closed || el.part;
+  const wire = (x0, x1) => L(x0, y, x1, y);
+  const contact = (nc) => { const tip = c ? (nc ? [x + 42, y + 1] : [x + 42, y - 1]) : (nc ? [x + 42, y - 9] : [x + 41, y - 12]); return wire(x, x + 20) + wire(x + 42, x + 60) + L(x + 20, y, tip[0], tip[1]) + (nc ? L(x + 42, y, x + 42, y - 9) : ''); };
+  if (kind === 'sw') return contact(el.nc) + `<circle cx="${x + 20}" cy="${y}" r="2" class="sc-dot"/>`;
+  if (kind === 'push') return contact(el.nc) + L(x + 31, y - (c ? 8 : 14), x + 31, y - 20) + L(x + 26, y - 20, x + 36, y - 20);
+  if (kind === 'timer') return contact(el.nc) + `<path d="M${x + 26} ${y - 16}a5 5 0 0 1 10 0" fill="none"/>`;
+  if (kind === 'brk') return contact(false) + L(x + 39, y - 3, x + 45, y + 3) + L(x + 45, y - 3, x + 39, y + 3);
+  if (kind === 'fuse') return wire(x, x + 18) + wire(x + 42, x + 60) + `<rect x="${x + 18}" y="${y - 6}" width="24" height="12" rx="2" class="${c ? '' : 'sc-blown'}"/>` + (c ? L(x + 18, y, x + 42, y) : '');
+  if (kind === 'ol') return el.nc ? contact(true) + `<path d="M${x + 25} ${y - 18}h4v-4h4v4h4" fill="none"/>` : wire(x, x + 18) + wire(x + 42, x + 60) + `<rect x="${x + 18}" y="${y - 7}" width="24" height="14" rx="1" fill="none"/><path d="M${x + 22} ${y + 3}h4v-6h8v6h4" fill="none"/>`;
+  if (kind === 'meter') return wire(x, x + 16) + wire(x + 44, x + 60) + `<rect x="${x + 16}" y="${y - 9}" width="28" height="18" rx="2"/><text x="${x + 30}" y="${y + 3.5}" class="sc-t">kWh</text>`;
+  if (kind === 'amm') return wire(x, x + 20) + wire(x + 40, x + 60) + `<circle cx="${x + 30}" cy="${y}" r="10"/><text x="${x + 30}" y="${y + 4}" class="sc-t">A</text>`;
+  if (kind === 'ballast') return wire(x, x + 14) + wire(x + 46, x + 60) + `<path d="M${x + 14} ${y}a4 4 0 0 1 8 0a4 4 0 0 1 8 0a4 4 0 0 1 8 0a4 4 0 0 1 8 0" fill="none"/>`;
+  if (kind === 'conv') return wire(x, x + 14) + wire(x + 46, x + 60) + `<rect x="${x + 14}" y="${y - 12}" width="32" height="24" rx="2"/>` + L(x + 14, y + 12, x + 46, y - 12) + `<path d="M${x + 17} ${y - 5}q2-3 4 0t4 0M${x + 35} ${y + 6}q2-3 4 0t4 0" fill="none" class="sc-thin"/>`;
+  if (kind === 'starter') return wire(x, x + 22) + wire(x + 38, x + 60) + `<circle cx="${x + 30}" cy="${y}" r="8"/><circle cx="${x + 27}" cy="${y}" r="1.6" class="sc-dot"/><circle cx="${x + 33}" cy="${y}" r="1.6" class="sc-dot"/>`;
+  if (kind === 'lamp') return wire(x, x + 20) + wire(x + 40, x + 60) + `<circle cx="${x + 30}" cy="${y}" r="10" class="${cls.includes('sc-on') ? 'sc-glow' : ''}"/>` + L(x + 23, y - 7, x + 37, y + 7) + L(x + 37, y - 7, x + 23, y + 7);
+  if (kind === 'coil') return wire(x, x + 18) + wire(x + 42, x + 60) + `<rect x="${x + 18}" y="${y - 8}" width="24" height="16" rx="1"/>`;
+  if (kind === 'motor') return wire(x, x + 18) + wire(x + 42, x + 60) + `<circle cx="${x + 30}" cy="${y}" r="12"/><text x="${x + 30}" y="${y + (el.ph3 ? 1 : 4)}" class="sc-t">M</text>` + (el.ph3 ? `<text x="${x + 30}" y="${y + 9}" class="sc-t s">3~</text>` : '');
+  if (kind === 'heat') return wire(x, x + 16) + wire(x + 44, x + 60) + `<rect x="${x + 16}" y="${y - 7}" width="28" height="14" rx="1"/><path d="M${x + 19} ${y}l3-4 4 8 4-8 4 8 4-8 3 4" fill="none" class="sc-thin"/>`;
+  if (kind === 'tube') return wire(x, x + 10) + wire(x + 50, x + 60) + `<rect x="${x + 10}" y="${y - 6}" width="40" height="12" rx="6" class="${cls.includes('sc-on') ? 'sc-glow' : ''}"/>` + L(x + 14, y - 3, x + 14, y + 3) + L(x + 46, y - 3, x + 46, y + 3);
+  if (kind === 'plug') return wire(x, x + 16) + wire(x + 44, x + 60) + `<path d="M${x + 16} ${y - 10}v20M${x + 16} ${y - 10}a10 10 0 0 1 0 20" fill="none"/><rect x="${x + 28}" y="${y - 8}" width="16" height="16" rx="3" class="${cls.includes('sc-on') ? 'sc-glow' : ''}"/>`;
+  if (kind === 'plug0') return wire(x, x + 16) + `<path d="M${x + 16} ${y - 10}v20M${x + 16} ${y - 10}a10 10 0 0 1 0 20" fill="none"/>` + `<line x1="${x + 34}" y1="${y}" x2="${x + 60}" y2="${y}" class="sc-dim"/>`;
+  return wire(x, x + 16) + wire(x + 44, x + 60) + `<rect x="${x + 16}" y="${y - 9}" width="28" height="18" rx="2"/>`;
+}
+const CK_W = 64, CK_H = 66, CK_M = 26; // ô ký hiệu: rộng, cao, vị trí đường dây chính
+function ckLay(el) { // → { w, h, m, d(x, y) }
+  if (el.t === 's') { const ks = el.items.map(ckLay), m = Math.max(...ks.map(k => k.m)), h = Math.max(...ks.map(k => m - k.m + k.h)), w = ks.reduce((s, k) => s + k.w, 0);
+    return { w, h, m, d: (x, y) => { let o = '', cx = x; ks.forEach(k => { o += k.d(cx, y + m - k.m); cx += k.w; }); return o; } }; }
+  if (el.t === 'p') { const ks = el.items.map(ckLay), w = Math.max(...ks.map(k => k.w)) + 24, gap = 4;
+    let h = 0; const ys = ks.map(k => { const y0 = h; h += k.h + gap; return y0; }); h -= gap; const m = ks[0].m;
+    return { w, h, m, d: (x, y) => { let o = ''; const xl = x + 10, xr = x + w - 10, top = y + m, bot = y + ys[ys.length - 1] + ks[ks.length - 1].m;
+      const lc = ckLine(el.sIn, el.I > 0), rc = ckLine(false, el.I > 0, 0, el.tOut);
+      o += `<line x1="${x}" y1="${top}" x2="${xl}" y2="${top}" class="${lc}"/><line x1="${xl}" y1="${top}" x2="${xl}" y2="${bot}" class="${lc}"/><line x1="${xr}" y1="${top}" x2="${xr}" y2="${bot}" class="${rc}"/><line x1="${xr}" y1="${top}" x2="${x + w}" y2="${top}" class="${rc}"/>`;
+      ks.forEach((k, i) => { const yy = y + ys[i], it = el.items[i]; o += `<line x1="${xl}" y1="${yy + k.m}" x2="${xl + 2}" y2="${yy + k.m}" class="${ckLine(it.sIn, it.I > 0)}"/>` + k.d(xl + 2, yy) + (xl + 2 + k.w < xr ? `<line x1="${xl + 2 + k.w}" y1="${yy + k.m}" x2="${xr}" y2="${yy + k.m}" class="${ckLine(false, it.I > 0, 0, it.tOut)}"/>` : ''); });
+      return o; } }; }
+  return { w: CK_W, h: CK_H, m: CK_M, d: (x, y) => ckAtom(el, x + 2, y) };
+}
+function ckLine(s, cur, _x, t) { return 'sc-ln' + (cur ? ' sc-cur' : s ? ' sc-ph' : t ? ' sc-n' : ''); }
+function ckAtom(el, x, y) {
+  const kind = ckKind(el), p = el.p, cy = y + CK_M, on = el.I > 1e-6, zl = el.t === 'l' && el.e && el.e.part ? ((P[p.type].zl || {})[el.e.part] || el.e.part) : '', tag = zl && P[p.type].zl ? zl : (p.tag || P[p.type].short || '') + (zl ? '·' + zl : '');
+  const cls = 'sc-el' + (on ? ' sc-on' : '') + (el.t === 'c' ? (el.closed || el.part ? ' sc-cl' : ' sc-op') : '') + (el.dup ? ' sc-dup' : '');
+  let val = '', v2 = '', c2 = '';
+  if (el.t === 'l') { if (el.empty) val = 'chưa cắm'; else if (on) { if (el.ph3) val = ckA(el.I); else { val = ckFmt(el.V, 0) + ' V'; v2 = ckA(el.I); } } }
+  else if (el.t === 'c') { if (el.brk || ckKind(el) === 'fuse') { const r = ckRating(p); if (on) { val = ckA(el.I); if (r) { const pc = el.I / r * 100; v2 = ckRL(p, r) + (pc >= 80 ? ' · ' + Math.round(pc) + '%' : ''); c2 = pc > 100 ? ' warn' : pc >= 80 ? ' hot' : ''; } } else val = r ? ckRL(p, r) : ''; } else if (on && (el.meter)) val = ckA(el.I); else if (!(el.closed || el.part) && el.V > 1) val = ckFmt(el.V, 0) + ' V'; }
+  const lc = el.t === 'l' ? (on ? 'sc-ln sc-cur' : el.sIn ? 'sc-ln sc-ph' : el.tOut ? 'sc-ln sc-n' : 'sc-ln') : ckLine(el.sIn, on, 0, el.tOut && !el.sIn);
+  return `<g class="${cls}" data-pid="${p.id}"><g class="${lc}">${ckSym(kind, el, x, cy, cls)}</g><text x="${x + 30}" y="${cy - 16 - (kind === 'push' ? 6 : 0)}" class="sc-tag">${esc(tag)}</text>${val ? `<text x="${x + 30}" y="${cy + 24}" class="sc-val${el.t === 'l' && on ? ' hot' : ''}${el.V > 1 && el.t === 'c' && !on ? ' warn' : ''}">${val}</text>` : ''}${v2 ? `<text x="${x + 30}" y="${cy + 35}" class="sc-val${el.t === 'l' ? ' hot' : c2}">${v2}</text>` : ''}<rect x="${x}" y="${y}" width="60" height="${CK_H}" class="sc-hit"/></g>`;
+}
+function circuitSVG(calc) {
+  if (!calc || !calc.systems.length) return '';
+  let out = '', y = 8, W = 0;
+  for (const sy of calc.systems) {
+    const L = ckLay(sy.root), x0 = 80, top = y + 26, ym = top + L.m, xe = x0 + L.w, yb = top + L.h + 14, sx = 30, sm = (ym + yb) / 2;
+    const live = sy.on, cur = sy.I > 0;
+    const title = sy.sys === 'DC' ? 'Mạch điều khiển 24 V DC' : sy.sys === 'X' ? 'Mạch sau biến áp điều khiển' : sy.three ? 'Mạch điện 3 pha ' + ckULL() + ' V (vẽ một sợi) + điều khiển ' + calc.U + ' V' : 'Mạch điện ' + calc.U + ' V';
+    const tt = title + (cur ? ' · dòng tổng ' + ckA(sy.I) : ''); W = Math.max(W, tt.length * 6.3 + 16);
+    out += `<text x="8" y="${y + 12}" class="sc-h">${tt}</text>`;
+    out += `<path d="M${sx} ${sm - 14}V${ym}H${x0}" class="sc-ln${cur ? ' sc-cur' : live ? ' sc-ph' : ''}" fill="none"/><path d="M${xe} ${ym}h10V${yb}H${sx}V${sm + 14}" class="sc-ln${cur ? ' sc-cur' : live ? ' sc-n' : ''}" fill="none"/>`;
+    out += `<g class="sc-src${live ? ' on' : ''}"><circle cx="${sx}" cy="${sm}" r="14"/><path d="M${sx - 7} ${sm}q3.5-6 7 0t7 0" fill="none"/><text x="${sx + 18}" y="${sm + 4}" class="sc-tag" text-anchor="start" style="text-anchor:start">${sy.sys === 'DC' ? '24 V' : sy.three ? '3~' : calc.U + ' V'}</text></g>`;
+    out += L.d(x0, top);
+    y = yb + 38; W = Math.max(W, xe + 24);
+  }
+  return `<svg class="scsvg" viewBox="0 0 ${W} ${y - 18}" width="${W}" height="${y - 18}" role="img" aria-label="Sơ đồ mạch điện">${out}</svg>`;
+}
+
+/* khoảng cách (số bước) từ cực nguồn tới từng cực: dùng cho thứ tự hoạt hình đấu dây – dây pha mọc từ nguồn đi qua thiết bị, dây trung tính đi từ tải về nguồn */
+function srcDistOf(pr) {
+  const adj = new Map(), add = (a, b) => { let l = adj.get(a); if (!l) adj.set(a, l = []); l.push(b); }, d = new Map(), q = [];
+  for (const w of pr.wires) { add(w.a, w.b); add(w.b, w.a); }
+  for (const p of pr.parts) { let es = []; try { es = P[p.type].el(p, {}) || []; } catch (e) {}
+    const src = es.filter(e => e.k === 'src'), ts = termsOf(p).map(t => p.id + ':' + t[0]);
+    if (src.length) { for (const e of src) if (!CK_RET.has(e.pot) || e.pe) { const k = p.id + ':' + e.t; if (!d.has(k)) { d.set(k, 0); q.push(k); } }
+      const st = new Set(src.map(e => p.id + ':' + e.t)), rest = ts.filter(k => !st.has(k)); for (let i = 1; i < rest.length; i++) { add(rest[0], rest[i]); add(rest[i], rest[0]); } continue; }
+    for (let i = 1; i < ts.length; i++) { add(ts[0], ts[i]); add(ts[i], ts[0]); } }
+  for (let i = 0; i < q.length; i++) for (const y of adj.get(q[i]) || []) if (!d.has(y)) { d.set(y, d.get(q[i]) + 1); q.push(y); }
+  return d;
+}
+/* lịch vẽ dây: dây cùng "bậc" (cùng khoảng cách tới nguồn) mọc cùng lúc, bậc sau nối tiếp bậc trước như cây bút đi dọc mạch */
+function wireSched(ws, t0) {
+  const lv = [...new Set(ws.map(x => x.o))].sort((a, b) => a - b), L = lv.length, wd = L <= 6 ? 380 : Math.max(230, 380 - (L - 6) * 16), step = Math.min(wd * 0.72, 2200 / Math.max(1, L));
+  const m = new Map(), cnt = new Map(); let end = t0;
+  for (const x of ws) { const li = lv.indexOf(x.o), k = cnt.get(li) || 0; cnt.set(li, k + 1); const t = t0 + li * step + Math.min(k, 6) * 45; m.set(x.id, { t, d: wd, dir: x.dir }); end = Math.max(end, t + wd); }
+  return { m, end };
+}
+/* so sánh mạch cũ – mới khi chuyển bài: linh kiện cùng tên/loại/vị trí và dây nối y hệt thì giữ nguyên, chỉ phần thay đổi mới chạy hoạt hình */
+function morphKeep(a, b) {
+  const parts = new Map(), moves = new Map(), wires = new Set(), oldWires = new Set();
+  if (!a || !b) return { parts, moves, wires, oldWires };
+  const used = new Set();
+  for (const p of b.parts) { const q = a.parts.find(q => !used.has(q) && q.type === p.type && q.tag && q.tag === p.tag); if (!q) continue; used.add(q);
+    if (q.x === p.x && q.y === p.y) parts.set(p.id, q.id); else moves.set(p.id, { dx: q.x - p.x, dy: q.y - p.y }); }
+  const key = (x, y, c) => [x, y].sort().join('|') + '|' + (c || ''), om = new Map(a.wires.map(w => [key(w.a, w.b, w.c), w.id]));
+  const mp = k => { const i = k.lastIndexOf(':'), o = parts.get(k.slice(0, i)); return o ? o + k.slice(i) : null; };
+  for (const w of b.wires) { const x = mp(w.a), y = mp(w.b); if (!x || !y) continue; const k = key(x, y, w.c), id = om.get(k); if (id !== undefined) { wires.add(w.id); oldWires.add(id); om.delete(k); } }
+  return { parts, moves, wires, oldWires };
+}
+/* ---------- lời giải thích + bảng tính ---------- */
+function circuitText(calc, proj, S) {
+  if (!calc) return '';
+  const trip = proj && S && calc.running ? proj.parts.filter(p => (P[p.type].brk || p.type === 'ockd') && S[p.tag] && S[p.tag].tripped) : [];
+  const tt = trip.map(p => p.type === 'ockd' ? `${p.tag} (ổ cắm kéo dài) đã tự ngắt vì quá tải – mọi thiết bị cắm vào ổ đều tắt. Rút bớt thiết bị (ấm, máy sưởi) rồi nhấn nút Reset trên ổ.` : `${p.tag} đã nhảy (tự cắt điện) vì quá tải hoặc ngắn mạch. Xử lý xong thì chạm ${p.tag} để đóng lại.`).join(' ');
+  if (tt) return tt;
+  if (!calc.systems.length) return proj && proj.parts.some(p => /^(mcu|usb5|pin9|ad12)$/.test(p.type)) ? 'Mạch vi điều khiển dùng điện áp nhỏ: xem giá trị trực tiếp trên từng linh kiện.' : proj && proj.parts.some(p => /^(luoi22|tutt|mba|fco|lavan)/.test(p.type)) ? 'Mạch trung thế: phần sơ đồ và tính toán tự động dành cho mạch hạ thế 220/380 V. Xem điện áp, dòng điện trực tiếp trên từng thiết bị.' : 'Chưa có mạch kín: cần nối từ nguồn đi qua thiết bị rồi quay về dây trung tính.';
+  const ac = calc.systems[0], loads = [...calc.loads.values()].filter(x => x.sys === ac.sys && x.el.e);
+  if (!calc.running) return `Chưa cấp điện. Bấm ▶ Chạy để đóng nguồn ${calc.U} V và xem dòng điện qua từng nhánh.`;
+  if (ac.short) return 'NGẮN MẠCH: có đường nối thẳng pha với trung tính không qua tải – dòng rất lớn, aptomat phải cắt ngay.';
+  const on = loads.filter(x => x.I > 1e-6), dims = on.filter(x => !x.el.ph3 && x.V < ac.U * 0.92);
+  if (!on.length && proj && S) { const k = proj.parts.find(p => p.type === 'ockd' && [0, 1, 2, 3].every(i => !(S[p.tag + '.o' + i] || {}).act)); if (k) return `Có điện ${ac.U} V nhưng chưa cắm thiết bị nào vào ổ ${k.tag}: chạm đèn, quạt, ấm siêu tốc hoặc máy sưởi (hoặc nút bên dưới) để cắm vào.`; }
+  if (!on.length) { const op = []; ckWalk(ac.root, el => { const nm = el.p && (el.p.tag || P[el.p.type].short); if (el.t === 'c' && !(el.closed || el.part) && el.sIn && op.length < 2 && !op.includes(nm)) op.push(nm); }); return `Có điện ${ac.U} V nhưng chưa thiết bị nào chạy` + (op.length ? `: ${op.join(', ')} đang mở nên mạch hở, dòng = 0 A.` : '.'); }
+  const parts = [];
+  const tot = on.reduce((s, x) => s + x.P, 0);
+  if (dims.length >= 2) parts.push(`${dims.map(x => ckNm(x.el)).join(' và ')} mắc nối tiếp nên chia nhau điện áp: mỗi cái chỉ còn khoảng ${ckFmt(dims[0].V, 0)} V, dòng chung ${ckA(dims[0].I)} – ${dims[0].el.e && dims[0].el.e.k === 'lamp' ? 'đèn sáng mờ' : 'chạy yếu'} (${ckW(dims[0].P)} thay vì ${ckW(dims[0].Pr || 0)}).`);
+  else if (on.length === 1) { const x = on[0]; parts.push(`${ckNm(x.el)} nhận ${x.el.ph3 ? ckULL() + ' V 3 pha' : ckFmt(x.V, 0) + ' V'}, kéo ${ckA(x.I)} (${ckW(x.P)}).`); }
+  else if (ac.three) parts.push(`${on.length} thiết bị đang chạy, tổng công suất ≈ ${ckW(tot)}, dòng lớn nhất trên một pha ≈ ${ckA(ac.I)}.`);
+  else parts.push(`${on.length} thiết bị đang chạy${dims.length ? '' : ', mỗi nhánh song song đều nhận đủ ' + ac.U + ' V'}. Tổng ${ckA(ac.I)} ≈ ${ckW(tot)}.`);
+  const over = []; for (const [pid, d] of calc.devs) { const el = d.el; if (!(el.brk || ckKind(el) === 'fuse')) continue; const r = ckRating(el.p); if (r && d.I > 0) { const pc = d.I / r * 100; if (pc >= 80) over.push(`${el.p.tag}: ${ckA(d.I)} = ${Math.round(pc)}% định mức ${r} A${pc > 113 ? ' → QUÁ TẢI, sẽ nhảy' : ''}`); } }
+  if (over.length) parts.push(over.join('; ') + '.');
+  return parts.join(' ');
+}
+function circuitCalcHTML(calc) {
+  if (!calc || !calc.systems.length) return '<p class="mut">Chưa có mạch kín để tính.</p>';
+  const U = calc.U, rows = [], seen = new Set();
+  rows.push(`<div class="cf"><b>I = P ÷ U</b><span>dòng điện = công suất ÷ điện áp</span></div><div class="cf"><b>R = U² ÷ P</b><span>điện trở tương đương của thiết bị</span></div>`);
+  const series = [];
+  for (const sy of calc.systems) ckWalk(sy.root, el => { if (el.t === 's') { const ls = el.items.filter(x => x.t === 'l' && x.e && !x.ph3); if (ls.length >= 2) series.push({ ls, sy }); } });
+  for (const [pid, x] of calc.loads) { if (!x.el.e || seen.has(pid)) continue; seen.add(pid); const el = x.el, p = el.p, zl = el.e.part && (P[p.type].zl || {})[el.e.part], nm = zl ? zl : (p.tag || '') + ' – ' + (CK_NAME[ckKind(el)] || P[p.type].short), Uu = x.sys === 'DC' ? 24 : U;
+    if (el.ph3) { const kw = (el.e.kw || 3); rows.push(`<div class="cr"><b>${esc(nm)} ${kw} kW</b><code>I = P ÷ (√3 × U × cosφ × η) = ${kw * 1000} ÷ (1,732 × ${ckULL()} × 0,85 × 0,85) = ${ckA(ckI3(el.e))}</code></div>`); continue; }
+    const Pr = el.e.k === 'coil' ? (x.sys === 'DC' ? 3 : 8) : el.e.w || 0, R = x.R;
+    rows.push(`<div class="cr"><b>${esc(nm)} ${ckW(Pr)}</b><code>I định mức = ${Pr} W ÷ ${Uu} V = ${ckA(Pr / Uu)}${isFinite(R) ? ` · R = ${Uu}² ÷ ${Pr} = ${ckFmt(R, 0)} Ω` : ''}</code>${calc.running && x.I > 0 && Math.abs(x.V - Uu) > 1 ? `<code class="hot">Thực tế: U = ${ckFmt(x.V, 0)} V → I = ${ckA(x.I)}, P = ${ckW(x.P)}</code>` : calc.running && x.I > 0 ? `<code class="hot">Đang chạy: ${ckFmt(x.V, 0)} V · ${ckA(x.I)}</code>` : ''}</div>`); }
+  for (const { ls, sy } of series.slice(0, 2)) { const Rt = ls.reduce((s, x) => s + x.Z, 0), I = sy.U / Rt;
+    rows.push(`<div class="cr ser"><b>Nối tiếp ${ls.map(x => x.p.tag).join(' + ')}</b><code>R tổng = ${ls.map(x => ckFmt(x.Z, 0)).join(' + ')} = ${ckFmt(Rt, 0)} Ω</code><code>I = U ÷ R = ${sy.U} ÷ ${ckFmt(Rt, 0)} = ${ckA(I)}</code><code>U mỗi tải = I × R = ${ls.map(x => ckFmt(I * x.Z, 0) + ' V').join(', ')}</code></div>`); }
+  if (calc.running) for (const sy of calc.systems) { if (sy.three || sy.sys === 'DC') continue; const on = [...calc.loads.values()].filter(x => x.sys === sy.sys && x.el.e && x.I > 1e-6 && !x.el.ph3);
+    if (on.length >= 2 && on.every(x => Math.abs(x.V - sy.U) < 2)) rows.push(`<div class="cr par"><b>Song song: dòng cộng dồn</b><code>I tổng = ${on.slice(0, 6).map(x => ckFmt(x.I, x.I < 1 ? 2 : 1)).join(' + ')}${on.length > 6 ? ' + …' : ''} = ${ckA(sy.I)}</code><code>Mỗi nhánh đều nhận đủ ${sy.U} V; thêm thiết bị là dòng qua aptomat, dây, ổ cắm tăng lên.</code></div>`); }
+  for (const [pid, d] of calc.devs) { const el = d.el; if (!(el.brk || ckKind(el) === 'fuse' || el.meter)) continue; const r = ckRating(el.p);
+    rows.push(`<div class="cr dev"><b>${esc(el.p.tag || P[el.p.type].short)}${r ? ' (' + ckRL(el.p, r) + ')' : ''}</b><code>Dòng qua: ${calc.running ? ckA(d.I) : '–'}${r && calc.running ? ` = ${Math.round(d.I / r * 100)}% định mức` : ''}</code></div>`); }
+  const P0 = calc.systems.reduce((s, sy) => s + (sy.P || 0), 0);
+  if (calc.running && P0 > 0) rows.push(`<div class="cr tot"><b>Tổng công suất ≈ ${ckW(P0)}</b><code>Điện năng 1 giờ: A = P × t = ${ckFmt(P0 / 1000, 2)} kWh ≈ ${Math.round(P0 / 1000 * 2500).toLocaleString('vi-VN')} đ (2.500 đ/kWh)</code></div>`);
+  return rows.join('');
+}
+if (typeof module !== 'undefined') module.exports = { circuitCalc, circuitSVG, circuitText, circuitCalcHTML, ckStruct };
+
 {
 const $ = s => document.querySelector(s);
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -4889,6 +5420,7 @@ let proj = null, running = false, S = {}, sim = null, t0 = 0, now = 0, timer = n
 let tool = 'select', wireColor = 'red', sel = null, pending = null, probes = [], meterOut = '';
 let view = { x: 40, y: 40, k: 1 }, hist = [], angles = {}, kwh = 0, log = [], pressedTags = new Set();
 let fxs = [], charred = new Map(), actx = null, sndOn = LS.get('xdd.snd', true);
+let introWant = false, noFitOnce = false;
 let showLbl = LS.get('xdd.lbl', true), showGuide = true, needFit = false, redo = [], locked = false, clearArm = 0;
 const byId = id => proj.parts.find(p => p.id === id);
 const dw = p => { const d = P[p.type]; return d.wOf ? d.wOf(p) : d.w; };
@@ -5132,10 +5664,11 @@ function renderWires(pr, opt = {}) {
         labels.push([lab(pts[0], pts[1]), nets[w.id]], [lab(pts[pts.length - 1], pts[pts.length - 2]), nets[w.id]]); } }
     else d = wirePath(a, b, sch);
     const W = wcol(w.c), c = W.c, isSel = opt.sel && opt.sel.kind === 'wire' && opt.sel.id === w.id, cls = foc ? (foc.has(w.id) ? ' hl' : ' dim') : '';
-    let s = `<g class="wire${isSel ? ' sel' : ''}${cls}" data-wid="${w.id}"><path d="${d}" class="whit"/>`;
+    const an = opt.anim && opt.anim(w.id), pl = an ? ' pathLength="1"' : '';
+    let s = `<g class="wire${isSel ? ' sel' : ''}${cls}${an ? ' wdr' : ''}" data-wid="${w.id}"${an ? ` style="--wd:${an.d}ms;--wl:${Math.round(an.l)}ms;--w0:${an.dir > 0 ? 1 : -1}"` : ''}><path d="${d}" class="whit"/>`;
     if (cls === ' hl' && !sch) s += `<path d="${d}" class="whalo"/>`;
-    if (!sch) s += `<path d="${d}" class="wcase"/>`;
-    s += `<path d="${d}" class="wcore${sch ? ' thin' : ''}" stroke="${c}"/>`;
+    if (!sch) s += `<path d="${d}" class="wcase"${pl}/>`;
+    s += `<path d="${d}" class="wcore${sch ? ' thin' : ''}" stroke="${c}"${pl}/>`;
     if (W.s && !sch) s += `<path d="${d}" class="wcore stripe" stroke="${W.s}"/>`;
     if (W.s2 && !sch) s += `<path d="${d}" class="wcore stripe2" stroke="${W.s2}"/>`;
     if (opt.char && opt.char.has(w.id)) { const age = (now - opt.char.get(w.id)) / 1000; s += age < 1.6 ? `<path d="${d}" class="hotw" opacity="${(1 - age / 1.6).toFixed(2)}"/>` : ''; s += `<path d="${d}" class="charw" opacity="${Math.min(0.9, age / 1.6).toFixed(2)}"/>`; }
@@ -5148,7 +5681,8 @@ function renderParts(pr, vf, opt = {}) {
   return pr.parts.map(p => {
     const d = P[p.type], w = dw(p), isSel = opt.sel && opt.sel.kind === 'part' && opt.sel.id === p.id;
     const v = vf(p); if (!v.z) v.z = () => ({});
-    return `<g class="part${isSel ? ' sel' : ''}" data-pid="${p.id}" transform="translate(${p.x} ${p.y})"><rect class="hitbody" x="-4" y="-4" width="${w + 8}" height="${d.h + 8}"/>${isSel ? `<rect class="selbox" x="-8" y="-8" width="${w + 16}" height="${d.h + 16}" rx="8"/>` : ''}${d.draw(p, v)}</g>`;
+    const pl = opt.pop ? opt.pop(p.id) : null;
+    return `<g class="part${isSel ? ' sel' : ''}" data-pid="${p.id}" transform="translate(${p.x} ${p.y})"><rect class="hitbody" x="-4" y="-4" width="${w + 8}" height="${d.h + 8}"/>${isSel ? `<rect class="selbox" x="-8" y="-8" width="${w + 16}" height="${d.h + 16}" rx="8"/>` : ''}${pl !== null && pl !== undefined ? (typeof pl === 'object' ? `<g class="pmov" style="--mx:${pl.mx}px;--my:${pl.my}px;--pl:${Math.round(pl.l)}ms">${d.draw(p, v)}</g>` : `<g class="ppop" style="--pl:${Math.round(pl)}ms">${d.draw(p, v)}</g>`) : d.draw(p, v)}</g>`;
   }).join('');
 }
 function renderTerms(pr, opt = {}) {
@@ -5159,7 +5693,8 @@ function renderTerms(pr, opt = {}) {
     const k = p.id + ':' + t[0], x = p.x + t[1], y = p.y + t[2], lab = t[4] !== undefined ? t[4] : t[0];
     const cls = (opt.pending === k ? ' pend' : '') + (opt.probes && opt.probes.includes(k) ? ' probe' + opt.probes.indexOf(k) : '') + (used[k] ? ' used' : '') + (focTerms.has(k) ? ' fhl' : '');
     const ly = t[3] === 't' ? y - 10 : t[3] === 'l' || t[3] === 'r' ? y + 4 : y + 18, lx = t[3] === 'l' ? x - 10 : t[3] === 'r' ? x + 10 : x, la = t[3] === 'l' ? 'end' : t[3] === 'r' ? 'start' : 'middle';
-    s += `<g class="trm${cls}${pr.mode === 'sch' ? ' s' : ''}" data-k="${k}"><circle class="hit" cx="${x}" cy="${y}" r="13"/><circle class="dot" cx="${x}" cy="${y}" r="${pr.mode === 'sch' ? 3.2 : 5.5}"/>${lab && !opt.nolab && (pr.mode !== 'sch' || opt.labels) ? `<text x="${lx}" y="${ly}" class="tl" text-anchor="${la}">${esc(lab)}</text>` : ''}</g>`;
+    let tp = opt.pop ? opt.pop(p.id) : null; if (tp && typeof tp === 'object') tp = tp.l + 380;
+    s += `<g class="trm${cls}${pr.mode === 'sch' ? ' s' : ''}${tp !== null && tp !== undefined ? ' tpop" style="--pl:' + Math.round(tp + 260) + 'ms' : ''}" data-k="${k}"><circle class="hit" cx="${x}" cy="${y}" r="13"/><circle class="dot" cx="${x}" cy="${y}" r="${pr.mode === 'sch' ? 3.2 : 5.5}"/>${lab && !opt.nolab && (pr.mode !== 'sch' || opt.labels) ? `<text x="${lx}" y="${ly}" class="tl" text-anchor="${la}">${esc(lab)}</text>` : ''}</g>`;
   }
   return s;
 }
@@ -5233,6 +5768,7 @@ let lastT = 0;
 function step() {
   const t = performance.now(), dt = lastT ? Math.min(0.2, (t - lastT) / 1000) : 0.05; lastT = t; now = t - t0;
   sim = simulate(proj, S, now, true);
+  calcStep(dt);
   takeEvents(sim.events);
   for (const f of sim.faults) if (!log.length || log[0].m !== f) log.unshift({ m: f, t: now });
   log = log.slice(0, 6);
@@ -5250,7 +5786,7 @@ function step() {
     if (/^(qt|maylanh|quathut|bom1|dc1)$/.test(p.type) && sim.loads[p.id]) angles[p.id] = ((angles[p.id] || 0) + 540 * dt) % 360;
   }
   if (probes.length === 2) measure();
-  draw(); status();
+  draw(); status(); lpLive();
 }
 function measure() {
   const [a, b] = probes, la = labelOf(a), lb = labelOf(b);
@@ -5268,16 +5804,17 @@ const labelOf = k => { const i = k.indexOf(':'); const p = byId(k.slice(0, i)); 
 /* ---------- editor DOM ---------- */
 const cv = () => $('#cv');
 let hov = null; const focTerms = new Set();
-function drawWires() { $('#lw').innerHTML = renderWires(proj, { sel, focus: hov || sel, sim: running ? sim : null, char: running ? charred : null }); }
-function setHov(h) { if ((h && h.id) === (hov && hov.id)) return; hov = h; if (!proj || !$('#lw')) return; drawWires(); $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl }); }
+function drawWires() { $('#lw').innerHTML = renderWires(proj, { sel, focus: hov || sel, sim: running ? sim : null, char: running ? charred : null, anim: intro ? id => { const a = intro.wires.get(id); return a ? { l: a.t - introAt(), d: a.d, dir: a.dir } : null; } : null }); }
+function setHov(h) { if ((h && h.id) === (hov && hov.id)) return; hov = h; if (!proj || !$('#lw')) return; drawWires(); $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl, pop: intro ? introPop : null }); }
 function draw() {
   if (!proj || !$('#world')) return;
+  if (!running) lpLive();
   if (v3on && v3) { v3.sync(); return; }
   $('#world').setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`);
   drawWires();
-  $('#lp').innerHTML = renderParts(proj, vOf, { sel });
-  $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl });
-  $('#lf').innerHTML = fxSVG();
+  $('#lp').innerHTML = renderParts(proj, vOf, { sel, pop: intro ? introPop : null });
+  $('#lt').innerHTML = renderTerms(proj, { pending, probes, labels: false, nolab: !showLbl, pop: intro ? introPop : null });
+  $('#lf').innerHTML = fxSVG() + (running ? valsSVG() : '');
   cv().classList.toggle('schv', proj.mode === 'sch');
 }
 function toolbar() {
@@ -5285,7 +5822,7 @@ function toolbar() {
   $('#meterbtn').classList.toggle('on', tool === 'meter'); $('#ed').classList.toggle('mtool', tool === 'meter');
   $('#undobtn').disabled = running || !hist.length; $('#redobtn').disabled = running || !redo.length; $('#clearbtn').disabled = running || !proj.parts.length;
   $('#lockbtn').classList.toggle('on', locked);
-  $('#guidebtn').hidden = !proj.tpl; $('#guidebtn').classList.toggle('on', !!proj.tpl && showGuide);
+  $('#guidebtn').hidden = proj.mode === 'sch' && !proj.tpl; $('#guidebtn').classList.toggle('on', showGuide);
   const cw = wcol(wireColor); $('#wirecur').style.cssText = `--c:${cw.c};--s:${cw.s || cw.c};--s2:${cw.s2 || cw.s || cw.c}`;
   $('#wirebtn').disabled = running; $('#palbtn').disabled = running;
   $('#badge').textContent = proj.mode === 'dom' ? 'Lưới 1 pha 220 V' : proj.mode === 'sch' ? 'Sơ đồ nguyên lý' : proj.mode === 'mcu' ? 'Mạch điện tử 5 V / 3,3 V' : 'Lưới 3 pha 380/220 V';
@@ -5673,19 +6210,14 @@ function ladderSVG(pr, st, M = PLC_MODELS.generic) {
   }
   return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" class="lsvg" aria-label="Sơ đồ thang"><line x1="12" y1="2" x2="12" y2="${y - 4}" class="rail-l${live && st.psu ? ' on' : ''}"/><line x1="${W - 12}" y1="2" x2="${W - 12}" y2="${y - 4}" class="rail-l"/>${out}</svg>`;
 }
-function guide() {
-  const g = $('#guide');
-  if (!proj.tpl || !showGuide) { g.hidden = true; return; }
-  g.hidden = false;
-  g.innerHTML = `<div class="sh-h"><b>${esc(proj.tpl.name)}</b><button class="x" data-act="hideguide" aria-label="Ẩn hướng dẫn">✕</button></div><ol>${proj.tpl.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-}
 function fit() {
   if (v3on && v3) { v3.home(); return; }
   const st = $('#stage').getBoundingClientRect(), b = bbox(proj), pad = 40;
-  const gw = !$('#guide').hidden && st.width > 900 ? 350 : 0, gh = 0;
-  const W = st.width - gw - 80;
-  const k = Math.min(1.4, Math.max(0.2, Math.min((W - pad * 2) / (b.x1 - b.x0 || 1), (st.height - pad * 2 - 60 - gh) / (b.y1 - b.y0 || 1))));
-  view.k = k; view.x = gw + (W - (b.x1 - b.x0) * k) / 2 - b.x0 * k; view.y = pad + 24 + gh - b.y0 * k;
+  const g = $('#guide'), gOn = !g.hidden, mob = st.width <= 760;
+  const gw = gOn && !mob && st.width > 900 ? 390 : 0, gh = gOn && mob ? Math.min(st.height * 0.6, g.getBoundingClientRect().height + 6) : 0;
+  const W = st.width - gw - 80, Hh = st.height - pad * 2 - 60 - gh;
+  const k = Math.min(1.4, Math.max(0.2, Math.min((W - pad * 2) / (b.x1 - b.x0 || 1), Hh / (b.y1 - b.y0 || 1))));
+  view.k = k; view.x = gw + (W - (b.x1 - b.x0) * k) / 2 - b.x0 * k; view.y = pad + 24 + Math.max(0, (Hh - (b.y1 - b.y0) * k) / 2) * (gh ? 1 : 0) - b.y0 * k;
   draw();
 }
 function openEditor(pr) {
@@ -5693,7 +6225,7 @@ function openEditor(pr) {
   proj = pr; hist = []; sel = null; pending = null; tool = 'select'; probes = []; meterOut = ''; if (v3) v3.resetFit(); if (v3on && pr.mode === 'sch') v3Toggle(false);
   wireColor = pr.mode === 'sch' ? 'ink' : 'red';
   $('#wsheet').hidden = true; $('#tools').classList.remove('min');
-  redo = []; locked = false; showGuide = !!pr.tpl && !matchMedia('(max-width: 760px)').matches; $('#psheet').hidden = true;
+  redo = []; locked = false; showGuide = !!pr.tpl && (!matchMedia('(max-width: 760px)').matches || !!(TPL.find(t => t.key === pr.tpl.key) || {}).series); $('#psheet').hidden = true;
   palette(); toolbar(); guide(); sheet(); status();
   needFit = true;
   if (location.hash !== '#xuong') location.hash = 'xuong'; else route();
@@ -5711,7 +6243,7 @@ function termTap(k) {
   else if (pending === k) pending = null;
   else {
     const ex = proj.wires.find(w => (w.a === pending && w.b === k) || (w.a === k && w.b === pending));
-    if (!ex) { snap(); proj.wires.push({ id: 'w' + (proj.n++), a: pending, b: k, c: wireColor, auto: autoOn() }); autosave(); }
+    if (!ex) { snap(); const id = 'w' + (proj.n++); proj.wires.push({ id, a: pending, b: k, c: wireColor, auto: autoOn() }); autosave(); if (v3on && v3) v3.animWire(id); else introWire(id); }
     pending = null;
   }
   draw(); status(); toolbar();
@@ -5832,7 +6364,7 @@ function bindEditor() {
     if (type === 'rail') p.len = 400;
     if (mm0) { p.mm = mm0; p.code = MCU_EX[mm0][0][1]; }
     while (proj.parts.some(q => q.x === p.x && q.y === p.y)) { p.x += 20; p.y += 20; }
-    proj.parts.push(p); sel = { kind: 'part', id: p.id }; autosave(); draw(); sheet(); status(); toolbar();
+    proj.parts.push(p); sel = { kind: 'part', id: p.id }; if (v3on && v3) v3.animPart(p.id); else introPart(p.id); autosave(); draw(); sheet(); status(); toolbar();
     $('#psheet').hidden = true; toast('Đã thêm ' + P[type].short + (p.tag ? ' ' + p.tag : ''));
   });
   $('#sheet').addEventListener('pointerdown', e => {
@@ -5965,7 +6497,7 @@ function bindEditor() {
   };
   $('#setbtn').onclick = () => { sel = { kind: 'proj' }; sheet(); };
   $('#backbtn').onclick = () => { if (running) stopRun(); saveProj(); location.hash = 'home'; };
-  $('#guide').addEventListener('click', e => { if (e.target.closest('[data-act=hideguide]')) { showGuide = false; guide(); toolbar(); } });
+  lpBind();
   document.addEventListener('keydown', e => {
     if (location.hash !== '#xuong' || e.target.matches('input,select,textarea')) return;
     if ((e.key === 'Delete' || e.key === 'Backspace') && sel && !running) { if (sel.kind === 'part') delPart(byId(sel.id)); else { snap(); proj.wires = proj.wires.filter(w => w.id !== sel.id); sel = null; autosave(); draw(); sheet(); } e.preventDefault(); }
@@ -6039,7 +6571,7 @@ const fmtDate = t => t ? new Date(t).toLocaleString('vi-VN', { day: '2-digit', m
 const projRow = x => `<div class="prow"><button class="pthumb" data-open="${esc(x.id)}">${staticSVG(x, 20)}</button><div class="pinfo"><b>${esc(x.name)}</b><span>${esc(MODES[x.mode] ? MODES[x.mode].n : '')} · ${x.parts.length} thiết bị · ${x.wires.length} dây · ${fmtDate(x.updated)}</span></div><div class="pact"><button class="btn sm" data-open="${esc(x.id)}">Mở</button><button class="btn sm" data-export="${esc(x.id)}">Xuất</button><button class="btn sm danger" data-delp="${esc(x.id)}">Xoá</button></div></div>`;
 function pageTemplates() {
   return `<section class="band"><h1 class="pt">Bài mẫu</h1><p class="lead">Mỗi bài mở thành một bản sao của bạn để chỉnh sửa, kèm các bước thao tác. Mạch đã được kiểm tra chạy đúng.</p>
-  ${['Công nghiệp', 'Trung thế', 'Dân dụng', 'Vi điều khiển', 'Sơ đồ nguyên lý'].map(c => `<h2>${c}</h2><div class="tgrid">${TPL.map((t, i) => t.cat === c ? `<article class="tbig"><button class="thumb" data-tpl="${i}" aria-label="Mở ${esc(t.name)}">${staticSVG(t, 30)}</button><div class="tb-b"><span class="tc-cat">${esc(t.lvl)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><button class="btn primary sm" data-tpl="${i}">Mở bài</button></div></article>` : '').join('')}</div>`).join('')}</section>`;
+  ${['Mạch điện đầu tiên', 'Công nghiệp', 'Trung thế', 'Dân dụng', 'Vi điều khiển', 'Sơ đồ nguyên lý'].map(c => `<h2>${c}</h2><div class="tgrid">${TPL.map((t, i) => t.cat === c ? `<article class="tbig"><button class="thumb" data-tpl="${i}" aria-label="Mở ${esc(t.name)}">${staticSVG(t, 30)}</button><div class="tb-b"><span class="tc-cat">${esc(t.lvl)}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><button class="btn primary sm" data-tpl="${i}">Mở bài</button></div></article>` : '').join('')}</div>`).join('')}</section>`;
 }
 function pageLibrary() {
   const groups = [...PAL.ind, ...PAL.dom.map(([g, ts]) => ['Dân dụng · ' + g, ts]), ...PAL.mcu.map(([g, ts]) => ['Vi điều khiển · ' + g, ts.map(t => t.startsWith('mcu:') ? 'mcu' : t)])];
@@ -6358,8 +6890,10 @@ function route() {
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
   if (h === 'xuong') {
     if (!proj) { const last = LS.get('xdd.last', null), x = listProjects().find(p => p.id === last); if (x) { openEditor(x); return; } location.hash = 'home'; return; }
-    ed.hidden = false; document.body.classList.add('editing'); if (needFit) { needFit = false; requestAnimationFrame(fit); } else draw(); status();
-    if (v3Want) { v3Want = false; requestAnimationFrame(() => v3Toggle(true)); } else if (v3on && v3) { v3.kick(); } return;
+    ed.hidden = false; document.body.classList.add('editing');
+    const want3 = v3Want;
+    if (needFit) { needFit = false; if (noFitOnce) { noFitOnce = false; draw(); } else requestAnimationFrame(() => { fit(); if (introWant && !v3on && !want3) { introWant = false; introStart(); } }); } else draw(); status();
+    if (v3Want) { v3Want = false; requestAnimationFrame(() => { v3Toggle(true); if (introWant && v3) { introWant = false; v3.assemble(); } }); } else if (v3on && v3) { v3.kick(); if (introWant) { introWant = false; requestAnimationFrame(() => v3.assemble()); } } return;
   }
   if (running) stopRun();
   ed.hidden = true; document.body.classList.remove('editing');
@@ -6379,7 +6913,7 @@ function heroAnim() {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tpl],[data-new],[data-open],[data-export],[data-delp],#impb,#copyb');
   if (!t) return;
-  if (t.dataset.tpl !== undefined) { if (t.dataset.v3) v3Want = true; const tp = TPL[+t.dataset.tpl]; const pr = newProj(tp.mode, tp); pr.tpl = { name: tp.name, steps: tp.steps }; delete pr.steps; delete pr.desc; openEditor(pr); saveProj(); return; }
+  if (t.dataset.tpl !== undefined) { if (t.dataset.v3) v3Want = true; introWant = true; openTpl(+t.dataset.tpl); return; }
   if (t.dataset.new) { openEditor(newProj(t.dataset.new)); saveProj(); return; }
   if (t.dataset.open) { const x = listProjects().find(p => p.id === t.dataset.open); if (x) openEditor(x); return; }
   if (t.dataset.export) { const x = listProjects().find(p => p.id === t.dataset.export); if (!x) return; const { tpl, ...o } = x; $('#expbox').hidden = false; $('#expt').value = JSON.stringify(o); $('#expbox').scrollIntoView({ behavior: 'smooth' }); return; }
@@ -6501,7 +7035,8 @@ function make3D(cvs, cfg) {
   let W = 0, H = 0, dpr = 1, c1 = 1, s1 = 0, cp = 1, sp = 0, G = null, gKey = '', raf = 0, lastF = 0, flows = null, focus = null, loading = 0, hitCache = { objs: [], terms: [], wires: [] }, fitted = false;
   const ptex = new Map();
   const trig = () => { c1 = Math.cos(cam.yaw); s1 = Math.sin(cam.yaw); cp = Math.cos(cam.pitch); sp = Math.sin(cam.pitch); };
-  const P3 = (x, y, z) => { const dx = x - cam.cx, dz = z - cam.cz, xr = dx * c1 - dz * s1, zr = dx * s1 + dz * c1; return [cam.ox + cam.k * xr, cam.oy + cam.k * (zr * sp - y * cp), zr * cp + y * sp]; };
+  let XF = null, AN = null; // XF: biến đổi tạm của một thiết bị khi đang chạy hoạt hình (dịch, phóng to/thu nhỏ quanh tâm)
+  const P3 = (x, y, z) => { if (XF) { x = XF.cx + (x - XF.cx) * XF.s + XF.dx; z = XF.cz + (z - XF.cz) * XF.s + XF.dz; y = y * XF.s + XF.dy; } const dx = x - cam.cx, dz = z - cam.cz, xr = dx * c1 - dz * s1, zr = dx * s1 + dz * c1; return [cam.ox + cam.k * xr, cam.oy + cam.k * (zr * sp - y * cp), zr * cp + y * sp]; };
   const vis = n => (n[0] * s1 + n[2] * c1) * cp + n[1] * sp > 1e-3;
   const aff = (o, u, v) => { const a = P3(o[0], o[1], o[2]), b = P3(o[0] + u[0], o[1] + u[1], o[2] + u[2]), c = P3(o[0] + v[0], o[1] + v[1], o[2] + v[2]); return [b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1], a[0], a[1]]; };
   const plane = y => aff([0, y, 0], [1, 0, 0], [0, 0, 1]);
@@ -7191,9 +7726,33 @@ function make3D(cvs, cfg) {
         K.add(() => { K.disc(114, H + 5.1, 36, [0, 1, 0], 2.6, v.psu ? '#3cff6e' : '#4a504c'); if (v.psu) K.glow(114, H + 6, 36, LEDC3[1], 0.08); }, 114, H + 6, 36);
         K.lead([40, top, 34], 'P1', { drop: 30 }); K.lead([90, top, 34], 'P2', { drop: 30 }); K.lead([40, top, 96], 'S1', { drop: 30 }); K.lead([90, top, 96], 'S2', { drop: 30 }); } }); },
   });
+  /* ---------- ổ cắm kéo dài + 4 thiết bị cắm vào ---------- */
+  Object.assign(MODELS, {
+    ockd(p, w, h, ts) { const AX = OCKD_X, OX = OCKD_OX;
+      return mk(p, w, h, ts, { hmax: 74, hit: [[2, 6, 258, 132, 0, 74]], lab: [130, 60, 60], shadow: [8, 94, 252, 122, 14],
+        lights: v => { const L = v.lamps || {}, out = []; if (L.o0) out.push([AX[0], 5 + 52, 40, [255, 226, 150], 0.55, 0, 0.9]); if (L.o3) out.push([AX[3], 5 + 24, 46, [255, 120, 50], 0.35, 1]); return out; },
+        draw(K, v, t) { const H = K.H, L = v.lamps || {}, st = v.st || {}, tr = st.tripped || st.on === false, wh = K.col('b-light', '#eef0f2'), face = K.col('b-face', '#dfe5ea');
+          K.box(8, 94, 252, 122, H, H + 12, wh, { r: 6 });
+          for (const x of OX) K.add(() => { setM(plane(H + 12.1)); ctx.fillStyle = v3Rgb(face); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(K.X(x - 14), K.Z(99), 28, 18, 5) : ctx.rect(K.X(x - 14), K.Z(99), 28, 18); ctx.fill(); ctx.fillStyle = '#2b3038'; ctx.fillRect(K.X(x - 7), K.Z(104), 3, 8); ctx.fillRect(K.X(x + 4), K.Z(104), 3, 8); reset(); }, x, H + 12, 108);
+          K.box(224, 99, 244, 117, H + 12, H + 16, tr ? [214, 48, 40] : [40, 165, 80], { r: 3, dy: 1 });
+          K.add(() => { K.disc(234, H + 12.2, 96.5, [0, 1, 0], 2.4, tr ? '#ff3b30' : '#3cff6e'); if (!tr) K.glow(234, H + 13, 96.5, [60, 255, 110], 0.05); }, 234, H + 13, 96);
+          OCKD_APP.forEach(([k], i) => { const pl = !!v.z('o' + i).act, on = !!L['o' + i], x = AX[i], z = 46;
+            const plugEnd = pl ? [OX[i], H + 13, 108] : [x, H + 2, 80];
+            K.tube([[x, H + 2, z + 14], [x, H + 1.5, z + 30], [(x + plugEnd[0]) / 2, H + 2, (z + 30 + plugEnd[2]) / 2], plugEnd], [60, 64, 72], 1.2, { at: [x, H, z + 30] });
+            if (pl) K.box(OX[i] - 5, 103, OX[i] + 5, 113, H + 12, H + 19, [40, 42, 48], { r: 2, dy: 2 }); else K.box(x - 5, 76, x + 5, 84, H, H + 6, [40, 42, 48], { r: 2 });
+            if (k === 'den') { K.cyl(x, z, 12, H, H + 4, [52, 56, 64]); K.cyl(x, z, 2, H + 4, H + 40, CM.metal, { n: 8 }); K.lathe(x, H + 38, z, [0, 1, 0], [[16, 0], [13, 8], [7, 16], [6, 17]], on ? [255, 236, 170] : [214, 140, 60], { n: 20, ks: on ? 0 : 0.3, cap0: on ? [255, 250, 220] : [70, 50, 30] }); }
+            else if (k === 'quat') { const a = (cfg.ang ? cfg.ang(p) : 0) * Math.PI / 180 * (on ? 3 : 0) + i; K.cyl(x, z, 11, H, H + 3, [40, 44, 52]); K.cyl(x, z, 2, H + 3, H + 30, CM.metal, { n: 8 }); K.ball(x, H + 36, z - 2, 6, 'dark');
+              K.add(() => { setM(aff([K.X(x), H + 36, K.Z(z + 4)], [1, 0, 0], [0, -1, 0])); ctx.fillStyle = on ? 'rgba(150,195,255,.85)' : 'rgba(198,204,210,.92)'; for (let b = 0; b < 3; b++) { ctx.save(); ctx.rotate(a + b * 2.094); ctx.beginPath(); ctx.ellipse(0, -9, 4.6, 9, 0, 0, 6.283); ctx.fill(); ctx.restore(); } ctx.strokeStyle = 'rgba(60,66,76,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 6.283); ctx.stroke(); reset(); }, x, H + 36, z + 6); }
+            else if (k === 'am') { K.cyl(x, z, 15, H, H + 4, [40, 44, 52]); K.lathe(x, H + 4, z, [0, 1, 0], [[13, 0], [13.5, 6], [12.5, 24], [10.5, 30], [0, 31]], [226, 230, 236], { n: 22, ks: 0.6 });
+              K.tube([[x + 12, H + 26, z], [x + 19, H + 22, z], [x + 19, H + 10, z], [x + 13, H + 7, z]], [40, 44, 52], 2.2);
+              if (on) { K.add(() => { K.disc(x, H + 4.3, z + 13.6, [0, 0, 1], 2, '#58a6ff'); puffs(K.X(x), H + 34, K.Z(z), t, { n: 4, col: [250, 250, 252], h: 40, r1: 9, a: 0.45 }); }, x, H + 40, z + 14); } }
+            else { const fc = on ? [236, 120, 70] : [222, 224, 226]; for (let f = 0; f < 5; f++) K.box(x - 19 + f * 8, z - 9, x - 13 + f * 8, z + 9, H + 4, H + 40, fc, { r: 3 }); K.box(x - 20, z - 3, x + 20, z + 3, H, H + 5, [60, 64, 72], { r: 1 });
+              if (on) K.add(() => { for (let f = 0; f < 3; f++) { const b = ((t / 1200) + f / 3) % 1; ctx.strokeStyle = `rgba(255,140,60,${0.5 * (1 - b)})`; ctx.lineWidth = 1.4; const q0 = P3(K.X(x - 12 + f * 12), H + 44 + b * 18, K.Z(z)); ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.quadraticCurveTo(q0[0] + 4, q0[1] - 6 * cam.k, q0[0], q0[1] - 12 * cam.k); ctx.stroke(); } }, x, H + 50, z); } });
+          ts.forEach((tt, i) => K.lead([9, H + 6, 100 + i * 8], tt[0], { drop: 1 })); } }); },
+  });
 
   function subSort(list) { list.map(it => [it, P3(it[1], it[2], it[3])[2]]).sort((a, b) => a[1] - b[1]).forEach(([it]) => it[0]()); }
-  function ball(x, y, z, r, mode) { const q = P3(x, y, z), R = r * cam.k, g = ctx.createRadialGradient(q[0] - R * 0.35, q[1] - R * 0.4, R * 0.08, q[0], q[1], R);
+  function ball(x, y, z, r, mode) { const q = P3(x, y, z), R = r * cam.k * (XF ? XF.s : 1), g = ctx.createRadialGradient(q[0] - R * 0.35, q[1] - R * 0.4, R * 0.08, q[0], q[1], R);
     if (mode === 'lit') { g.addColorStop(0, '#fffef4'); g.addColorStop(0.55, '#ffeaa6'); g.addColorStop(1, '#ffc34e'); }
     else if (mode === 'burnt') { g.addColorStop(0, '#6b6b6b'); g.addColorStop(1, '#262626'); }
     else if (mode === 'dark') { g.addColorStop(0, '#7b8592'); g.addColorStop(1, '#2b3139'); }
@@ -7294,10 +7853,12 @@ function make3D(cvs, cfg) {
     if (tgt.yaw !== null || tgt.pitch !== null) { pivot(); let done = true; for (const k of ['yaw', 'pitch']) if (tgt[k] !== null) { const d = tgt[k] - cam[k]; if (Math.abs(d) < 0.003) { cam[k] = tgt[k]; tgt[k] = null; } else { cam[k] += d * 0.2; done = false; } } }
     if (cfg.auto && !cfg.still) cam.yaw = cfg.auto(t, cam.yaw);
     loading = 0; render(t);
-    const busy = (cfg.busy && cfg.busy()) || tgt.yaw !== null || tgt.pitch !== null || loading || (cfg.auto && !cfg.still) || (flows && flows.size && !cfg.still) || G && G.objs.some(o => o.p.burnt);
+    if (AN && tNow() - AN.t0 > AN.end) { const cb = AN.done; AN = null; if (cb) setTimeout(cb, 0); }
+    const busy = !!AN || (cfg.busy && cfg.busy()) || tgt.yaw !== null || tgt.pitch !== null || loading || (cfg.auto && !cfg.still) || (flows && flows.size && !cfg.still) || G && G.objs.some(o => o.p.burnt);
     if (busy) raf = requestAnimationFrame(frame);
   }
   function render(t) {
+    const at = AN ? tNow() - AN.t0 : 0; if (AN) animCam(at);
     trig(); const pl = pal(); reset();
     if (cfg.hero) ctx.clearRect(0, 0, W, H); else { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, pl.bg0); g.addColorStop(1, pl.bg1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     if (!G) return;
@@ -7310,30 +7871,38 @@ function make3D(cvs, cfg) {
     setM(plane(0)); ctx.save(); poly(tc); ctx.clip(); ctx.strokeStyle = pl.grid; ctx.lineWidth = 1;
     ctx.beginPath(); for (let x = Math.ceil(tx0 / 40) * 40; x < tx1; x += 40) { ctx.moveTo(x, tz0); ctx.lineTo(x, tz1); } for (let z = Math.ceil(tz0 / 40) * 40; z < tz1; z += 40) { ctx.moveTo(tx0, z); ctx.lineTo(tx1, z); } ctx.stroke();
     // vũng sáng của đèn trên mặt bàn
-    for (const o of G.objs) { const ls = lightsOf(o); if (!ls) continue; for (const l of ls) { if (l[5]) continue; const c = l[3], rr = 150 * (l[6] || l[4]), g = ctx.createRadialGradient(l[0], l[2], 0, l[0], l[2], rr);
+    for (const o of G.objs) { if (AN && hidden(o, at)) continue; const ls = lightsOf(o); if (!ls) continue; for (const l0 of ls) { const l = xfL(o, l0, at); if (l[5]) continue; const c = l[3], rr = 150 * (l[6] || l[4]), g = ctx.createRadialGradient(l[0], l[2], 0, l[0], l[2], rr);
       g.addColorStop(0, v3Rgb(c, 1, pl.dark ? 0.32 : 0.3)); g.addColorStop(1, v3Rgb(c, 1, 0)); ctx.fillStyle = g; ctx.fillRect(l[0] - rr, l[2] - rr, rr * 2, rr * 2); } }
     ctx.restore(); reset();
     // bóng đổ
     const off = [-V3L[0] / V3L[1], -V3L[2] / V3L[1]]; ctx.fillStyle = pl.sh;
-    for (const o of G.objs) { const hh = o.shadow ? o.shadow[1] : o.kind === 'stand' ? o.sh * 0.5 : o.hmax, bs = o.shadow ? o.shadow[0] : o.kind === 'stand' ? v3RR(o.cx - o.sw * 0.42, o.cz - 6, o.cx + o.sw * 0.42, o.cz + 6, 6) : o.fp, pts = bs.concat(bs.map(q => [q[0] + off[0] * hh, q[1] + off[1] * hh]));
-      poly(v3Hull(pts).map(q => P3(q[0], 0.2, q[1]))); ctx.fill(); if (o.kind === 'stand' || o.shadow) { poly(o.fp.map(q => P3(q[0] + off[0] * o.H, 0.2, q[1] + off[1] * o.H))); ctx.fill(); } }
+    for (const o of G.objs) { if (AN && hidden(o, at)) continue; setXF(o, at); const hh = o.shadow ? o.shadow[1] : o.kind === 'stand' ? o.sh * 0.5 : o.hmax, bs = o.shadow ? o.shadow[0] : o.kind === 'stand' ? v3RR(o.cx - o.sw * 0.42, o.cz - 6, o.cx + o.sw * 0.42, o.cz + 6, 6) : o.fp, pts = bs.concat(bs.map(q => [q[0] + off[0] * hh, q[1] + off[1] * hh]));
+      if (XF) XF = Object.assign({}, XF, { dy: 0 }); poly(v3Hull(pts).map(q => P3(q[0], 0.2, q[1]))); ctx.fill(); if (o.kind === 'stand' || o.shadow) { poly(o.fp.map(q => P3(q[0] + off[0] * o.H, 0.2, q[1] + off[1] * o.H))); ctx.fill(); } XF = null; }
+    if (AN) drawOuts(at, pl);
     // các khối + dây, sắp theo chiều sâu
     const items = [], hits = { objs: [], terms: [], wires: [] }, ww = Math.max(1.3, Math.min(13, 4.4 * cam.k));
-    for (const o of G.objs) { o.att = [];
+    for (const o of G.objs) { o.att = []; if (AN && hidden(o, at)) continue;
       if (o.kind === 'stand') { items.push({ d: P3(o.cx, 2, o.cz)[2] - 0.5, o, part: 'plate' }); items.push({ d: P3(o.cx, o.sh * 0.5, o.cz)[2], o, part: 'card' }); }
       else items.push({ d: P3((o.x0 + o.x1) / 2, o.kind === 'model' ? Math.min(o.hmax * 0.3, 30) : o.H * 0.5, (o.z0 + o.z1) / 2)[2], o }); }
     for (const g of G.wires) { g.sp = g.pts.map(q => P3(q[0], q[1], q[2])); const fl = flows && flows.get(g.w.id);
       for (const s of g.segs) { if (s.owner) { s.owner.att.push([g, s, fl]); continue; } const mI = (s.a + s.b) >> 1, q = g.sp[mI], q2 = g.sp[Math.min(s.b, mI + 1)]; items.push({ d: (q[2] + q2[2]) / 2 + 0.5, g, s, fl }); }
       hits.wires.push(g); }
     items.sort((a, b) => a.d - b.d);
-    for (const it of items) { if (it.o) drawObj(it.o, t, pl, hits, ww, it.part); else drawWire(it.g, it.s, it.fl, t, ww); }
+    for (const it of items) { if (it.o) { setXF(it.o, at); const a0 = ctx.globalAlpha; if (XF && XF.a < 1) ctx.globalAlpha = XF.a; drawObj(it.o, t, pl, hits, ww, it.part); ctx.globalAlpha = a0; XF = null; } else drawWire(it.g, it.s, it.fl, t, ww); }
     // ánh sáng, tia lửa, khói, nhãn
-    glows(t, pl); fx(t); labels(pl); for (const q of pillQ) pillTxt(q[0], q[1], q[2], q[3], '#fff'); pillQ = []; marks(hits);
+    glows(t, pl); fx(t); labels(pl); vals(pl, at); for (const q of pillQ) pillTxt(q[0], q[1], q[2], q[3], '#fff'); pillQ = []; marks(hits);
     hitCache = hits;
   }
   const ledCol = o => { const c = (typeof LEDCOL !== 'undefined' && LEDCOL[o.p.color]) ? LEDCOL[o.p.color][0] : '#ff3b30'; return c; };
   function drawWire(g, s, fl, t, ww, onTop) {
-    const pts = g.sp.slice(s.a, s.b + 1); if (pts.length < 2) return;
+    let pts = g.sp.slice(s.a, s.b + 1); if (pts.length < 2) return;
+    const wf = AN ? wireFrac(g.w.id, tNow() - AN.t0) : 1; if (wf <= 0) return;
+    let tip = null;
+    if (wf < 1) { const dir = (AN.wires.get(g.w.id) || {}).dir || 1, Lw = g.len * wf, a0 = dir > 0 ? 0 : g.len - Lw, a1 = dir > 0 ? Lw : g.len;
+      const c0 = g.cum[s.a], c1 = g.cum[s.b]; if (c1 < a0 || c0 > a1) return;
+      const at = x => { let k = s.a; while (k < s.b && g.cum[k + 1] < x) k++; const u = (x - g.cum[k]) / ((g.cum[k + 1] - g.cum[k]) || 1), A = g.sp[k], B = g.sp[Math.min(k + 1, g.sp.length - 1)]; return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2]]; };
+      const lo = Math.max(a0, c0), hi = Math.min(a1, c1), np = [at(lo)]; for (let k = s.a + 1; k < s.b; k++) if (g.cum[k] > lo && g.cum[k] < hi) np.push(g.sp[k]); np.push(at(hi)); pts = np;
+      const tw = dir > 0 ? a1 : a0; if (tw >= c0 && tw <= c1) tip = at(tw); fl = null; }
     const dim = focus && !focus.has(g.w.id), A = dim ? 0.3 : 1, c = v3Hex(g.col.c), hl = focus && focus.has(g.w.id);
     ctx.globalAlpha = A; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     poly(pts, false);
@@ -7342,6 +7911,7 @@ function make3D(cvs, cfg) {
     ctx.strokeStyle = v3Rgb(c, 0.9); ctx.lineWidth = ww; ctx.stroke();
     if (g.col.s) { ctx.setLineDash([ww * 1.8, ww * 1.8]); ctx.lineDashOffset = -g.cum[s.a] * cam.k; ctx.strokeStyle = g.col.s; ctx.lineWidth = ww * 0.86; ctx.stroke(); ctx.setLineDash([]); }
     ctx.translate(0, -ww * 0.2); ctx.strokeStyle = v3Rgb(v3Mix(c, [255, 255, 255], 0.55), 1, 0.55); ctx.lineWidth = Math.max(0.6, ww * 0.3); poly(pts, false); ctx.stroke(); reset();
+    if (tip) { const r = Math.max(2.5, ww * 0.9); ctx.fillStyle = 'rgba(255,214,120,.45)'; ctx.beginPath(); ctx.arc(tip[0], tip[1], r * 2.2, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff6da'; ctx.beginPath(); ctx.arc(tip[0], tip[1], r, 0, 6.283); ctx.fill(); }
     if (fl && fl.on && !dim) { const SP = Math.max(30, 13 / cam.k), v = 58 * SP / 30, ph = (t / 1000 * v) % SP, s0 = g.cum[s.a], s1 = g.cum[s.b], col = v3Hex(fl.col), r = Math.max(1.2, Math.min(5, 1.9 * cam.k));
       for (let x = ph; x < g.len; x += SP) { const sx = fl.dir > 0 ? x : g.len - x; if (sx < s0 || sx > s1) continue; let k = s.a; while (k < s.b && g.cum[k + 1] < sx) k++;
         const u = (sx - g.cum[k]) / ((g.cum[k + 1] - g.cum[k]) || 1), a = g.pts[k], b = g.pts[Math.min(k + 1, g.pts.length - 1)], q = P3(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 1.4, a[2] + (b[2] - a[2]) * u);
@@ -7411,7 +7981,7 @@ function make3D(cvs, cfg) {
   function pillTxt(x, y, s, bg, fg) { ctx.font = '700 11px ' + v3Css().font; const w = ctx.measureText(s).width + 14; ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - 10, w, 20, 10) : ctx.rect(x - w / 2, y - 10, w, 20); ctx.fill(); ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y + 0.5); }
   function glows(t, pl) {
     const L = glowList; glowList = [];
-    for (const o of G.objs) { const ls = lightsOf(o); if (ls) for (const l of ls) L.push(l); }
+    const at = AN ? tNow() - AN.t0 : 0; for (const o of G.objs) { if (AN && hidden(o, at)) continue; const ls = lightsOf(o); if (ls) for (const l of ls) L.push(xfL(o, l, at)); }
     if (!L.length) return;
     ctx.globalCompositeOperation = pl.dark ? 'lighter' : 'screen';
     for (const [x, y, z, c, s] of L) { const q = P3(x, y, z), r = Math.max(14, 64 * s * cam.k), g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r), fl = 0.92 + 0.08 * Math.sin(t / 90 + x);
@@ -7441,6 +8011,53 @@ function make3D(cvs, cfg) {
     for (const h of hits.terms) { const pend = mk.pending === h.k, pi = mk.probes ? mk.probes.indexOf(h.k) : -1; if (!pend && pi < 0) continue;
       ctx.lineWidth = 3; ctx.strokeStyle = pend ? '#ff6a14' : pi ? '#1d2228' : '#e5352b'; ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, 6.283); ctx.stroke(); if (pend) { ctx.fillStyle = 'rgba(255,106,20,.25)'; ctx.fill(); } }
   }
+  /* ---------- hoạt hình: lắp mạch, chuyển giữa các mạch, kéo dây từ nguồn đi ra ---------- */
+  const eIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, eOut = t => 1 - Math.pow(1 - t, 3), eBack = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, cl01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const ctrOf = o => [(o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2];
+  function xfAt(o, at) { const a = AN && AN.objs.get(o); if (!a) return null; const k = (at - a.t) / a.d;
+    if (a.k === 'move') { if (k >= 1) return null; const e = eIO(cl01(k)); return { cx: 0, cz: 0, s: 1, dx: a.dx * (1 - e), dz: a.dz * (1 - e), dy: 0, a: 1 }; }
+    if (a.k === 'pop') { if (k >= 1) return null; const c = ctrOf(o), kk = cl01(k); return { cx: c[0], cz: c[1], s: 0.25 + 0.75 * eBack(kk), dx: 0, dz: 0, dy: 52 * (1 - eOut(kk)), a: Math.min(1, kk * 3) }; }
+    return null; }
+  const setXF = (o, at) => { XF = AN ? xfAt(o, at) : null; };
+  const hidden = (o, at) => { const a = AN.objs.get(o); return !!a && a.k === 'pop' && at < a.t; };
+  const xfL = (o, l, at) => { const X = AN ? xfAt(o, at) : null; if (!X) return l; const q = l.slice(); q[0] = X.cx + (l[0] - X.cx) * X.s + X.dx; q[2] = X.cz + (l[2] - X.cz) * X.s + X.dz; q[1] = l[1] * X.s + X.dy; q[4] = l[4] * X.s; return q; };
+  function wireFrac(id, at) { const a = AN.wires.get(id); if (!a) return 1; return eOut(cl01((at - a.t) / a.d)); }
+  function animCam(at) { const c = AN.cam; if (!c) return; const e = eIO(cl01((at - c.t) / c.d)); for (const k of ['k', 'cx', 'cz', 'ox', 'oy']) cam[k] = c.a[k] + (c.b[k] - c.a[k]) * e; if (e >= 1) AN.cam = null; }
+  function drawOuts(at, pl) { // thiết bị & dây của mạch cũ thu lại
+    const O = AN.out; if (!O) return; const k = cl01(at / 340);
+    for (const g of O.wires) { const f = 1 - eOut(cl01(at / 300)); if (f <= 0) continue; g.sp = g.pts.map(q => P3(q[0], q[1], q[2])); const n = Math.max(2, Math.ceil(g.sp.length * f)); poly(g.sp.slice(0, n), false); ctx.lineCap = 'round'; ctx.strokeStyle = v3Rgb(v3Hex(g.col.c), 0.9, 0.85); ctx.lineWidth = Math.max(1.3, Math.min(13, 4.4 * cam.k)); ctx.stroke(); }
+    if (k >= 1) return;
+    const dumb = { objs: [], terms: [], wires: [] };
+    for (const o of O.objs) { const c = ctrOf(o); XF = { cx: c[0], cz: c[1], s: 1 - 0.85 * eIO(k), dx: 0, dz: 0, dy: -4 * k, a: 1 - k }; const a0 = ctx.globalAlpha; ctx.globalAlpha = 1 - k; const att = o.att; o.att = []; try { drawObj(o, at, pl, dumb, 4); } catch (e) {} o.att = att; ctx.globalAlpha = a0; XF = null; }
+  }
+  // thứ tự lắp: đo khoảng cách (theo dây) từ nguồn tới từng cực
+  function srcDist() { return srcDistOf(cfg.pr()); }
+  function plan(prev) { // prev: ảnh chụp mạch cũ (hoặc null = lắp từ đầu)
+    build(); if (!G) return; if (!fitted) fit();
+    const d = srcDist(), objs = new Map(), wires = new Map(), pd = o => { let m = 1e9; for (const t of termsOf(o.p)) m = Math.min(m, d.get(o.p.id + ':' + t[0]) ?? 1e9); return m; };
+    let tPop = prev ? 430 : 60; const used = new Set(), K = prev ? morphKeep(prev.pr, cfg.pr()) : null, out = { objs: [], wires: prev ? prev.G.wires.filter(g => !K.oldWires.has(g.w.id)) : [] };
+    if (prev) for (const o of G.objs) { let m = prev.G.objs.find(q => !used.has(q) && q.p.type === o.p.type && q.p.tag && q.p.tag === o.p.tag) || prev.G.objs.find(q => !used.has(q) && q.p.type === o.p.type && !G.objs.some(r => r !== o && r.p.tag === q.p.tag && r.p.type === q.p.type));
+      if (m) { used.add(m); const a = ctrOf(m), b = ctrOf(o); objs.set(o, { k: 'move', t: 140, d: 620, dx: a[0] - b[0], dz: a[1] - b[1] }); } }
+    if (prev) out.objs = prev.G.objs.filter(q => !used.has(q));
+    const fresh = G.objs.filter(o => !objs.has(o)).sort((a, b) => pd(a) - pd(b) || a.z0 - b.z0 || a.x0 - b.x0), step = Math.min(85, 900 / Math.max(1, fresh.length));
+    fresh.forEach((o, i) => objs.set(o, { k: 'pop', t: tPop + i * step, d: 440 }));
+    const tW = Math.max(prev ? 820 : 300, fresh.length ? tPop + (fresh.length - 1) * step + 300 : 0);
+    const sc = wireSched(G.wires.filter(g => !(K && K.wires.has(g.w.id))).map(g => { const da = d.get(g.w.a) ?? 999, db = d.get(g.w.b) ?? 999; return { id: g.w.id, o: Math.min(da, db), dir: da <= db ? 1 : -1 }; }), tW);
+    for (const [k, v] of sc.m) wires.set(k, v);
+    const end = Math.max(sc.end, tPop + fresh.length * step + 460, prev ? 800 : 0) + 60;
+    AN = { t0: tNow(), objs, wires, out, end, cam: prev ? { t: 100, d: 700, a: Object.assign({}, prev.cam), b: { k: cam.k, cx: cam.cx, cz: cam.cz, ox: cam.ox, oy: cam.oy } } : null };
+    if (prev) Object.assign(cam, { k: prev.cam.k, cx: prev.cam.cx, cz: prev.cam.cz, ox: prev.cam.ox, oy: prev.cam.oy });
+    kick(1); return end;
+  }
+  // giá trị đo nổi trên tải (như "220 V · 0,27 A")
+  function vals(pl, at) {
+    const m = cfg.vals ? cfg.vals() : null; if (!m || !G) return;
+    ctx.font = '700 11px ' + v3Css().font;
+    for (const o of G.objs) { const s = m.get(o.p.id); if (!s) continue; if (AN && (hidden(o, at) || at < (AN.end - 200))) continue;
+      const A0 = o.lab || [(o.x0 + o.x1) / 2, o.hmax, (o.z0 + o.z1) / 2], q = P3(A0[0], A0[1] + 14, A0[2]), w = ctx.measureText(s).width + 14;
+      ctx.fillStyle = pl.dark ? 'rgba(14,20,28,.86)' : 'rgba(22,30,40,.84)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q[0] - w / 2, q[1] - 10, w, 20, 7) : ctx.rect(q[0] - w / 2, q[1] - 10, w, 20); ctx.fill();
+      ctx.fillStyle = '#ffd25a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, q[0], q[1] + 0.5); }
+  }
   /* ---------- chạm / camera ---------- */
   function pick(x, y, o = {}) {
     if (o.terms) { const over = hitCache.objs.some(h => v3In([x, y], h.hull)), R = over ? Math.max(7, Math.min(o.r || 22, 16 * cam.k)) : (o.r || 22); let best = null, bd = R * R;
@@ -7454,6 +8071,12 @@ function make3D(cvs, cfg) {
   const api = {
     cam, sync, fit, kick, pick,
     resetFit() { fitted = false; },
+    snapshot() { build(); const pr = cfg.pr(); return G ? { G, pr: { parts: pr.parts.map(p => Object.assign({}, p)), wires: pr.wires.map(w => Object.assign({}, w)) }, cam: { k: cam.k, cx: cam.cx, cz: cam.cz, ox: cam.ox, oy: cam.oy } } : null; },
+    morph(prev, done) { const e = plan(prev); if (AN) AN.done = done; return e; },
+    assemble(done) { const e = plan(null); if (AN) AN.done = done; return e; },
+    animWire(id) { build(); if (!G) return; const g = G.wires.find(x => x.w.id === id); if (!g) return; if (!AN) AN = { t0: tNow(), objs: new Map(), wires: new Map(), out: null, end: 0, cam: null }; const at = tNow() - AN.t0; AN.wires.set(id, { t: at, d: 340, dir: 1 }); AN.end = Math.max(AN.end, at + 400); kick(1); },
+    animPart(id) { build(); if (!G) return; const o = G.objs.find(x => x.p.id === id); if (!o) return; if (!AN) AN = { t0: tNow(), objs: new Map(), wires: new Map(), out: null, end: 0, cam: null }; const at = tNow() - AN.t0; AN.objs.set(o, { k: 'pop', t: at, d: 420 }); AN.end = Math.max(AN.end, at + 480); kick(1); },
+    get animating() { return !!AN; },
     pan(dx, dy) { cam.ox += dx; cam.oy += dy; kick(1); },
     zoomAt(f, x = W / 2, y = H / 2) { const k = Math.max(0.08, Math.min(4, cam.k * f)); f = k / cam.k; cam.ox = x - (x - cam.ox) * f; cam.oy = y - (y - cam.oy) * f; cam.k = k; kick(1); },
     rotate(d, x, y) { if (x !== undefined) { trig(); const q = inv(plane(0), x, y); if (q) { cam.cx = q[0]; cam.cz = q[1]; cam.ox = x; cam.oy = y; } } else pivot(); cam.yaw += d; kick(1); },
@@ -7472,8 +8095,8 @@ let v3on = false, v3 = null, v3Want = false;
 function v3Init() {
   if (v3) return v3;
   const c = $('#cv3');
-  v3 = make3D(c, { pr: () => proj, vf: vOf, sim: () => running ? sim : null, ang: p => angles[p.id] || 0, sel: () => sel && sel.kind === 'part' ? sel.id : null, focus: () => sel, labels: () => showLbl,
-    marks: () => ({ pending, probes }), fx: () => fxs, inset: (w, h) => w < 760 ? { l: 6, r: 66, t: 60, b: 62 } : { l: $('#guide').hidden || w < 1000 ? 66 : 370, r: 84, t: 56, b: 24 }, now: () => running ? performance.now() - t0 : now, busy: () => running || fxs.length > 0 });
+  v3 = make3D(c, { pr: () => proj, vf: vOf, sim: () => running ? sim : null, ang: p => angles[p.id] || 0, sel: () => sel && sel.kind === 'part' ? sel.id : null, focus: () => sel, labels: () => false, vals: () => calcVals(),
+    marks: () => ({ pending, probes }), fx: () => fxs, inset: (w, h) => { const g = $('#guide'), gOn = g && !g.hidden; return w < 760 ? { l: 6, r: 66, t: 60, b: gOn ? Math.min(h * 0.6, g.getBoundingClientRect().height + 12) : 62 } : { l: !gOn || w < 1000 ? 66 : 396, r: 84, t: 56, b: 24 }; }, now: () => running ? performance.now() - t0 : now, busy: () => running || fxs.length > 0 });
   v3Bind(c);
   return v3;
 }
@@ -7538,6 +8161,152 @@ function hero3D(c) {
     ang: () => (performance.now() * 0.36) % 360, auto: (t, y) => 0.5 + Math.sin(t / 5200) * 0.3 });
   c.parentElement.classList.add('has3d'); heroV3.cam.pitch = 0.86; heroV3.sync();
 }
+
+/* ===================== BẢNG BÀI HỌC: Hướng dẫn · Mạch điện · Tính toán + chuyển bài có hoạt hình ===================== */
+let lpTab = LS.get('xdd.lpTab', 'g'), calc = null, calcU = LS.get('xdd.calcU', 220), lpSig = '', lpBig = false, showVals = LS.get('xdd.vals', true);
+let intro = null; // hoạt hình 2D: { t0, parts: Map(id → delay), wires: Map(id → {t, d, dir}), end }
+const OVL = new Map();
+const SERIES = { dt: 'Những mạch điện đầu tiên' };
+const ZLAB = { plug: 'Phích cắm', sw: 'Công tắc', tr: 'Rò điện', on: 'ON', off: 'OFF', f: 'Thuận', s: 'Dừng', r: 'Ngược', a: 'Phím 1', b: 'Phím 2' };
+function calcNow() { if (!proj || proj.mode === 'sch') return null; try { return circuitCalc(proj, S, running ? sim : null, { U: calcU }); } catch (e) { console.error(e); return null; } }
+function propDef(p, k) { const pp = (P[p.type].props || []).find(x => x.k === k); return pp ? pp.d : undefined; }
+// chạy sau mỗi bước mô phỏng: đèn nối tiếp sáng mờ, aptomat/cầu chì quá tải thì nhảy
+function calcStep(dt) {
+  calc = calcNow();
+  if (!calc || !running || !sim) return;
+  for (const [pid, x] of calc.loads) { const e = x.el.e; if (!e || e.k !== 'lamp' || x.sys === 'DC' || e.part) continue;
+    if (!sim.loads[pid] && x.I > 0 && x.V >= calc.U * 0.3) { sim.loads[pid] = true; (sim.ledb || (sim.ledb = {}))[pid] = Math.max(0.18, Math.min(1, (x.V / calc.U) ** 2)); sim.watt += Math.round(x.P); }
+    else if (sim.loads[pid] && x.I > 0 && x.V < calc.U * 0.92) (sim.ledb || (sim.ledb = {}))[pid] = Math.max(0.18, (x.V / calc.U) ** 2); }
+  for (const [pid, d] of calc.devs) { const el = d.el, p = el.p; if (!p.tag || !(el.brk || /^(cc|ockd)/.test(p.type))) continue; const r = ckRating(p); if (!r) continue;
+    if (d.I > r * 1.13) { const k = d.I / r, need = k >= 3 ? 0.5 : k >= 2 ? 1.4 : k >= 1.45 ? 2.5 : 5, acc = (OVL.get(p.tag) || 0) + dt; OVL.set(p.tag, acc);
+      const st = T(S, p.tag); if (acc >= need && st.on !== false && !st.tripped) { st.on = false; st.tripped = true; for (const q of proj.parts) if (q.tag === p.tag) q.on = false; OVL.delete(p.tag);
+        const fuse = /^cc/.test(p.type); sim.faults.push(`QUÁ TẢI: dòng qua ${p.tag} là ${ckA(d.I)}, vượt định mức ${r} A (${Math.round(k * 100)}%) → ${fuse ? 'cầu chì đã ĐỨT' : p.type === 'ockd' ? 'nút bảo vệ quá tải của ổ cắm đã NGẮT' : 'aptomat đã NHẢY (TRIP)'}. ${p.type === 'ockd' ? 'Rút bớt thiết bị rồi nhấn nút reset trên ổ' : 'Bớt tải rồi ' + (fuse ? 'thay cầu chì' : 'chạm để đóng lại')}.`);
+        sim.events.push({ k: fuse ? 'pop' : 'spark', part: p.id }); } }
+    else OVL.delete(p.tag); }
+}
+function calcVals() {
+  if (!running || !calc || !showVals) return null; const m = new Map();
+  for (const [pid, x] of calc.loads) { const el = x.el; if (!el.e || x.I <= 0 || el.e.part || x.sys === 'DC') continue; const k = ckKind(el); if (!/^(lamp|plug|heat|motor|tube)$/.test(k) || (el.p.type === 'den')) continue;
+    m.set(pid, el.ph3 ? ckA(x.I) : ckFmt(x.V, 0) + ' V · ' + ckA(x.I)); }
+  if (proj) for (const p of proj.parts) if (p.type === 'ockd' && calc.devs.get(p.id)) { const d = calc.devs.get(p.id); if (d.I > 0) m.set(p.id, ckA(d.I) + ' / ' + ckRating(p) + ' A'); }
+  return m;
+}
+// số đo nổi trên thiết bị ở bàn 2D (giống bàn 3D)
+function valsSVG() {
+  const m = calcVals(); if (!m || !m.size || intro) return ''; let s = '';
+  for (const p of proj.parts) { const t = m.get(p.id); if (!t) continue; const w = Math.round(t.length * 6.4 + 16), x = p.x + dw(p) / 2, y = p.y - 16;
+    s += `<g class="vpill" transform="translate(${x} ${y})"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="8"/><text y="4">${esc(t)}</text></g>`; }
+  return s;
+}
+function calcSig(c) { if (!c) return 'x'; let s = c.systems.map(sy => sy.on ? 1 : 0).join(''); for (const sy of c.systems) ckWalk(sy.root, el => { s += el.t === 'c' ? (el.closed || el.part ? '1' : '0') : el.t === 'l' ? ',' + Math.round(el.I * 1000) : ''; }); return s; }
+function lpSeries() {
+  if (!proj || !proj.tpl || !proj.tpl.key) return null;
+  const tp = TPL.find(t => t.key === proj.tpl.key); if (!tp) return null;
+  const list = TPL.filter(t => tp.series ? t.series === tp.series : t.cat === tp.cat && !t.series);
+  return { list, i: list.indexOf(tp), tp, name: tp.series ? SERIES[tp.series] || tp.cat : tp.cat };
+}
+function guide() {
+  const g = $('#guide'), ed = $('#ed');
+  if (!proj || !showGuide || (proj.mode === 'sch' && !proj.tpl)) { g.hidden = true; ed.classList.remove('gopen'); return; }
+  g.hidden = false; ed.classList.add('gopen'); g.classList.toggle('big', lpBig);
+  const ser = lpSeries(), hasG = !!(proj.tpl && proj.tpl.steps && proj.tpl.steps.length), sch = proj.mode === 'sch';
+  const tabs = [hasG && ['g', 'Hướng dẫn'], !sch && ['m', 'Mạch điện'], !sch && ['c', 'Tính toán']].filter(Boolean);
+  if (!tabs.some(t => t[0] === lpTab)) lpTab = tabs[0][0];
+  g.innerHTML = `<div class="lp-h">${ser ? `<button class="lpn" data-lp="-1" aria-label="Bài trước"${ser.i <= 0 ? ' disabled' : ''}>‹</button>` : ''}<div class="lpt">${ser ? `<small>Bài ${ser.i + 1}/${ser.list.length} · ${esc(ser.name)}</small>` : '<small>Mạch đang mở</small>'}<b>${esc(proj.tpl ? proj.tpl.name : proj.name || 'Mạch của bạn')}</b></div>${ser ? `<button class="lpn" data-lp="1" aria-label="Bài sau"${ser.i >= ser.list.length - 1 ? ' disabled' : ''}>›</button>` : ''}<button class="lpb" data-act="lpbig" aria-label="${lpBig ? 'Thu nhỏ bảng' : 'Phóng to bảng'}">${lpBig ? '⤡' : '⤢'}</button><button class="x" data-act="hideguide" aria-label="Ẩn bảng">✕</button></div>` +
+    `<div class="lptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-lt="${k}" class="${lpTab === k ? 'on' : ''}" aria-selected="${lpTab === k}">${l}</button>`).join('')}</div><div class="lpbody" id="lpbody"></div>`;
+  lpSig = ''; lpLive(true);
+}
+function lpLive(force) {
+  const b = $('#lpbody'); if (!b || $('#guide').hidden) return;
+  if (lpTab === 'g') { if (force) b.innerHTML = `<ol>${proj.tpl.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`; return; }
+  if (!running) calc = calcNow();
+  const sig = lpTab + '|' + calcSig(calc) + '|' + running + '|' + calcU + '|' + (running ? lpChipSig() : '');
+  if (!force && sig === lpSig) return; lpSig = sig;
+  const sc = b.querySelector('.scwrap'), sl = sc ? sc.scrollLeft : 0;
+  if (lpTab === 'm') b.innerHTML = `<p class="lpx">${esc(circuitText(calc, proj, S))}</p>${lpChips()}<div class="scwrap">${circuitSVG(calc) || '<p class="mut">Chưa có mạch kín: nối từ nguồn qua thiết bị rồi về trung tính để thấy sơ đồ.</p>'}</div>${lpSrc()}`;
+  else b.innerHTML = lpSrc() + `<label class="chk lpv"><input type="checkbox" data-act="vals"${showVals ? ' checked' : ''}> Hiện số đo (V · A) ngay trên thiết bị</label><div class="calc">${circuitCalcHTML(calc)}</div>`;
+  const svg = b.querySelector('.scsvg'); if (svg) { svg.style.setProperty('--ad', -(performance.now() % 700) + 'ms'); const wrap = svg.parentElement, W = +svg.getAttribute('width'), Hh = +svg.getAttribute('height'), k = Math.max(0.84, Math.min(1.15, (wrap.clientWidth - 28) / W)); svg.style.width = W * k + 'px'; svg.style.height = Hh * k + 'px'; wrap.scrollLeft = sl; }
+}
+function lpItems() {
+  const items = [];
+  for (const p of proj.parts) { const d = P[p.type]; if (!p.tag || p.burnt) continue;
+    if (d.zones) for (const z of d.zones) { const st = T(S, p.tag + '.' + z[0]); items.push({ p, z, lab: p.tag + ' · ' + ((d.zl && d.zl[z[0]]) || ZLAB[z[0]] || z[0]), on: !!(st.act || st.pressed), press: z[5] === 'press' }); }
+    else if (d.interact && d.interact !== 'ol') { const st = T(S, p.tag), it = d.interact;
+      const lab = it === 'breaker' ? (st.tripped ? 'TRIP' : st.on === false ? 'Cắt' : 'Đóng') : it === 'sel3' ? ['0', 'Vị trí 1', 'Vị trí 2'][st.pos || 0] : it === 'level' ? ['Cạn', 'Giữa', 'Đầy'][st.pos || 0] : it === 'press' ? 'nhấn giữ' : st.act ? 'Bật' : 'Tắt';
+      items.push({ p, lab: p.tag + ' · ' + lab, on: it === 'breaker' ? st.on !== false && !st.tripped : it === 'press' ? !!st.pressed : it === 'sel3' || it === 'level' ? !!st.pos : !!st.act, press: it === 'press', bad: !!st.tripped }); } }
+  return items.slice(0, 18);
+}
+const lpChipSig = () => lpItems().map(it => (it.on ? 1 : 0) + (it.bad ? 'x' : '')).join('');
+function lpChips() {
+  if (!running) return `<div class="lpq"><button class="chip2 go" data-act="lprun">▶ Cấp điện để thao tác</button></div>`;
+  const items = lpItems(); if (!items.length) return '';
+  return `<div class="lpq">${items.map(it => `<button class="chip2${it.on ? ' on' : ''}${it.bad ? ' bad' : ''}" data-lq="${it.p.id}"${it.z ? ` data-lz="${it.z[0]}"` : ''}${it.press ? ' data-press="1"' : ''}>${esc(it.lab)}</button>`).join('')}</div>`;
+}
+function lpSrc() {
+  return `<div class="lpsrc"><button class="chip2${running ? ' on' : ''}" data-act="lprun">${running ? '⚡ Có điện' : '○ Mất điện'}</button><span>Điện áp lưới để tính:</span>${[110, 220, 230, 240].map(u => `<button class="chip2 sm${calcU === u ? ' on' : ''}" data-cu="${u}">${u} V</button>`).join('')}</div>`;
+}
+function lpTap(pid, z, phase) { const p = byId(pid); if (!p || !running) return; const d = P[p.type];
+  if (z) { const zz = d.zones.find(q => q[0] === z); if (!zz) return; interact(p, phase, (zz[1] + zz[3]) / 2, (zz[2] + zz[4]) / 2); }
+  else interact(p, phase, dw(p) / 2, d.h / 2);
+  if (phase === 'down') { step(); lpSig = ''; lpLive(); } }
+function lpBind() {
+  const g = $('#guide');
+  g.addEventListener('pointerdown', e => { const b = e.target.closest('[data-lq]'); if (!b || !b.dataset.press) return; e.preventDefault(); lpTap(b.dataset.lq, b.dataset.lz, 'down'); const up = () => { releasePress(); lpSig = ''; lpLive(); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); }; window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); });
+  g.addEventListener('click', e => {
+    const t = e.target.closest('button, input, .sc-el'); if (!t) return;
+    if (t.dataset.act === 'hideguide') { showGuide = false; guide(); toolbar(); return; }
+    if (t.dataset.act === 'lpbig') { lpBig = !lpBig; guide(); return; }
+    if (t.dataset.act === 'lprun') { running ? stopRun() : startRun(); lpSig = ''; lpLive(true); return; }
+    if (t.dataset.act === 'vals') { showVals = t.checked; LS.set('xdd.vals', showVals); if (v3) v3.kick(); draw(); return; }
+    if (t.dataset.lt) { lpTab = t.dataset.lt; LS.set('xdd.lpTab', lpTab); guide(); return; }
+    if (t.dataset.lp) { lpGo(+t.dataset.lp); return; }
+    if (t.dataset.cu) { calcU = +t.dataset.cu; LS.set('xdd.calcU', calcU); OVL.clear(); calc = calcNow(); lpSig = ''; lpLive(true); if (v3) v3.kick(); return; }
+    if (t.dataset.lq && !t.dataset.press) { lpTap(t.dataset.lq, t.dataset.lz, 'down'); return; }
+    if (t.classList.contains('sc-el')) { const p = byId(t.dataset.pid); if (!p) return;
+      if (running && P[p.type].interact && P[p.type].interact !== 'press' && !P[p.type].zones) lpTap(p.id, null, 'down');
+      else { sel = { kind: 'part', id: p.id }; sheet(); draw(); } }
+  });
+}
+// mở bài mẫu (giữ chung cho trang Mẫu và nút chuyển bài)
+function openTpl(i, opt = {}) {
+  const tp = TPL[i]; if (!tp) return;
+  const pr = newProj(tp.mode, tp); pr.tpl = { key: tp.key, name: tp.name, steps: tp.steps }; delete pr.steps; delete pr.desc;
+  const keepG = opt.keep ? showGuide : null;
+  openEditor(pr); saveProj();
+  if (keepG !== null) { showGuide = keepG; guide(); toolbar(); }
+}
+function lpGo(d) {
+  const ser = lpSeries(); if (!ser) return; const tp = ser.list[ser.i + d]; if (!tp) return;
+  const wasRun = running, snap = v3on && v3 ? v3.snapshot() : null, prev = { parts: proj.parts.map(p => Object.assign({}, p)), wires: proj.wires.map(w => Object.assign({}, w)) };
+  // giữ trạng thái công tắc/aptomat cùng tên + cùng loại sang bài mới (vd S1 đang bật thì bài sau vẫn bật)
+  const ty = new Map(proj.parts.map(p => [p.tag, p.type])), keep = running ? Object.entries(S).filter(([k, v]) => v && typeof v === 'object' && ty.has(k.split('.')[0])).map(([k, v]) => [k, ty.get(k.split('.')[0]), { act: v.act, pos: v.pos, on: v.tripped ? undefined : v.on }]) : [];
+  if (snap) noFitOnce = true;
+  openTpl(TPL.indexOf(tp), { keep: true });
+  const go = () => { if (wasRun && !running) { startRun();
+      for (const [k, t, v] of keep) { const p = proj.parts.find(q => q.tag === k.split('.')[0]); if (!p || p.type !== t) continue; const st = T(S, k); for (const f of ['act', 'pos', 'on']) if (v[f] !== undefined) st[f] = v[f]; }
+      lpSig = ''; lpLive(true); } };
+  if (v3on && v3) { v3.morph(snap, go); } else { introStart(prev); setTimeout(go, intro ? intro.end : 0); }
+}
+// hoạt hình 2D: thiết bị hiện lần lượt, dây kéo từ nguồn đi ra
+function introStart(prev) {
+  if (!proj || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro = null; return; }
+  const d = srcDistOf(proj), K = morphKeep(prev, proj);
+  const pd = p => Math.min(...termsOf(p).map(t => d.get(p.id + ':' + t[0]) ?? 999), 999);
+  const parts = new Map(), t1 = prev ? 260 : 40;
+  for (const [id, m] of K.moves) parts.set(id, { mx: m.dx, my: m.dy, t: 80 });
+  const ps = proj.parts.filter(p => !K.parts.has(p.id) && !K.moves.has(p.id)).sort((a, b) => pd(a) - pd(b) || a.y - b.y || a.x - b.x), pst = Math.min(70, 800 / Math.max(1, ps.length));
+  ps.forEach((p, i) => parts.set(p.id, t1 + (K.moves.size ? 300 : 0) + i * pst));
+  const tW = Math.max(prev ? 520 : 300, ps.length ? t1 + (K.moves.size ? 300 : 0) + (ps.length - 1) * pst + 260 : 0, K.moves.size ? 760 : 0);
+  const ws = proj.wires.filter(w => !K.wires.has(w.id)).map(w => { const da = d.get(w.a) ?? 999, db = d.get(w.b) ?? 999; return { id: w.id, o: Math.min(da, db), dir: da <= db ? 1 : -1 }; });
+  const sc = wireSched(ws, tW);
+  intro = { t0: performance.now(), parts, wires: sc.m, end: Math.max(sc.end, t1 + ps.length * pst + 420, K.moves.size ? 760 : 0) + 60 };
+  draw(); setTimeout(() => { if (intro && performance.now() - intro.t0 >= intro.end - 5) { intro = null; draw(); } }, intro.end + 20);
+}
+// thời điểm (ms, so với hiện tại) để linh kiện bật vào; hoặc {mx,my,l} nếu linh kiện trượt từ chỗ cũ tới chỗ mới
+function introPop(id) { if (!intro) return null; const t = intro.parts.get(id); if (t === undefined) return null; return typeof t === 'object' ? { mx: t.mx, my: t.my, l: t.t - introAt() } : t - introAt(); }
+function introWire(id) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const t = intro ? performance.now() - intro.t0 : 0; if (!intro) intro = { t0: performance.now(), parts: new Map(), wires: new Map(), end: 0 }; intro.wires.set(id, { t, d: 320, dir: 1 }); intro.end = Math.max(intro.end, t + 360); const e = intro.end; setTimeout(() => { if (intro && performance.now() - intro.t0 >= e - 5) { intro = null; draw(); } }, e - t + 20); }
+function introPart(id) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const t = intro ? performance.now() - intro.t0 : 0; if (!intro) intro = { t0: performance.now(), parts: new Map(), wires: new Map(), end: 0 }; intro.parts.set(id, t); intro.end = Math.max(intro.end, t + 420); const e = intro.end; setTimeout(() => { if (intro && performance.now() - intro.t0 >= e - 5) { intro = null; draw(); } }, e - t + 20); }
+const introAt = () => intro ? performance.now() - intro.t0 : 0;
 
 window.addEventListener('hashchange', route);
 bindEditor();
