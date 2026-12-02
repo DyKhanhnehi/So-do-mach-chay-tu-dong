@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Xưởng Đấu Dây</title>
-<meta name="theme-color" content="#0f3290">
+<meta name="theme-color" content="#050814">
 <meta name="description" content="Xưởng Đấu Dây – mô phỏng đấu dây điện công nghiệp, dân dụng, PLC và sơ đồ nguyên lý">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -15,7 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('xdd.ui')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 /* VOICE: xưởng thực hành nghề điện — rõ ràng, chắc tay, như bàn tập của giáo viên dạy nghề.
    IDEA: tấm đế gắn thiết bị (mounting plate) bằng thép mạ có thanh ray DIN, dây điện thật đúng màu pha.
@@ -539,10 +540,271 @@ svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
  .lptabs button{min-height:32px;font-size:13px}
  .lpbody{padding:8px 10px 12px}
 }
+/* =====================================================================
+   GIAO DIỆN "LƯỚI ĐIỆN THẦN KINH" – kiểu công nghệ AI
+   Ý tưởng: phòng thí nghiệm điện ban đêm – thứ gì có điện, đang chọn, đang chạy thì phát sáng;
+   phần tĩnh là kính mờ trên nền lưới bản vẽ.
+   Màu: nền xanh đen (void), xanh hồ quang (arc) + tím plasma cho điều hướng,
+   hổ phách cho dòng điện / đang chạy. Chữ: Chakra Petch (tiêu đề, số đo) + Be Vietnam Pro.
+   ===================================================================== */
+:root{
+ --bg:light-dark(#f1f4fb,#050814);
+ --ink:light-dark(#0b1330,#e8eeff);
+ --mut:light-dark(#52607f,#8e9cc4);
+ --line:light-dark(rgba(50,70,140,.16),rgba(140,165,255,.15));
+ --co:light-dark(#087aa8,#33dbff);
+ --co2:light-dark(#5b3df5,#8c70ff);
+ --soft:light-dark(rgba(50,70,140,.06),rgba(140,165,255,.075));
+ --card:light-dark(#ffffff,#0c1430);
+ --glass:light-dark(rgba(255,255,255,.74),rgba(13,21,44,.68));
+ --glass2:light-dark(rgba(250,252,255,.9),rgba(9,15,34,.86));
+ --plate:light-dark(#e8eef8,#070f21);
+ --plated:light-dark(rgba(40,70,150,.22),rgba(90,150,255,.2));
+ --live:light-dark(#e57600,#ffa62e);
+ --ok:light-dark(#08976a,#3cf0b4);
+ --bad:light-dark(#de2350,#ff5476);
+ --wcase:light-dark(rgba(0,0,0,.28),rgba(0,0,0,.62));
+ --ion:linear-gradient(115deg,#38ddff 0%,#7d6cff 62%,#ad7cff 100%);
+ --amp:linear-gradient(115deg,#ffc24d 0%,#ff8c2e 100%);
+ --edge:inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.055));
+ --glow:0 0 0 1px light-dark(rgba(10,134,184,.32),rgba(51,219,255,.34)),0 12px 36px light-dark(rgba(91,61,245,.14),rgba(51,219,255,.15));
+ --lift:0 20px 56px light-dark(rgba(22,32,84,.16),rgba(0,0,0,.6));
+ --fd:"Chakra Petch","Be Vietnam Pro",system-ui,sans-serif;
+}
+::selection{background:color-mix(in srgb,var(--co) 35%,transparent)}
+body{background:radial-gradient(1100px 620px at 4% -10%,light-dark(rgba(10,134,184,.13),rgba(51,219,255,.16)),transparent 68%),radial-gradient(950px 640px at 102% -4%,light-dark(rgba(91,61,245,.11),rgba(140,112,255,.2)),transparent 70%),var(--bg);background-repeat:no-repeat;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(light-dark(rgba(40,70,150,.075),rgba(120,160,255,.06)) 1px,transparent 1px),linear-gradient(90deg,light-dark(rgba(40,70,150,.075),rgba(120,160,255,.06)) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(140% 90% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(140% 90% at 50% 0%,#000 20%,transparent 75%)}
+a{color:var(--co)}
+:focus-visible{outline:2px solid var(--co);outline-offset:2px;box-shadow:0 0 0 5px color-mix(in srgb,var(--co) 22%,transparent)}
+h1,h2,.pt{font-family:var(--fd)}
+h1{font-weight:700;letter-spacing:-.01em}h2{font-weight:600;font-size:23px;letter-spacing:.003em}h3{font-weight:700}
+.lead{color:var(--mut)}
+
+/* ---------- thanh trên ---------- */
+.top{background:light-dark(rgba(241,244,251,.74),rgba(5,8,20,.66));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);color:var(--ink);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent 4%,var(--co) 35%,var(--co2) 65%,transparent 96%);opacity:.6;pointer-events:none}
+.logo{color:var(--ink);font-family:var(--fd);font-weight:700;font-size:19px;letter-spacing:.01em}
+.logo svg{filter:drop-shadow(0 0 10px light-dark(rgba(10,134,184,.35),rgba(51,219,255,.45)))}
+.nav a{color:var(--mut);position:relative;border-radius:10px;font-weight:600}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.on{background:none;color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--ion);box-shadow:0 0 10px light-dark(rgba(10,134,184,.5),rgba(51,219,255,.7))}
+.thm{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:4px}
+.thm:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);color:var(--co)}
+.thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .thm .moon,:root:not([data-theme=dark]) .thm .sun{display:none}
+.thm{order:3}@media (max-width:600px){.thm{order:0;margin-left:auto}.nav{order:3}}
+
+/* ---------- hero: tiêu đề + dây đang có điện + bàn 3D nổi trên vầng sáng ---------- */
+.hero{background:none;color:var(--ink);position:relative;padding-top:clamp(34px,6vw,84px);padding-bottom:clamp(30px,5vw,70px)}
+.hero h1{font-size:clamp(42px,6.4vw,78px);line-height:.98;margin:0;font-weight:700;letter-spacing:-.015em}
+.hero p{color:var(--mut);font-size:17.5px;line-height:1.6}
+.htrace{display:block;width:min(500px,100%);height:auto;margin:14px 0 18px;overflow:visible}
+.htrace .hw{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.htrace .hd{fill:none;stroke:url(#htg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:wdraw 1.3s cubic-bezier(.3,.7,.3,1) .2s forwards}
+.htrace .hp{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:.07 .93;stroke-dashoffset:.07;opacity:0;filter:drop-shadow(0 0 5px #38ddff) drop-shadow(0 0 12px #8c70ff);animation:hpulse 3s cubic-bezier(.45,0,.55,1) 1.5s infinite}
+@keyframes hpulse{0%{opacity:0;stroke-dashoffset:.07}6%{opacity:1}88%{opacity:1}100%{opacity:0;stroke-dashoffset:-.93}}
+.htrace .ht{fill:var(--bg);stroke:#38ddff;stroke-width:2.5}.htrace .ht.e{stroke:#ad7cff;animation:hte 3s ease-out 1.5s infinite}
+@keyframes hte{0%,82%{fill:var(--bg)}90%{fill:#e9dcff}100%{fill:var(--bg)}}
+.htrace .hl{font:600 11px var(--fd);fill:var(--mut);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.htrace .hd{animation:none;stroke-dashoffset:0}.htrace .hp{display:none}.htrace .ht.e{animation:none}}
+.hero-p{isolation:isolate}
+.hero-p::before{content:"";position:absolute;inset:16% 4% 0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(10,134,184,.24),rgba(51,219,255,.24)),light-dark(rgba(91,61,245,.1),rgba(140,112,255,.14)) 60%,transparent);filter:blur(26px);pointer-events:none}
+.hero-svg{filter:drop-shadow(0 24px 40px light-dark(rgba(20,30,80,.2),rgba(0,0,0,.55)))}
+.h3btn,.hero-p.has3d .h3btn{background:var(--glass2);color:var(--ink);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--edge),0 10px 28px light-dark(rgba(20,30,80,.16),rgba(0,0,0,.45));font-family:var(--fd);font-weight:600;letter-spacing:.01em}
+.h3btn:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);color:var(--co)}
+
+/* ---------- nút ---------- */
+.btn{border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);box-shadow:var(--edge);transition:border-color .15s,box-shadow .15s,transform .1s,filter .15s}
+.btn:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);box-shadow:var(--edge),0 0 0 3px color-mix(in srgb,var(--co) 14%,transparent)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ion);border-color:transparent;color:#071022;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px light-dark(rgba(91,61,245,.26),rgba(56,221,255,.22))}
+.btn.primary:hover{filter:brightness(1.07) saturate(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 34px light-dark(rgba(91,61,245,.34),rgba(56,221,255,.32))}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.danger{color:var(--bad)}
+
+/* ---------- thẻ ---------- */
+.mode,.tcard,.tbig,.ref,.lcard,.scard,.prow,.gles,.gcard,.qz,.imp{background:var(--glass);border:1px solid var(--line);box-shadow:var(--edge)}
+.mode,.tcard,.tbig,.ref,.lcard,.scard{transition:border-color .18s,box-shadow .18s,transform .18s}
+.mode:hover,.tcard:hover,.ref:hover,.tbig:hover,.lcard:hover,.scard:hover{border-color:color-mix(in srgb,var(--co) 55%,transparent);box-shadow:var(--edge),var(--glow)}
+.mode:hover,.tcard:hover,.ref:hover{transform:translateY(-2px)}
+.mi,.thumb,.lpic,.pthumb,.spic,.ref>svg,.syms svg{background-color:var(--plate);background-image:radial-gradient(var(--plated) 1px,transparent 1.2px);background-size:14px 14px}
+.mi{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.plus{color:var(--co);font-weight:300;text-shadow:0 0 12px color-mix(in srgb,var(--co) 60%,transparent)}
+.tc-cat{color:var(--co);font-family:var(--fd);font-weight:600;letter-spacing:.01em}
+.band.alt{background:linear-gradient(180deg,transparent,var(--soft) 18%,var(--soft) 82%,transparent)}
+.terms span{background:var(--soft);border-color:var(--line);font-family:var(--fd);font-weight:600}
+.search,textarea,.palq,.ph input{background:var(--glass2);border:1px solid var(--line);color:var(--ink);box-shadow:var(--edge)}
+.search:focus,.palq:focus,.ph input:focus{outline:none;border-color:color-mix(in srgb,var(--co) 70%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--co) 18%,transparent)}
+.gchip,.chips2 button{background:var(--glass);border:1px solid var(--line);color:var(--ink)}
+.gchip.on,.chips2 button.on{background:color-mix(in srgb,var(--co) 16%,var(--card));border-color:color-mix(in srgb,var(--co) 70%,transparent);color:var(--ink);box-shadow:0 0 18px color-mix(in srgb,var(--co) 28%,transparent)}
+.gtoc span,.gnum{background:var(--ion);color:#071022}
+.gsteps li::before{background:var(--ion);color:#071022}
+.gcard{border-top:3px solid var(--co)}
+.gtip{background:color-mix(in srgb,var(--co) 9%,transparent);border-left-color:var(--co)}
+.gtbl{background:var(--glass)}.gtbl thead th,.gtbl tbody th{background:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--mut)}
+
+/* ---------- bàn làm việc ---------- */
+.ed{background:var(--bg)}
+.edbar{background:light-dark(#f6f8fd,#070b1a);border-bottom:1px solid var(--line);box-shadow:none;position:relative}
+.edbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent 4%,var(--co) 35%,var(--co2) 65%,transparent 96%);opacity:.45;pointer-events:none}
+.tb{color:var(--mut)}.tb:hover{background:var(--soft);color:var(--ink)}
+#runbtn,.runb{background:var(--amp);color:#1d0d00;font-family:var(--fd);font-weight:700;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(255,166,46,.35),0 8px 26px rgba(255,140,46,.38)}
+#runbtn:hover{filter:brightness(1.06)}
+#runbtn.on,.runb.on{background:light-dark(#fff,rgba(255,84,118,.12));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad),0 0 22px rgba(255,84,118,.35)}
+.stage{background-color:var(--plate);background-image:radial-gradient(var(--plated) 1.15px,transparent 1.35px),linear-gradient(light-dark(rgba(40,70,150,.06),rgba(110,160,255,.055)) 1px,transparent 1px),linear-gradient(90deg,light-dark(rgba(40,70,150,.06),rgba(110,160,255,.055)) 1px,transparent 1px);background-size:20px 20px,100px 100px,100px 100px}
+.stage.v3{background:radial-gradient(120% 90% at 50% 40%,light-dark(#f4f7fd,#0b1530),light-dark(#dfe6f3,#03060e))}
+#cv.schv,.stage:has(#cv.schv){background-color:light-dark(#f8faff,#060d1d)}
+.pal{background:light-dark(rgba(246,248,253,.9),rgba(8,13,30,.9));border-right:1px solid var(--line)}
+.pi,.pt2{background:var(--glass);border:1px solid var(--line)}.pi:hover,.pt2:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);box-shadow:var(--glow)}
+/* trong bàn làm việc: kính đục hơn, không làm mờ nền – canvas vẽ lại liên tục, làm mờ sẽ nặng máy */
+.wbox,.toast{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tools{background:var(--glass2);border:1px solid var(--line);box-shadow:var(--edge),var(--lift)}
+.tools button{color:var(--mut)}.tools button:hover{background:var(--soft);color:var(--ink)}
+.tools button.on{background:color-mix(in srgb,var(--co) 18%,transparent);color:var(--co);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--co) 55%,transparent),0 0 16px color-mix(in srgb,var(--co) 30%,transparent)}
+.tools button.warn{background:var(--bad);color:#fff}
+.tools button.dot::after{box-shadow:0 0 8px var(--live)}
+.v3ctl button{background:var(--glass2);border:1px solid var(--line);color:var(--ink);box-shadow:var(--edge),0 6px 18px light-dark(rgba(20,30,80,.12),rgba(0,0,0,.4))}
+.v3ctl button:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);color:var(--co)}
+.hint,.chip{background:var(--glass2);border:1px solid var(--line);color:var(--ink)}
+.status .hint{color:var(--mut)}
+.chip{font-family:var(--fd);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.chip.ok{border-color:color-mix(in srgb,var(--ok) 70%,transparent);color:var(--ok);box-shadow:0 0 14px color-mix(in srgb,var(--ok) 22%,transparent)}
+.chip.bad{border-color:var(--bad);color:var(--bad);box-shadow:0 0 14px color-mix(in srgb,var(--bad) 25%,transparent)}
+.badge{background:var(--glass2);border:1px solid var(--line);color:var(--mut);font-family:var(--fd);font-weight:600;letter-spacing:.01em}
+.fault{background:light-dark(#fff0f3,rgba(255,84,118,.14));color:light-dark(#9c1233,#ffc2cf);border:1px solid color-mix(in srgb,var(--bad) 60%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--bad) 25%,transparent)}
+.warnc{background:light-dark(#fff6e6,rgba(255,166,46,.12));color:light-dark(#7a4a00,#ffd49a);border-color:color-mix(in srgb,var(--live) 55%,transparent)}
+.sheet,.guide{background:var(--glass2);border:1px solid var(--line);box-shadow:var(--edge),var(--lift)}
+.x{background:var(--soft);color:var(--ink)}.x:hover{color:var(--co)}
+.form input,.form select,.wcustom input,.plced select,.pm2 select,.vtbl select,.vtbl input,.wstd select,.vq select{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.info{background:var(--soft)}
+.wsheet{background:light-dark(rgba(10,16,40,.22),rgba(2,4,12,.55))}
+.wbox{background:var(--glass2);border:1px solid var(--line);box-shadow:var(--edge),var(--lift)}
+.wbox h4{color:var(--co);font-family:var(--fd);font-weight:600}
+.witem,.wpick,.seg2 button{border:1px solid var(--line);background:var(--glass)}
+.witem.on{border-color:var(--live);box-shadow:0 0 0 2px color-mix(in srgb,var(--live) 25%,transparent),0 0 18px color-mix(in srgb,var(--live) 25%,transparent)}
+.seg2 button.on{border-color:color-mix(in srgb,var(--co) 70%,transparent);background:color-mix(in srgb,var(--co) 14%,transparent);color:var(--co)}
+.toast{background:var(--glass2);color:var(--ink);border:1px solid var(--line);box-shadow:var(--edge),var(--lift)}
+.sw.on{box-shadow:0 0 0 3px var(--live),0 0 16px var(--live)}
+.tag{fill:var(--co)}
+.selbox{stroke:var(--co);filter:drop-shadow(0 0 4px var(--co))}
+.trm.pend .dot{fill:var(--co);stroke:#fff;filter:drop-shadow(0 0 6px var(--co))}
+.flow{stroke:#ffc24d;filter:drop-shadow(0 0 3px rgba(255,166,46,.9))}
+.vpill rect{fill:light-dark(rgba(11,19,48,.9),rgba(5,10,24,.88));stroke:color-mix(in srgb,var(--live) 55%,transparent);stroke-width:1}
+.vpill text{fill:#ffc24d;font-family:var(--fd);font-weight:600}
+
+/* ---------- khung bài học ---------- */
+.guide{border-radius:18px}
+.guide::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ion);opacity:.85;pointer-events:none;z-index:1}
+.lpt small{color:var(--co);font-family:var(--fd);font-weight:600;letter-spacing:.01em}
+.lpt b{font-family:var(--fd);font-weight:600;font-size:15px}
+.lpn,.lpb{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.lpn:not(:disabled):hover,.lpb:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent);color:var(--co);box-shadow:0 0 14px color-mix(in srgb,var(--co) 25%,transparent)}
+.lptabs{background:var(--soft);border:1px solid var(--line)}
+.lptabs button{color:var(--mut);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:600}
+.lptabs button.on{background:color-mix(in srgb,var(--co) 14%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--co) 45%,transparent),0 0 16px color-mix(in srgb,var(--co) 18%,transparent)}
+.chip2{background:var(--glass);border:1px solid var(--line);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.chip2:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent)}
+.chip2.on{background:color-mix(in srgb,var(--live) 16%,transparent);border-color:color-mix(in srgb,var(--live) 75%,transparent);color:light-dark(#9a4a00,#ffc988);box-shadow:0 0 16px color-mix(in srgb,var(--live) 28%,transparent)}
+.chip2.go{background:var(--amp);border-color:transparent;color:#1d0d00;font-weight:700;box-shadow:0 8px 22px rgba(255,140,46,.35)}
+.chip2.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.lpgrip::after{background:color-mix(in srgb,var(--co) 35%,transparent)}
+.ed.gbot:has(#sheet:not([hidden])) .guide{display:none}
+.ed.gopen.gbot .badge{display:none}
+.lpgrip:hover::after,.guide.drag .lpgrip::after{background:var(--co);box-shadow:0 0 10px var(--co)}
+
+/* ---------- sơ đồ trực tiếp: nét neon ---------- */
+.scsvg .sc-ln{stroke:light-dark(#9aa6c4,#3a4870)}
+.scsvg .sc-ph{stroke:light-dark(#d97a00,#ff9f43)}
+.scsvg .sc-n{stroke:light-dark(#2f7fe0,#5aa9ff)}
+.scsvg .sc-cur{stroke:light-dark(#f08a00,#ffc24d);filter:drop-shadow(0 0 3px light-dark(rgba(240,138,0,.55),rgba(255,166,46,.95)))}
+.scsvg .sc-el .sc-glow{fill:light-dark(#ffe28a,#ffd36b);filter:drop-shadow(0 0 6px rgba(255,200,80,.9))}
+.scsvg .sc-tag{font-family:var(--fd);font-weight:600}
+.scsvg .sc-val{font-family:var(--fd);font-weight:500}
+.scsvg .sc-h{font-family:var(--fd);font-weight:600;fill:var(--co)}
+.scsvg .sc-src.on circle,.scsvg .sc-src.on path{stroke:#ff9f43;filter:drop-shadow(0 0 4px rgba(255,159,67,.7))}
+.calc .cf b{font-family:var(--fd);color:var(--co)}
+.calc .cr code{font-family:var(--fd);font-weight:500}
+.calc .cr code.hot{color:light-dark(#b25d00,#ffc24d)}
+
+/* ---------- phần tra cứu PLC / biến tần dùng nền kính ---------- */
+.ladder,.gwire{background:var(--plate);border:1px solid var(--line)}
+.vhelp{background:var(--soft)}
+.qopt{background:var(--glass);border:1px solid var(--line)}
+.qopt:hover{border-color:color-mix(in srgb,var(--co) 60%,transparent)}
+
+/* ---------- điện thoại ---------- */
+@media (max-width:600px){.hero h1{font-size:clamp(38px,11vw,52px)}.htrace{margin:10px 0 14px}.thm{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.mode,.tcard,.ref{transition:none}.mode:hover,.tcard:hover,.ref:hover{transform:none}}
+/* ===================== LINH KIỆN TRÔNG NHƯ THẬT =====================
+   Chất liệu dùng dải chuyển màu dùng chung (#m-…, khai báo trong core.js): nhựa trắng bóng, nhựa đen,
+   kim loại xước, vít mạ niken, mặt kính có điểm sáng; ánh sáng chiếu từ trên xuống. */
+.b-light{fill:url(#m-pl);stroke:url(#m-ple);stroke-width:1.3}
+.b-shade{fill:url(#m-sh);stroke:#a9b0b7;stroke-width:.8}
+.b-face{fill:url(#m-face);stroke:#a3abb3}
+.b-front{fill:url(#m-front);stroke:rgba(255,255,255,.9);stroke-width:1}
+.b-dark{fill:url(#m-dk);stroke:url(#m-dke)}
+.b-darker{fill:url(#m-dkr)}
+.b-base{fill:url(#m-base);stroke:#14181d}
+.b-metal{fill:url(#m-metal);stroke:#8a929b}
+.b-yellow,.b-yellowc{fill:url(#m-yel);stroke:#a37b00}
+.b-screen{fill:url(#m-scr);stroke:#08110b}
+.b-slot{fill:url(#m-slot)}
+.h-on{fill:url(#m-hon);stroke:#9aa2aa;stroke-width:.8}.h-off{fill:url(#m-hoff);stroke:#6d757e;stroke-width:.8}.h-trip{fill:url(#m-htrip);stroke:#a8460f;stroke-width:.8}
+.ridge{stroke:rgba(0,0,0,.22);stroke-width:1;stroke-linecap:round;fill:none}
+.ind-on{fill:#e5352b;stroke:#7d1712;stroke-width:.6}.ind-off{fill:#1fa64d;stroke:#0d5a28;stroke-width:.6}
+.b-bezel{fill:url(#m-bez);stroke:#5f6872}
+.bez-in{fill:none;stroke:rgba(0,0,0,.35);stroke-width:1.4}
+.btnface{stroke:rgba(0,0,0,.4);stroke-width:1.2}
+.dome{pointer-events:none}.dome.pr{opacity:.55}
+.lens{opacity:.55;stroke:rgba(0,0,0,.35)}.lens.on{opacity:1}
+.b-motor{fill:url(#m-motor);stroke:#163460}.mfin{fill:url(#m-fin)}.b-tbox{fill:url(#m-tbox);stroke:#163460}
+.b-tb{fill:url(#m-tb);stroke:#666e77}
+.screw{fill:url(#m-screw);stroke:#59616b;stroke-width:.9}
+.sslot{stroke:#4b535d;stroke-width:1.2;stroke-linecap:round;fill:none;pointer-events:none}
+.b-plate{fill:url(#m-plate);stroke:#b3b9bf;stroke-width:1.3}
+.rocker{fill:url(#m-rock);stroke:#a7afb7}.rocker-hi{fill:url(#m-rockhi);stroke:#c1c7cd}
+.hole{fill:url(#m-hole)}
+.b-clear{fill:url(#m-clear);stroke:#93a8bd}
+.coilbox{fill:url(#m-coil);stroke:#6e4119}.coilbox.on{fill:#ff8a3d}
+.b-plc,.b-vfd{fill:url(#m-pl)}
+.b-brass{fill:url(#m-brass);stroke:#7d5f1c}
+.b-gen{fill:url(#m-gen)}
+.gloss{pointer-events:none}
+.btn-test{fill:url(#m-yel);stroke:#a37b00;stroke-width:.8}
+/* bóng đổ mềm dưới thiết bị trên bàn 2D */
+.psh{fill:url(#m-shadow);pointer-events:none}
+.schv .psh{display:none}
+/* đầu cực = vít bắt dây mạ niken, đã đấu dây thì là vít đồng */
+.trm .dot{fill:url(#m-screw);stroke:#4f5761;stroke-width:1.1}
+.trm.used .dot{fill:url(#m-brass);stroke:#6d5216}
+.trm .tsl{stroke:#3f4750;stroke-width:1.15;stroke-linecap:round;fill:none;pointer-events:none}
+.trm.used .tsl{stroke:#5a430f}
+.trm.s .tsl{display:none}
+.trm.s .dot{fill:var(--bg);stroke:var(--ink)}.trm.s.used .dot{fill:var(--ink)}
+.trm.pend .dot{fill:var(--co)}.trm.pend .tsl{display:none}
+.b-cover{fill:url(#m-base);stroke:#0f1216;stroke-width:1}
+.nplate{fill:url(#m-metal);stroke:#7d858e;stroke-width:.7}
+.pl-np{fill:#1d232b;font-size:8.5px;font-weight:800;letter-spacing:.02em}
+.rib{stroke:rgba(255,255,255,.1);stroke-width:2.2;stroke-linecap:round;fill:none}
+.wentry{fill:url(#m-hole);stroke:rgba(0,0,0,.35);stroke-width:.6}
+.pgroove{stroke:rgba(60,70,80,.28);stroke-width:1.2;fill:none}
+.tick{stroke:#58616b;stroke-width:1.3;stroke-linecap:round;fill:none}
+.knobm{fill:url(#m-bez);stroke:#5f6872;stroke-width:.8}
+.kslot{stroke:#3d454e;stroke-width:1.6;stroke-linecap:round}
+.b-fanc{fill:url(#m-metal);stroke:#6d757e}
+.grille2{stroke:rgba(0,0,0,.4);stroke-width:2;stroke-linecap:round;fill:none}
+.bevel{fill:none;stroke:rgba(0,0,0,.08);stroke-width:1}
+.ptab{stroke:rgba(0,0,0,.45);stroke-width:.8}
+.plg-off{fill:url(#m-plgoff);stroke:#6d757e;stroke-width:.8}.plg-on{fill:url(#m-plgon);stroke:#a24a10;stroke-width:.8}
+.rotor{fill:#24497e}.rotor.on{fill:#2b5799}
+.ap .ap-b{fill:url(#m-pl);stroke:#8f98a2;stroke-width:1.4}.ap .ap-l{stroke:#8a929b}.ap .ap-l2{fill:url(#m-metal);stroke:#7d858e}
+.ap.on .ap-b{stroke:#d98a00}.ap.on .ap-l2{fill:url(#m-plgon)}
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#ff6a14"/><path d="M17 5l-7 12h5l-2 8 7-12h-5z" fill="#fff"/></svg>Xưởng Đấu Dây</a>
+<header class="top"><a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgion" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38ddff"/><stop offset=".62" stop-color="#7d6cff"/><stop offset="1" stop-color="#ad7cff"/></linearGradient></defs><path d="M16 2.5l11.7 6.75v13.5L16 29.5 4.3 22.75V9.25z" fill="url(#lgion)"/><path d="M16 5.4l9.2 5.3v10.6L16 26.6l-9.2-5.3V10.7z" fill="#071022" opacity=".88"/><path d="M18 8.5l-6.4 9.2h4.6l-2.2 6.8 6.6-9.4h-4.7z" fill="url(#lgion)"/></svg>Xưởng Đấu Dây</a><button class="thm" id="thm" aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4 8 8 0 1 0 20 14.6z"/></svg></button>
 <nav class="nav" aria-label="Chính"><a href="#home">Xưởng</a><a href="#mau">Bài mẫu</a><a href="#linhkien">Cẩm nang linh kiện</a><a href="#kyhieu">Ký hiệu điện</a><a href="#plc">Cẩm nang PLC</a><a href="#bientan">Cẩm nang biến tần</a><a href="#duan">Dự án</a></nav></header>
 <main id="main"></main>
 <footer>Xưởng Đấu Dây · công cụ học tập mô phỏng. Khi thi công thật, luôn cắt điện, đo kiểm và tuân thủ quy chuẩn an toàn điện.</footer>
@@ -593,8 +855,66 @@ function def(type, o) { P[type] = Object.assign({ type, props: [], cats: [] }, o
 function termsOf(p) { const d = P[p.type]; return typeof d.terms === 'function' ? d.terms(p) : d.terms; }
 function T(S, tag) { return S[tag] || (S[tag] = { coil: false, since: 0, pressed: false, act: false, on: true, tripped: false, delay: 5, psu: false }); }
 
+/* ---------- chất liệu thật: dải chuyển màu dùng chung cho mọi linh kiện (nhựa, kim loại, vít, kính…) ----------
+   Ánh sáng chiếu từ trên xuống: mặt trên sáng, cạnh dưới tối. Dùng chung cho bàn 2D, ảnh thu nhỏ và mặt hộp 3D. */
+const MAT_G = (id, stops, a = 'x1="0" y1="0" x2="0" y2="1"') => `<linearGradient id="${id}" ${a}>${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const MAT_R = (id, stops, a = 'cx=".38" cy=".32" r=".78"') => `<radialGradient id="${id}" ${a}>${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`;
+const MAT_DEFS = [
+  MAT_G('m-pl', [[0, '#ffffff'], [0.42, '#f3f4f1'], [0.88, '#e2e5e1'], [1, '#d3d7d3']]),
+  MAT_G('m-ple', [[0, '#ffffff'], [0.5, '#b9c0c7'], [1, '#7e8791']]),
+  MAT_G('m-sh', [[0, '#bfc5ca'], [0.3, '#d8dcdf'], [1, '#e8ebec']]),
+  MAT_G('m-face', [[0, '#d8dde2'], [0.22, '#eceff1'], [1, '#f8f9fa']]),
+  MAT_G('m-front', [[0, '#ffffff'], [1, '#eef0ed']]),
+  MAT_G('m-dk', [[0, '#4a525d'], [0.5, '#2d3239'], [1, '#1b1f25']]),
+  MAT_G('m-dke', [[0, '#77808c'], [1, '#090b0e']]),
+  MAT_G('m-dkr', [[0, '#090b0e'], [1, '#272c33']]),
+  MAT_G('m-base', [[0, '#59616c'], [0.45, '#3c424b'], [1, '#2a2e35']]),
+  MAT_G('m-metal', [[0, '#f1f3f5'], [0.3, '#c5cbd1'], [0.55, '#e0e4e8'], [0.8, '#b4bbc2'], [1, '#9aa2aa']], 'x1="0" y1="0" x2="1" y2="1"'),
+  MAT_G('m-yel', [[0, '#ffe680'], [0.5, '#f5c823'], [1, '#d9a400']]),
+  MAT_G('m-scr', [[0, '#2c4434'], [1, '#0e1912']]),
+  MAT_G('m-slot', [[0, '#050608'], [1, '#262b31']]),
+  MAT_G('m-hon', [[0, '#ffffff'], [0.55, '#e9ecee'], [1, '#bcc3c9']]),
+  MAT_G('m-hoff', [[0, '#d2d7dc'], [0.55, '#a9b0b7'], [1, '#7c848d']]),
+  MAT_G('m-htrip', [[0, '#ffc08e'], [1, '#e3601a']]),
+  MAT_R('m-bez', [[0, '#ffffff'], [0.45, '#d3d8dd'], [0.8, '#98a1aa'], [1, '#6c7580']], 'cx=".4" cy=".3" r=".85"'),
+  MAT_R('m-dome', [[0, 'rgba(255,255,255,.85)'], [0.28, 'rgba(255,255,255,.22)'], [0.7, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.32)']], 'cx=".36" cy=".3" r=".8"'),
+  MAT_R('m-glass', [[0, 'rgba(255,255,255,.9)'], [0.35, 'rgba(255,255,255,.18)'], [1, 'rgba(255,255,255,0)']], 'cx=".32" cy=".26" r=".7"'),
+  MAT_G('m-motor', [[0, '#7aa6de'], [0.3, '#4579c0'], [0.72, '#2c5a99'], [1, '#1b3c6b']]),
+  MAT_G('m-fin', [[0, '#5a8ccc'], [0.5, '#2f5f9f'], [1, '#183766']]),
+  MAT_G('m-tbox', [[0, '#5582c2'], [1, '#23477d']]),
+  MAT_G('m-tb', [[0, '#c7cdd3'], [0.5, '#a3abb3'], [1, '#7b838c']]),
+  MAT_R('m-screw', [[0, '#ffffff'], [0.42, '#d7dce1'], [0.85, '#8b939c'], [1, '#5e6670']]),
+  MAT_R('m-brass', [[0, '#fff4cc'], [0.45, '#dcb75e'], [0.85, '#9a7524'], [1, '#6d5216']]),
+  MAT_G('m-plate', [[0, '#ffffff'], [0.6, '#f7f7f3'], [1, '#e4e5e0']]),
+  MAT_G('m-rock', [[0, '#fbfcfc'], [1, '#d0d5da']]),
+  MAT_G('m-rockhi', [[0, '#ffffff'], [1, '#e6e9ec']]),
+  MAT_G('m-hole', [[0, '#050608'], [0.7, '#22262c'], [1, '#3e444c']]),
+  MAT_G('m-clear', [[0, 'rgba(235,244,252,.62)'], [0.5, 'rgba(200,218,236,.32)'], [1, 'rgba(170,192,214,.42)']], 'x1="0" y1="0" x2="1" y2="1"'),
+  MAT_G('m-coil', [[0, '#f0b077'], [0.45, '#bf7a37'], [1, '#7a4a1f']]),
+  MAT_R('m-shadow', [[0, 'rgba(0,0,0,.5)'], [0.72, 'rgba(0,0,0,.3)'], [0.87, 'rgba(0,0,0,.13)'], [1, 'rgba(0,0,0,0)']], 'cx=".5" cy=".5" r=".5"'),
+  MAT_G('m-gen', [[0, '#ffc95a'], [1, '#d98a00']]),
+  MAT_G('m-vent', [[0, '#0b0d10'], [1, '#3a4047']]),
+  MAT_G('m-sheen', [[0, 'rgba(255,255,255,.75)'], [0.45, 'rgba(255,255,255,.12)'], [0.6, 'rgba(255,255,255,0)']], 'x1="0" y1="0" x2="1" y2="1"'),
+  MAT_G('m-plgoff', [[0, '#c3c9cf'], [1, '#7d858e']]),
+  MAT_G('m-plgon', [[0, '#ffc07a'], [1, '#e8650f']]),
+  MAT_R('m-lcore', [[0, 'rgba(255,255,255,.95)'], [0.5, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']], 'cx=".5" cy=".5" r=".5"'),
+].join('');
+// màu đại diện của từng chất liệu (cho mặt bên hộp 3D và chỗ cần một màu phẳng)
+const MAT_COL = { 'm-pl': '#eef0ed', 'm-sh': '#dfe2e0', 'm-face': '#e9ecef', 'm-front': '#f6f7f4', 'm-dk': '#2d3239', 'm-dkr': '#1d2127', 'm-base': '#3c424b', 'm-metal': '#c9cfd4', 'm-yel': '#f3c623',
+  'm-scr': '#1a2a1f', 'm-slot': '#161a1f', 'm-hon': '#e9ecef', 'm-hoff': '#9aa2ab', 'm-htrip': '#ff8a3d', 'm-bez': '#c3c9cf', 'm-motor': '#3c6fb6', 'm-fin': '#2f5c9c', 'm-tbox': '#2f5c9c', 'm-tb': '#9aa2ab',
+  'm-screw': '#d7dce1', 'm-brass': '#c9a04a', 'm-plate': '#fbfbf8', 'm-rock': '#e9ecef', 'm-rockhi': '#ffffff', 'm-hole': '#30353c', 'm-clear': '#d2e1f0', 'm-coil': '#b87333', 'm-gen': '#f2a51c', 'm-vent': '#1d2127' };
+if (typeof document !== 'undefined' && document.body && !document.getElementById('matdefs')) document.body.insertAdjacentHTML('afterbegin', `<svg id="matdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs>${MAT_DEFS}</defs></svg>`);
+
 /* ---------- vẽ dùng chung ---------- */
 const box = (w, h, cls = 'b-light', r = 6, x = 0, y = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${cls}"/>`;
+// điểm sáng phản chiếu trên mặt kính / nhựa bóng
+const gloss = (x, y, w, h, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#m-glass)" class="gloss"/>`;
+// khe thông gió / rãnh tản nhiệt
+const vents = (x, y, n, gap = 6, w = 3, h = 10) => Array.from({ length: n }, (_, i) => `<rect x="${x + i * gap}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="url(#m-vent)"/>`).join('');
+// gân nổi trên nắp nhựa tối màu
+const ribs = (x, y, n, gap = 6, h = 10, cls = 'rib') => `<path d="${Array.from({ length: n }, (_, i) => `M${x + i * gap} ${y}v${h}`).join('')}" class="${cls}"/>`;
+// vít đầu chữ thập
+const screwHead = (x, y, r = 5.5) => `<circle cx="${x}" cy="${y}" r="${r}" class="screw"/><path d="M${x - r * 0.45} ${y - r * 0.16}l${r * 0.9} ${r * 0.33}M${x + r * 0.16} ${y - r * 0.45}l${-r * 0.33} ${r * 0.9}" class="sslot"/>`;
 const txt = (x, y, s, cls = 'pl', anchor = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
 const LAMPC = { green: '#22b24c', red: '#e5352b', yellow: '#f4c21b', white: '#f3f1e8', blue: '#2f7de1', orange: '#ff7a1a' };
 const VOPT = [{ v: '230AC', l: '230 V AC' }, { v: '24DC', l: '24 V DC' }];
@@ -631,16 +951,16 @@ def('nguon3', {
   name: 'Nguồn 3 pha 380/220 V', short: 'Nguồn 3 pha', cats: ['ind'], w: 230, h: 70, prefix: 'X',
   terms: [['L1', 25, 70, 'b'], ['L2', 70, 70, 'b'], ['L3', 115, 70, 'b'], ['N', 160, 70, 'b'], ['PE', 205, 70, 'b']],
   el: () => [{ k: 'src', t: 'L1', pot: 'L1' }, { k: 'src', t: 'L2', pot: 'L2' }, { k: 'src', t: 'L3', pot: 'L3' }, { k: 'src', t: 'N', pot: 'N' }, { k: 'src', t: 'PE', pot: 'N', pe: 1 }],
-  draw: (p, v) => box(230, 70, 'b-dark', 8) + `<rect x="10" y="10" width="54" height="22" rx="4" class="b-screen"/>` + txt(37, 26, v.powered ? '380 V' : '— — —', 'lcd') +
-    txt(150, 27, 'NGUỒN 3 PHA', 'pl-w') + [['#8b5a2b', 25], ['#222', 70], ['#8a8f96', 115], ['#1f6fe0', 160], ['#3aa845', 205]].map(([c, x]) => `<rect x="${x - 14}" y="40" width="28" height="8" rx="2" fill="${c}"/>`).join(''),
+  draw: (p, v) => box(230, 70, 'b-dark', 8) + `<rect x="10" y="10" width="54" height="22" rx="4" class="b-screen"/>` + txt(37, 26, v.powered ? '380 V' : '— — —', 'lcd') + gloss(11, 11, 34, 9, 3) +
+    txt(150, 27, 'NGUỒN 3 PHA', 'pl-w') + ribs(196, 8, 4, 6, 16) + [['#8b5a2b', 25], ['#222', 70], ['#8a8f96', 115], ['#1f6fe0', 160], ['#3aa845', 205]].map(([c, x]) => `<rect x="${x - 14}" y="40" width="28" height="9" rx="2.5" fill="${c}" class="ptab"/><rect x="${x - 13}" y="40.5" width="26" height="4" rx="2" fill="rgba(255,255,255,.28)"/>`).join(''),
   info: 'Nguồn cấp 3 pha 4 dây + dây bảo vệ PE. Điện áp dây (pha–pha) 380–400 V, điện áp pha (pha–trung tính) 220–230 V. Quy ước màu dây: L1 nâu, L2 đen, L3 xám, N xanh dương, PE vàng-xanh lá.'
 });
 def('nguon1', {
   name: 'Nguồn 1 pha 220 V', short: 'Nguồn 1 pha', cats: ['ind', 'dom'], w: 150, h: 70, prefix: 'X',
   terms: [['L', 30, 70, 'b'], ['N', 75, 70, 'b'], ['PE', 120, 70, 'b']],
   el: () => [{ k: 'src', t: 'L', pot: 'L1' }, { k: 'src', t: 'N', pot: 'N' }, { k: 'src', t: 'PE', pot: 'N', pe: 1 }],
-  draw: (p, v) => box(150, 70, 'b-dark', 8) + `<rect x="10" y="10" width="54" height="22" rx="4" class="b-screen"/>` + txt(37, 26, v.powered ? '220 V' : '— — —', 'lcd') + txt(108, 27, '1 PHA', 'pl-w') +
-    [['#8b5a2b', 30], ['#1f6fe0', 75], ['#3aa845', 120]].map(([c, x]) => `<rect x="${x - 14}" y="40" width="28" height="8" rx="2" fill="${c}"/>`).join(''),
+  draw: (p, v) => box(150, 70, 'b-dark', 8) + `<rect x="10" y="10" width="54" height="22" rx="4" class="b-screen"/>` + txt(37, 26, v.powered ? '220 V' : '— — —', 'lcd') + gloss(11, 11, 34, 9, 3) + txt(108, 27, '1 PHA', 'pl-w') +
+    [['#8b5a2b', 30], ['#1f6fe0', 75], ['#3aa845', 120]].map(([c, x]) => `<rect x="${x - 14}" y="40" width="28" height="9" rx="2.5" fill="${c}" class="ptab"/><rect x="${x - 13}" y="40.5" width="26" height="4" rx="2" fill="rgba(255,255,255,.28)"/>`).join(''),
   info: 'Nguồn 1 pha dân dụng: dây pha L (nâu/đỏ), dây trung tính N (xanh dương), dây tiếp địa PE (vàng-xanh). Điện áp L–N khoảng 220–230 V.'
 });
 def('psu', {
@@ -653,12 +973,23 @@ def('psu', {
 });
 
 /* ===================== BẢO VỆ ===================== */
-const cbHandle = (x, y, on, tripped) => `<rect x="${x - 9}" y="${y - 16}" width="18" height="32" rx="3" class="b-slot"/><rect x="${x - 7}" y="${on ? y - 14 : y}" width="14" height="14" rx="2" class="${tripped ? 'h-trip' : on ? 'h-on' : 'h-off'}"/>`;
+// mô-đun gắn ray DIN: mặt trước nổi, rãnh chia cực, ô luồn dây dưới mỗi vít
+const din = (w, h, cls = 'b-light') => { const poles = Math.max(1, Math.round((w - 10) / 30)), xs = Array.from({ length: poles }, (_, i) => 20 + i * 30);
+  return box(w, h, cls, 5) + box(w - 10, 14, 'b-shade', 2, 5, 6) + box(w - 10, 14, 'b-shade', 2, 5, h - 20) + `<rect x="3" y="24" width="${w - 6}" height="${h - 48}" rx="3" class="b-front"/>` +
+    xs.map(x => `<rect x="${x - 6}" y="8" width="12" height="9" rx="1.5" class="wentry"/><rect x="${x - 6}" y="${h - 17}" width="12" height="9" rx="1.5" class="wentry"/>`).join('') +
+    (poles > 1 ? `<path d="${xs.slice(1).map(x => `M${x - 15} 3V${h - 3}`).join('')}" class="pgroove"/>` : ''); };
+
+const cbHandle = (x, y, on, tripped) => { const ly = on ? y - 14 : y, cls = tripped ? 'h-trip' : on ? 'h-on' : 'h-off';
+  return `<rect x="${x - 10}" y="${y - 17}" width="20" height="34" rx="4" class="b-slot"/><rect x="${x - 7}" y="${ly}" width="14" height="14" rx="2.5" class="${cls}"/>` +
+    `<path d="M${x - 4.5} ${ly + 4}h9M${x - 4.5} ${ly + 7}h9M${x - 4.5} ${ly + 10}h9" class="ridge"/>` +
+    `<rect x="${x + 12}" y="${y - 5}" width="5" height="10" rx="1.2" class="${on && !tripped ? 'ind-on' : 'ind-off'}"/>`; };
 def('cb3', {
   name: 'Aptomat 3 pha (MCCB 3P)', short: 'MCCB 3P', cats: ['ind'], w: 100, h: 140, prefix: 'Q', brk: 1,
   terms: [['1', 20, 0, 't'], ['3', 50, 0, 't'], ['5', 80, 0, 't'], ['2', 20, 140, 'b'], ['4', 50, 140, 'b'], ['6', 80, 140, 'b']],
   el: (p, S) => T(S, p.tag).on ? [{ k: 'link', a: '1', b: '2', brk: p.tag }, { k: 'link', a: '3', b: '4', brk: p.tag }, { k: 'link', a: '5', b: '6', brk: p.tag }] : [],
-  draw: (p, v) => box(100, 140, 'b-dark', 6) + box(80, 18, 'b-darker', 3, 10, 8) + box(80, 18, 'b-darker', 3, 10, 114) + cbHandle(50, 66, v.on, v.tripped) + txt(50, 102, v.tripped ? 'TRIP' : v.on ? 'ON' : 'OFF', v.tripped ? 'pl-r' : 'pl-w') + tagLbl(p, 104, 70),
+  draw: (p, v) => box(100, 140, 'b-dark', 6) + box(80, 18, 'b-darker', 3, 10, 8) + box(80, 18, 'b-darker', 3, 10, 114) + `<rect x="8" y="30" width="84" height="80" rx="5" class="b-cover"/>` +
+    ribs(16, 12, 12, 6, 10) + ribs(16, 118, 12, 6, 10) + cbHandle(50, 56, v.on, v.tripped) + `<rect x="14" y="80" width="72" height="15" rx="2" class="nplate"/>` + txt(50, 91, 'MCCB 63A', 'pl-np') +
+    `<circle cx="80" cy="42" r="4.5" class="btn-red"/><circle cx="80" cy="42" r="4.5" fill="url(#m-dome)"/>` + txt(50, 107, v.tripped ? 'TRIP' : v.on ? 'ON' : 'OFF', v.tripped ? 'pl-r' : 'pl-w') + tagLbl(p, 104, 70),
   interact: 'breaker',
   info: 'Aptomat 3 pha đóng cắt và bảo vệ quá tải, ngắn mạch cho mạch động lực. Đầu vào 1-3-5 (phía trên), đầu ra 2-4-6 (phía dưới). Khi ngắn mạch, aptomat tự nhảy (TRIP); cần gạt lên lại sau khi xử lý lỗi.'
 });
@@ -666,7 +997,7 @@ def('mcb1', {
   name: 'Aptomat 1 cực (MCB 1P)', short: 'MCB 1P', cats: ['ind', 'dom'], w: 40, h: 120, prefix: 'Q', brk: 1,
   terms: [['1', 20, 0, 't'], ['2', 20, 120, 'b']],
   el: (p, S) => T(S, p.tag).on ? [{ k: 'link', a: '1', b: '2', brk: p.tag }] : [],
-  draw: (p, v) => box(40, 120, 'b-light', 4) + box(30, 14, 'b-shade', 2, 5, 6) + box(30, 14, 'b-shade', 2, 5, 100) + cbHandle(20, 58, v.on, v.tripped) + txt(20, 90, 'C10', 'pl-s') + tagLbl(p, 44, 60),
+  draw: (p, v) => din(40, 120) + cbHandle(20, 58, v.on, v.tripped) + txt(20, 90, 'C10', 'pl-s') + tagLbl(p, 44, 60),
   interact: 'breaker',
   info: 'Aptomat tép 1 cực bảo vệ một nhánh dây pha (đèn, ổ cắm, mạch điều khiển). Luôn đặt trên dây pha, không đặt trên dây trung tính.'
 });
@@ -674,7 +1005,7 @@ def('mcb2', {
   name: 'Aptomat 2 cực (MCB 2P)', short: 'MCB 2P', cats: ['ind', 'dom'], w: 70, h: 120, prefix: 'Q', brk: 1,
   terms: [['1', 20, 0, 't', 'L'], ['3', 50, 0, 't', 'N'], ['2', 20, 120, 'b', 'L'], ['4', 50, 120, 'b', 'N']],
   el: (p, S) => T(S, p.tag).on ? [{ k: 'link', a: '1', b: '2', brk: p.tag }, { k: 'link', a: '3', b: '4', brk: p.tag }] : [],
-  draw: (p, v) => box(70, 120, 'b-light', 4) + box(60, 14, 'b-shade', 2, 5, 6) + box(60, 14, 'b-shade', 2, 5, 100) + cbHandle(35, 58, v.on, v.tripped) + txt(35, 90, 'C20', 'pl-s') + tagLbl(p, 74, 60),
+  draw: (p, v) => din(70, 120) + cbHandle(35, 58, v.on, v.tripped) + txt(35, 90, 'C20', 'pl-s') + tagLbl(p, 74, 60),
   interact: 'breaker',
   info: 'Aptomat 2 cực cắt đồng thời dây pha và dây trung tính, thường dùng làm aptomat tổng cho phòng hoặc căn hộ.'
 });
@@ -682,7 +1013,7 @@ def('rcbo', {
   name: 'Aptomat chống giật (RCBO 2P)', short: 'RCBO', cats: ['ind', 'dom'], w: 70, h: 130, prefix: 'Q', brk: 1,
   terms: [['L', 20, 0, 't'], ['N', 50, 0, 't'], ['Lo', 20, 130, 'b', 'L'], ['No', 50, 130, 'b', 'N']],
   el: (p, S) => T(S, p.tag).on ? [{ k: 'link', a: 'L', b: 'Lo', brk: p.tag }, { k: 'link', a: 'N', b: 'No', brk: p.tag }] : [],
-  draw: (p, v) => box(70, 130, 'b-light', 4) + box(60, 14, 'b-shade', 2, 5, 6) + box(60, 14, 'b-shade', 2, 5, 110) + cbHandle(35, 56, v.on, v.tripped) +
+  draw: (p, v) => din(70, 130) + cbHandle(35, 56, v.on, v.tripped) +
     `<rect x="44" y="80" width="18" height="12" rx="2" class="btn-test"/>` + txt(53, 89, 'T', 'pl-w') + txt(22, 90, '30mA', 'pl-s') + tagLbl(p, 74, 60),
   interact: 'breaker',
   info: 'Aptomat chống dòng rò kiêm bảo vệ quá tải. Cắt điện khi có dòng rò (người chạm điện, rò ra vỏ) từ 30 mA. Nút T dùng để thử: trong chế độ Chạy, mở bảng thuộc tính và bấm "Thử dòng rò".'
@@ -697,7 +1028,10 @@ def('kt', {
   el: (p, S) => { const on = T(S, p.tag).coil; const e = [{ k: 'coil', a: 'A1', b: 'A2', tag: p.tag, v: p.v || '230AC' }];
     if (on) e.push({ k: 'link', a: '1', b: '2' }, { k: 'link', a: '3', b: '4' }, { k: 'link', a: '5', b: '6' }, { k: 'link', a: '13', b: '14' }); else e.push({ k: 'link', a: '21', b: '22' }); return e; },
   draw: (p, v) => box(190, 160, 'b-light', 8) + box(130, 16, 'b-shade', 3, 40, 8) + box(130, 16, 'b-shade', 3, 40, 136) + box(26, 16, 'b-shade', 3, 7, 8) + box(26, 16, 'b-shade', 3, 7, 136) +
-    `<rect x="48" y="44" width="78" height="66" rx="6" class="b-face"/><rect x="66" y="${v.coil ? 76 : 58}" width="42" height="24" rx="3" class="${v.coil ? 'plg-on' : 'plg-off'}"/>` +
+    [20, 55, 85, 115, 145, 172].map(x => `<rect x="${x - 6}" y="10" width="12" height="9" rx="1.5" class="wentry"/><rect x="${x - 6}" y="141" width="12" height="9" rx="1.5" class="wentry"/>`).join('') +
+    vents(52, 29, 12, 6, 2.4, 9) + `<rect x="48" y="44" width="78" height="66" rx="6" class="b-face"/><rect x="66" y="${v.coil ? 76 : 58}" width="42" height="24" rx="3" class="${v.coil ? 'plg-on' : 'plg-off'}"/>` +
+    `<path d="M71 ${(v.coil ? 76 : 58) + 8}h32M71 ${(v.coil ? 76 : 58) + 12}h32M71 ${(v.coil ? 76 : 58) + 16}h32" class="ridge"/>` + gloss(50, 46, 40, 24, 5) +
+    `<rect x="136" y="114" width="46" height="14" rx="2" class="nplate"/>` + txt(159, 124, 'AC-3 9A', 'pl-np') +
     txt(87, 124, v.coil ? 'HÚT' : 'NHẢ', v.coil ? 'pl-o' : 'pl-s') + `<rect x="136" y="44" width="46" height="66" rx="5" class="b-face"/>` + txt(159, 66, 'AUX', 'pl-s') + txt(159, 82, '1NO', 'pl-s') + txt(159, 96, '1NC', 'pl-s') +
     txt(20, 80, (p.v || '230AC').replace('AC', 'V~').replace('DC', 'V='), 'pl-s') + tagLbl(p, 8, 56, 'start') + (v.burnt ? burntMark(95, 80) : ''),
   info: 'Contactor (khởi động từ) là công tắc điện từ. Khi cuộn hút A1–A2 có điện, lõi thép hút làm đóng 3 tiếp điểm chính 1-2, 3-4, 5-6 (mạch động lực) và tiếp điểm phụ: thường mở 13-14 đóng lại, thường đóng 21-22 mở ra. Dùng 13-14 để tự giữ, dùng 21-22 để khóa chéo. Phải chọn đúng điện áp cuộn hút (220 V AC hoặc 24 V DC), cấp sai điện áp sẽ cháy cuộn dây.'
@@ -710,9 +1044,11 @@ def('rn', {
   el: (p, S) => { const tr = T(S, p.tag).tripped; const e = [{ k: 'link', a: '1', b: '2', ol: p.tag }, { k: 'link', a: '3', b: '4', ol: p.tag }, { k: 'link', a: '5', b: '6', ol: p.tag }];
     e.push(tr ? { k: 'link', a: '97', b: '98' } : { k: 'link', a: '95', b: '96' }); return e; },
   draw: (p, v) => box(170, 120, 'b-light', 6) + box(80, 14, 'b-shade', 2, 10, 6) + box(80, 14, 'b-shade', 2, 10, 100) + box(56, 14, 'b-shade', 2, 110, 6) + box(56, 14, 'b-shade', 2, 110, 100) +
-    `<circle cx="40" cy="60" r="16" class="b-face"/><path d="M40 60l9-9" class="sl"/>` + txt(40, 90, '9–13A', 'pl-s') +
-    `<rect x="72" y="46" width="26" height="14" rx="3" class="btn-red"/>` + txt(85, 56, 'TEST', 'pl-w') + `<rect x="72" y="66" width="26" height="14" rx="3" class="btn-blue"/>` + txt(85, 76, 'RST', 'pl-w') +
-    `<rect x="112" y="40" width="50" height="46" rx="5" class="b-face"/>` + txt(137, 58, v.tripped ? 'TRIP' : 'OK', v.tripped ? 'pl-r' : 'pl-g') + txt(137, 76, '95-96', 'pl-s') + tagLbl(p, 174, 64),
+    [25, 55, 85, 125, 150].map(x => `<rect x="${x - 6}" y="8" width="12" height="9" rx="1.5" class="wentry"/><rect x="${x - 6}" y="103" width="12" height="9" rx="1.5" class="wentry"/>`).join('') +
+    `<circle cx="40" cy="60" r="18" class="b-face"/><path d="${Array.from({ length: 9 }, (_, i) => { const a = (-210 + i * 30) * Math.PI / 180; return `M${(40 + 15 * Math.cos(a)).toFixed(1)} ${(60 + 15 * Math.sin(a)).toFixed(1)}L${(40 + 18 * Math.cos(a)).toFixed(1)} ${(60 + 18 * Math.sin(a)).toFixed(1)}`; }).join('')}" class="tick"/>` +
+    `<circle cx="40" cy="60" r="9" class="knobm"/><path d="M34.5 65.5l11-11" class="kslot"/>` + txt(40, 92, '9–13A', 'pl-s') +
+    `<rect x="72" y="46" width="26" height="14" rx="3" class="btn-red"/><rect x="72" y="46" width="26" height="14" rx="3" fill="url(#m-dome)"/>` + txt(85, 56, 'TEST', 'pl-w') + `<rect x="72" y="66" width="26" height="14" rx="3" class="btn-blue"/><rect x="72" y="66" width="26" height="14" rx="3" fill="url(#m-dome)"/>` + txt(85, 76, 'RST', 'pl-w') +
+    `<rect x="112" y="40" width="50" height="46" rx="5" class="b-face"/>` + gloss(114, 42, 30, 16, 4) + txt(137, 58, v.tripped ? 'TRIP' : 'OK', v.tripped ? 'pl-r' : 'pl-g') + txt(137, 76, '95-96', 'pl-s') + tagLbl(p, 174, 64),
   interact: 'ol',
   info: 'Rơ le nhiệt lắp sau contactor, dòng động cơ đi qua 1-2, 3-4, 5-6. Khi quá tải hoặc mất pha kéo dài, rơ le tác động: tiếp điểm thường đóng 95-96 mở ra (cắt cuộn hút contactor), tiếp điểm 97-98 đóng lại (báo lỗi). Trong mô phỏng, chạm vào rơ le để thử tác động, chạm lần nữa để Reset.'
 });
@@ -734,13 +1070,14 @@ def('tm', {
   draw: (p, v) => { const d = +p.delay || 5, el = Math.min(d, v.elapsed || 0), f = v.coil ? el / d : 0, ang = -220 + 260 * f;
     return box(120, 140, 'b-base', 6) + `<circle cx="60" cy="62" r="34" class="b-face"/>` +
       `<path d="M${60 + 28 * Math.cos(-220 * Math.PI / 180)} ${62 + 28 * Math.sin(-220 * Math.PI / 180)}A28 28 0 1 1 ${60 + 28 * Math.cos(40 * Math.PI / 180)} ${62 + 28 * Math.sin(40 * Math.PI / 180)}" class="dialtrack"/>` +
-      `<line x1="60" y1="62" x2="${60 + 24 * Math.cos(ang * Math.PI / 180)}" y2="${62 + 24 * Math.sin(ang * Math.PI / 180)}" class="needle"/>` +
+      `<path d="${Array.from({ length: 14 }, (_, i) => { const a = (-220 + i * 20) * Math.PI / 180; return `M${(60 + 31 * Math.cos(a)).toFixed(1)} ${(62 + 31 * Math.sin(a)).toFixed(1)}L${(60 + 34 * Math.cos(a)).toFixed(1)} ${(62 + 34 * Math.sin(a)).toFixed(1)}`; }).join('')}" class="tick"/>` +
+      `<line x1="60" y1="62" x2="${60 + 24 * Math.cos(ang * Math.PI / 180)}" y2="${62 + 24 * Math.sin(ang * Math.PI / 180)}" class="needle"/><circle cx="60" cy="62" r="6" class="knobm"/>` + gloss(32, 34, 30, 22, 11) +
       txt(60, 116, v.coil ? (v.done ? 'XONG' : (d - el).toFixed(1) + ' s') : d + ' s', v.done ? 'pl-o' : 'pl-s') + `<circle cx="104" cy="22" r="4" class="${v.coil ? 'led-on' : 'led-off'}"/>` + tagLbl(p, 124, 70) + (v.burnt ? burntMark(60, 62) : ''); },
   info: 'Timer trễ đóng (On-delay): khi cấp điện vào A1–A2, timer bắt đầu đếm. Hết thời gian đặt, tiếp điểm chuyển trạng thái: 15-18 (thường mở) đóng lại, 15-16 (thường đóng) mở ra. Mất điện cuộn dây thì reset ngay. Dùng trong mạch sao–tam giác, chạy tuần tự.'
 });
 
 /* ===================== NÚT NHẤN / CÔNG TẮC ===================== */
-const btnHead = (cx, cy, col, pressed) => `<circle cx="${cx}" cy="${cy}" r="22" class="b-bezel"/><circle cx="${cx}" cy="${cy + (pressed ? 2 : 0)}" r="${pressed ? 15 : 17}" fill="${LAMPC[col] || col}" class="btnface"/>`;
+const btnHead = (cx, cy, col, pressed) => `<circle cx="${cx}" cy="${cy}" r="22" class="b-bezel"/><circle cx="${cx}" cy="${cy + (pressed ? 2 : 0)}" r="${pressed ? 15 : 17}" fill="${LAMPC[col] || col}" class="btnface"/><circle cx="${cx}" cy="${cy}" r="19.5" class="bez-in"/><circle cx="${cx}" cy="${cy + (pressed ? 2 : 0)}" r="${pressed ? 15 : 17}" fill="url(#m-dome)" class="dome${pressed ? ' pr' : ''}"/>`;
 def('nn', {
   name: 'Nút nhấn (1NO + 1NC)', short: 'Nút nhấn', cats: ['ind'], w: 70, h: 110, prefix: 'S',
   terms: [['13', 20, 0, 't'], ['21', 50, 0, 't'], ['14', 20, 110, 'b'], ['22', 50, 110, 'b']],
@@ -780,7 +1117,7 @@ def('den', {
   props: [{ k: 'color', l: 'Màu đèn', o: COLOPT, d: 'green' }, { k: 'v', l: 'Điện áp', o: VOPT, d: '230AC' }],
   el: p => [{ k: 'lamp', a: 'X1', b: 'X2', v: p.v || '230AC', w: 2 }],
   draw: (p, v) => box(60, 100, 'b-base', 6) + `<circle cx="30" cy="48" r="21" class="b-bezel"/>` + (v.lit ? `<circle cx="30" cy="48" r="26" fill="${LAMPC[p.color || 'green']}" class="glow"/>` : '') +
-    `<circle cx="30" cy="48" r="15" fill="${LAMPC[p.color || 'green']}" class="${v.lit ? 'lens on' : 'lens'}"/>` + txt(30, 88, (p.v || '230AC').replace('AC', 'V~').replace('DC', 'V='), 'pl-s') + tagLbl(p, 64, 52) + (v.burnt ? burntMark(30, 48) : ''),
+    `<circle cx="30" cy="48" r="15" fill="${LAMPC[p.color || 'green']}" class="${v.lit ? 'lens on' : 'lens'}"/><circle cx="30" cy="48" r="18.5" class="bez-in"/>` + (v.lit ? `<circle cx="30" cy="48" r="10" fill="url(#m-lcore)"/>` : '') + `<circle cx="30" cy="48" r="15" fill="url(#m-dome)"/>` + txt(30, 88, (p.v || '230AC').replace('AC', 'V~').replace('DC', 'V='), 'pl-s') + tagLbl(p, 64, 52) + (v.burnt ? burntMark(30, 48) : ''),
   info: 'Đèn báo pha (pilot lamp) cho biết trạng thái: xanh = đang chạy, đỏ = dừng/sự cố, vàng = cảnh báo. Hai cực X1, X2. Chọn đúng điện áp đèn với điện áp mạch.'
 });
 def('coi', {
@@ -796,7 +1133,8 @@ def('coi', {
 function motorDraw(p, v, w, h, cx, cy, label) {
   const run = v.motor && v.motor.run, a = v.ang || 0;
   return `<rect x="${cx - 62}" y="${cy - 40}" width="124" height="86" rx="10" class="b-motor"/>` + [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${cx - 54 + i * 16}" y="${cy - 40}" width="6" height="86" class="mfin"/>`).join('') +
-    `<rect x="${cx + 62}" y="${cy - 6}" width="22" height="12" rx="2" class="b-metal"/>` +
+    `<rect x="${cx - 70}" y="${cy - 34}" width="12" height="74" rx="5" class="b-fanc"/><path d="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `M${cx - 68} ${cy - 27 + i * 9}h8`).join('')}" class="grille2"/>` +
+    `<rect x="${cx + 62}" y="${cy - 7}" width="22" height="14" rx="2" class="b-metal"/><path d="M${cx + 66} ${cy - 2}h14" class="ridge"/>` + `<rect x="${cx + 33}" y="${cy + 22}" width="24" height="15" rx="2" class="nplate"/>` +
     `<g transform="translate(${cx} ${cy + 3}) rotate(${a})"><circle r="26" class="${run ? 'rotor on' : 'rotor'}"/><path d="M0-22L5-4 22 0 4 5 0 22-5 4-22 0-4-5z" class="blade"/></g>` +
     `<rect x="${cx - 46}" y="${cy + 46}" width="92" height="10" rx="2" class="b-dark"/>` + txt(cx, cy + 72, label, run ? 'pl-o' : 'pl-s');
 }
@@ -821,7 +1159,7 @@ def('dc3', {
   terms: [['U', 40, 0, 't'], ['V', 75, 0, 't'], ['W', 110, 0, 't'], ['PE', 150, 0, 't']],
   props: [{ k: 'kw', l: 'Công suất (kW)', num: 1, d: 3 }],
   el: p => [{ k: 'motor3', kw: +p.kw || 3 }],
-  draw: (p, v) => `<rect x="20" y="-12" width="146" height="34" rx="6" class="b-tbox"/>` + motorDraw(p, v, 170, 170, 82, 82, motorStatus(v.motor)) + tagLbl(p, 6, 166) + (v.burnt ? burntMark(82, 85) : ''),
+  draw: (p, v) => `<rect x="20" y="-12" width="146" height="34" rx="6" class="b-tbox"/>` + motorDraw(p, v, 170, 170, 82, 82, motorStatus(v.motor)) + screwHead(26, 15, 3) + screwHead(160, 15, 3) + tagLbl(p, 6, 166) + (v.burnt ? burntMark(82, 85) : ''),
   info: 'Động cơ 3 pha đã đấu sẵn bên trong, chỉ đưa ra 3 đầu U, V, W và tiếp địa PE. Cấp đủ 3 pha thì chạy; mất 1 pha động cơ kêu ù, nóng và rơ le nhiệt phải cắt.'
 });
 
@@ -834,7 +1172,7 @@ def('cd', {
 });
 
 /* ===================== DÂN DỤNG ===================== */
-const plate = (w, h) => box(w, h, 'b-plate', 10);
+const plate = (w, h) => box(w, h, 'b-plate', 10) + `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="8" fill="url(#m-sheen)" class="gloss"/><rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="7" class="bevel"/>`;
 def('ct1', {
   name: 'Công tắc 1 chiều', short: 'Công tắc 1C', cats: ['dom'], w: 70, h: 90, prefix: 'S',
   terms: [['L', 20, 90, 'b'], ['1', 50, 90, 'b', 'L1']],
@@ -867,7 +1205,7 @@ def('bd', {
   props: [{ k: 'watt', l: 'Công suất (W)', num: 1, d: 60 }],
   el: p => [{ k: 'lamp', a: 'L', b: 'N', v: '230AC', w: +p.watt || 60 }],
   draw: (p, v, br = v.lit && v.br !== undefined && v.br < 0.95 ? v.br : 1) => (v.lit ? `<circle cx="35" cy="38" r="40" class="halo"${br < 1 ? ` style="opacity:${(br * 0.8).toFixed(2)}"` : ''}/>` : '') + `<path d="M35 8a28 28 0 0 1 16 51v10H19V59A28 28 0 0 1 35 8z" class="${v.lit ? 'bulb on' : 'bulb'}"${br < 1 ? ` style="fill-opacity:${(0.3 + 0.7 * br).toFixed(2)}"` : ''}/>` +
-    `<path d="M28 58l4-18 3 8 3-8 4 18" class="filament${v.lit ? ' on' : ''}"/><rect x="19" y="70" width="32" height="18" rx="3" class="b-metal"/><path d="M19 75h32M19 81h32" class="sl thin"/>` + tagLbl(p, 74, 50) + (v.burnt ? burntMark(35, 40) : ''),
+    `<path d="M28 58l4-18 3 8 3-8 4 18" class="filament${v.lit ? ' on' : ''}"/><ellipse cx="25" cy="27" rx="6" ry="11" transform="rotate(28 25 27)" fill="url(#m-glass)" class="gloss"/><rect x="19" y="70" width="32" height="18" rx="3" class="b-metal"/><path d="M19 75h32M19 81h32" class="sl thin"/>` + tagLbl(p, 74, 50) + (v.burnt ? burntMark(35, 40) : ''),
   info: 'Bóng đèn 220 V. Dây pha (qua công tắc) vào cực L, dây trung tính vào cực N. Cấp nhầm 380 V (giữa 2 pha) đèn sẽ cháy.'
 });
 def('qt', {
@@ -1808,7 +2146,6 @@ function ladSVG(lad, M, opt = {}) {
 if (typeof module !== 'undefined') module.exports = { compileLad, ladFromStmts, ladFromText, ladSVG, ladSeries, ladParse, famOf };
 
 /* ===== Linh kiện mở rộng ===== */
-const din = (w, h, cls = 'b-light') => box(w, h, cls, 5) + box(w - 10, 14, 'b-shade', 2, 5, 6) + box(w - 10, 14, 'b-shade', 2, 5, h - 20);
 const vlab = v => (v || '230AC').replace('AC', 'V~').replace('DC', 'V=');
 const linkIf = (c, a, b, extra) => c ? [Object.assign({ k: 'link', a, b }, extra || {})] : [];
 const pairs3 = [['1', '2'], ['3', '4'], ['5', '6']];
@@ -2694,7 +3031,7 @@ const ockdIcon = (k, x, y, on, plugged) => {
   return `<g class="${c}">${[0, 1, 2, 3, 4].map(i => `<rect x="${x - 19 + i * 8}" y="${y - 20}" width="6" height="38" rx="3" class="ap-b"/>`).join('')}<path d="M${x - 16} ${y + 22}h32" class="ap-l"/></g>` + (on ? `<rect x="${x - 21}" y="${y - 22}" width="42" height="42" rx="8" class="ap-heat"/>` : '');
 };
 def('ockd', {
-  name: 'Ổ cắm kéo dài 4 lỗ (có nút bảo vệ quá tải)', short: 'Ổ kéo dài', cats: ['dom'], w: 260, h: 140, prefix: 'XS',
+  name: 'Ổ cắm kéo dài 4 lỗ (có nút bảo vệ quá tải)', short: 'Ổ kéo dài', cats: ['dom'], w: 260, h: 140, prefix: 'XS', shadowBox: [8, 102, 244, 30, 8],
   terms: [['N', 0, 97, 'l'], ['E', 0, 117, 'l'], ['L', 0, 137, 'l']],
   props: [{ k: 'in', l: 'Dòng định mức của ổ', o: [{ v: 10, l: '10 A (≈ 2200 W)' }, { v: 16, l: '16 A (≈ 3500 W)' }], d: 10 }, ...OCKD_APP.map(([k, n, w], i) => ({ k: 'w' + i, l: n + ' (W)', num: 1, d: w }))],
   zones: zones(['o0', 0, 0, 65, 100, 'toggle'], ['o1', 65, 0, 130, 100, 'toggle'], ['o2', 130, 0, 195, 100, 'toggle'], ['o3', 195, 0, 260, 100, 'toggle'], ['rs', 214, 100, 260, 140, 'press']),
@@ -5686,12 +6023,21 @@ function renderWires(pr, opt = {}) {
   }
   return `<g class="${foc ? 'wfoc' : ''}">${html.join('')}</g>` + top.join('') + (labels.length ? `<g class="wnums">${labels.map(([p, n]) => { const t = String(n), w = 8 + t.length * 7; return `<rect x="${p.x - w / 2}" y="${p.y - 8}" width="${w}" height="16" rx="4"/><text x="${p.x}" y="${p.y + 4}">${t}</text>`; }).join('')}</g>` : '');
 }
+// bóng đổ mềm dưới thân thiết bị (tính một lần cho mỗi loại + kích thước)
+const PSH = new Map();
+function partShadow(p, d, w, art) {
+  if (d.cats && d.cats.includes('sch') || d.noShadow) return '';
+  const k = p.type + ':' + w + ':' + d.h; let s = PSH.get(k);
+  if (s === undefined) { const sb = d.shadowBox, b = sb ? { x: sb[0], y: sb[1], w: sb[2], h: sb[3], r: sb[4] || 6 } : v3Body(art, w, d.h);
+    s = b ? `<rect class="psh" x="${b.x - 5}" y="${b.y + 2}" width="${b.w + 10}" height="${b.h + 13}" rx="${b.r + 7}"/>` : ''; PSH.set(k, s); }
+  return s;
+}
 function renderParts(pr, vf, opt = {}) {
   return pr.parts.map(p => {
     const d = P[p.type], w = dw(p), isSel = opt.sel && opt.sel.kind === 'part' && opt.sel.id === p.id;
     const v = vf(p); if (!v.z) v.z = () => ({});
-    const pl = opt.pop ? opt.pop(p.id) : null;
-    return `<g class="part${isSel ? ' sel' : ''}" data-pid="${p.id}" transform="translate(${p.x} ${p.y})"><rect class="hitbody" x="-4" y="-4" width="${w + 8}" height="${d.h + 8}"/>${isSel ? `<rect class="selbox" x="-8" y="-8" width="${w + 16}" height="${d.h + 16}" rx="8"/>` : ''}${pl !== null && pl !== undefined ? (typeof pl === 'object' ? `<g class="pmov" style="--mx:${pl.mx}px;--my:${pl.my}px;--pl:${Math.round(pl.l)}ms">${d.draw(p, v)}</g>` : `<g class="ppop" style="--pl:${Math.round(pl)}ms">${d.draw(p, v)}</g>`) : d.draw(p, v)}</g>`;
+    const pl = opt.pop ? opt.pop(p.id) : null, art0 = d.draw(p, v), art = partShadow(p, d, w, art0) + art0;
+    return `<g class="part${isSel ? ' sel' : ''}" data-pid="${p.id}" transform="translate(${p.x} ${p.y})"><rect class="hitbody" x="-4" y="-4" width="${w + 8}" height="${d.h + 8}"/>${isSel ? `<rect class="selbox" x="-8" y="-8" width="${w + 16}" height="${d.h + 16}" rx="8"/>` : ''}${pl !== null && pl !== undefined ? (typeof pl === 'object' ? `<g class="pmov" style="--mx:${pl.mx}px;--my:${pl.my}px;--pl:${Math.round(pl.l)}ms">${art}</g>` : `<g class="ppop" style="--pl:${Math.round(pl)}ms">${art}</g>`) : art}</g>`;
   }).join('');
 }
 function renderTerms(pr, opt = {}) {
@@ -5703,7 +6049,7 @@ function renderTerms(pr, opt = {}) {
     const cls = (opt.pending === k ? ' pend' : '') + (opt.probes && opt.probes.includes(k) ? ' probe' + opt.probes.indexOf(k) : '') + (used[k] ? ' used' : '') + (focTerms.has(k) ? ' fhl' : '');
     const ly = t[3] === 't' ? y - 10 : t[3] === 'l' || t[3] === 'r' ? y + 4 : y + 18, lx = t[3] === 'l' ? x - 10 : t[3] === 'r' ? x + 10 : x, la = t[3] === 'l' ? 'end' : t[3] === 'r' ? 'start' : 'middle';
     let tp = opt.pop ? opt.pop(p.id) : null; if (tp && typeof tp === 'object') tp = tp.l + 380;
-    s += `<g class="trm${cls}${pr.mode === 'sch' ? ' s' : ''}${tp !== null && tp !== undefined ? ' tpop" style="--pl:' + Math.round(tp + 260) + 'ms' : ''}" data-k="${k}"><circle class="hit" cx="${x}" cy="${y}" r="13"/><circle class="dot" cx="${x}" cy="${y}" r="${pr.mode === 'sch' ? 3.2 : 5.5}"/>${lab && !opt.nolab && (pr.mode !== 'sch' || opt.labels) ? `<text x="${lx}" y="${ly}" class="tl" text-anchor="${la}">${esc(lab)}</text>` : ''}</g>`;
+    s += `<g class="trm${cls}${pr.mode === 'sch' ? ' s' : ''}${tp !== null && tp !== undefined ? ' tpop" style="--pl:' + Math.round(tp + 260) + 'ms' : ''}" data-k="${k}"><circle class="hit" cx="${x}" cy="${y}" r="13"/><circle class="dot" cx="${x}" cy="${y}" r="${pr.mode === 'sch' ? 3.2 : 5.5}"/>${pr.mode === 'sch' ? '' : `<path class="tsl" d="M${x - 2.45} ${y - 0.9}l4.9 1.8M${x + 0.9} ${y - 2.45}l-1.8 4.9"/>`}${lab && !opt.nolab && (pr.mode !== 'sch' || opt.labels) ? `<text x="${lx}" y="${ly}" class="tl" text-anchor="${la}">${esc(lab)}</text>` : ''}</g>`;
   }
   return s;
 }
@@ -6501,6 +6847,9 @@ function bindEditor() {
   };
   $('#setbtn').onclick = () => { sel = { kind: 'proj' }; sheet(); };
   $('#backbtn').onclick = () => { if (running) stopRun(); saveProj(); location.hash = 'home'; };
+  // đổi giao diện sáng / tối (mặc định tối – kiểu AI)
+  $('#thm').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('xdd.ui', t); } catch (e) {}
+    if (v3) v3.kick(1); if (heroV3) heroV3.kick(1); };
   lpBind();
   document.addEventListener('keydown', e => {
     if (location.hash !== '#xuong' || e.target.matches('input,select,textarea')) return;
@@ -6561,7 +6910,7 @@ function heroScene() {
 }
 function pageHome() {
   const recent = listProjects().slice(0, 4);
-  return `<section class="band hero"><div class="hero-t"><h1>Xưởng Đấu Dây</h1><p>Bàn thực hành điện ảo: đấu dây tủ điện công nghiệp, đi dây điện nhà và chạy thử sơ đồ nguyên lý. Cấp điện, nhấn nút, xem contactor hút và động cơ quay, an toàn tuyệt đối.</p>
+  return `<section class="band hero"><div class="hero-t"><h1>Xưởng Đấu Dây</h1><svg class="htrace" viewBox="0 0 500 44" aria-hidden="true"><defs><linearGradient id="htg" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="492" y2="0"><stop offset="0" stop-color="#38ddff"/><stop offset=".6" stop-color="#7d6cff"/><stop offset="1" stop-color="#ad7cff"/></linearGradient></defs><path class="hw" d="M8 22H150l14-14h118l14 14H492"/><path class="hd" pathLength="1" d="M8 22H150l14-14h118l14 14H492"/><path class="hp" pathLength="1" d="M8 22H150l14-14h118l14 14H492"/><circle class="ht" cx="8" cy="22" r="5.5"/><circle class="ht e" cx="492" cy="22" r="5.5"/><text class="hl" x="8" y="42">L</text><text class="hl" x="487" y="42">N</text></svg><p>Bàn thực hành điện ảo: đấu dây tủ điện công nghiệp, đi dây điện nhà và chạy thử sơ đồ nguyên lý. Cấp điện, nhấn nút, xem contactor hút và động cơ quay, an toàn tuyệt đối.</p>
     <div class="row wrap"><button class="btn primary" data-tpl="0">Mở bài khởi động tự giữ</button><button class="btn ghost" data-new="ind">Bàn trống</button></div></div><div class="hero-p"><canvas id="hero3d" class="hero3d" data-tpl="${Math.max(0, TPL.findIndex(t => t.key === 'dol'))}" data-v3="1" aria-label="Bàn thực hành 3D: mạch khởi động động cơ có tự giữ – chạm để mở"></canvas>${heroScene()}<button class="h3btn" data-tpl="${Math.max(0, TPL.findIndex(t => t.key === 'dol'))}" data-v3="1">◆ Xem bàn 3D</button></div></section>
   <section class="band"><h2>Mở bàn làm việc mới</h2><div class="modes">${Object.entries(MODES).map(([k, m]) => `<button class="mode" data-new="${k}"><span class="mi">${partIcon(m.ico, 64)}</span><span class="mt"><b>${m.n}</b><span>${m.d}</span></span><span class="plus" aria-hidden="true">＋</span></button>`).join('')}</div></section>
   <section class="band alt"><div class="hrow"><h2>Bài mẫu chạy được ngay</h2><a href="#mau">Xem tất cả</a></div><div class="hscroll">${TPL.map(tplCard).join('')}</div></section>
@@ -7019,7 +7368,7 @@ function v3Caps(svg) {
   }
   return out;
 }
-const v3Hex = c => { if (!c) return [200, 200, 200]; c = c.trim(); if (c[0] === '#') { if (c.length === 4) return [1, 2, 3].map(i => parseInt(c[i] + c[i], 16)); return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); } const m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(',').slice(0, 3).map(Number) : [200, 200, 200]; };
+const v3Hex = c => { if (!c) return [200, 200, 200]; c = c.trim(); { const u = /^url\(#([\w-]+)\)/.exec(c); if (u) c = (typeof MAT_COL !== 'undefined' && MAT_COL[u[1]]) || '#c8c8c8'; } if (c[0] === '#') { if (c.length === 4) return [1, 2, 3].map(i => parseInt(c[i] + c[i], 16)); return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); } const m = /rgba?\(([^)]+)\)/.exec(c); return m ? m[1].split(',').slice(0, 3).map(Number) : [200, 200, 200]; };
 const v3Rgb = (c, f = 1, a = 1) => `rgba(${Math.min(255, Math.round(c[0] * f))},${Math.min(255, Math.round(c[1] * f))},${Math.min(255, Math.round(c[2] * f))},${a})`;
 const v3Mix = (c, d, t) => c.map((x, i) => x + (d[i] - x) * t);
 const V3L = (() => { const v = [-0.36, 0.86, 0.36], n = Math.hypot(...v); return v.map(x => x / n); })();
@@ -7052,8 +7401,9 @@ function make3D(cvs, cfg) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const tNow = () => performance.now();
   const pal = () => { const dk = v3Dark(), m = G ? G.mode : 'ind';
-    return dk ? { bg0: '#1c222c', bg1: '#10141a', top: { ind: '#2b333e', dom: '#3a3027', mcu: '#1e4a3a' }[m] || '#2b333e', grid: 'rgba(255,255,255,.05)', sh: 'rgba(0,0,0,.42)', ink: '#e9eef4', pill: 'rgba(20,26,34,.86)', dark: true }
-      : { bg0: '#f7f0e4', bg1: '#e9dfcc', top: { ind: '#dde2e6', dom: '#ecd9b8', mcu: '#3d7d61' }[m] || '#dde2e6', grid: m === 'mcu' ? 'rgba(255,255,255,.13)' : 'rgba(40,30,10,.07)', sh: 'rgba(60,42,18,.16)', ink: '#2a2f36', pill: 'rgba(255,255,255,.92)', dark: false }; };
+    // giao diện kiểu AI: nền xanh đen, mặt bàn như sàn hologram có viền sáng xanh hồ quang
+    return dk ? { bg0: '#0c1733', bg1: '#03060e', top: { ind: '#172139', dom: '#241e3a', mcu: '#0e3538' }[m] || '#172139', grid: 'rgba(51,219,255,.075)', sh: 'rgba(0,0,0,.5)', ink: '#e8eeff', pill: 'rgba(5,10,24,.88)', edge: 'rgba(51,219,255,.6)', dark: true }
+      : { bg0: '#f6f8fe', bg1: '#dbe3f1', top: { ind: '#e2e8f3', dom: '#ebe5f5', mcu: '#2f6f66' }[m] || '#e2e8f3', grid: m === 'mcu' ? 'rgba(255,255,255,.14)' : 'rgba(30,70,150,.08)', sh: 'rgba(20,30,80,.16)', ink: '#0b1330', pill: 'rgba(255,255,255,.94)', edge: 'rgba(10,134,184,.5)', dark: false }; };
 
   /* ---------- dựng hình học từ dự án ---------- */
   function build() {
@@ -7832,7 +8182,7 @@ function make3D(cvs, cfg) {
       if (pt.e && t - pt.t < 110) { loading++; return pt.e; }
       const [vx, vy, vw, vh] = vb, img = new Image(), e = { img, ok: false };
       img.onload = () => { e.ok = true; kick(); }; img.onerror = () => { e.bad = true; };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(vw * sc)}" height="${Math.ceil(vh * sc)}" viewBox="${vx} ${vy} ${vw} ${vh}"><style>${v3Sheet(o.svg)}</style>${o.svg}</svg>`);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(vw * sc)}" height="${Math.ceil(vh * sc)}" viewBox="${vx} ${vy} ${vw} ${vh}"><defs>${MAT_DEFS}</defs><style>${v3Sheet(o.svg)}</style>${o.svg}</svg>`);
       pt.nk = key; pt.ne = e;
     }
     if (!(pt.ne && pt.ne.bad)) loading++;
@@ -7865,7 +8215,7 @@ function make3D(cvs, cfg) {
     const at = AN ? tNow() - AN.t0 : 0; if (AN) animCam(at);
     if (CT) { const e = eIO(cl01((tNow() - CT.t0) / CT.d)); for (const k of ['k', 'cx', 'cz', 'ox', 'oy']) cam[k] = CT.a[k] + (CT.b[k] - CT.a[k]) * e; if (e >= 1) CT = null; }
     trig(); const pl = pal(); reset();
-    if (cfg.hero) ctx.clearRect(0, 0, W, H); else { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, pl.bg0); g.addColorStop(1, pl.bg1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    if (cfg.hero) ctx.clearRect(0, 0, W, H); else { const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.42, Math.max(W, H) * 0.78); g.addColorStop(0, pl.bg0); g.addColorStop(1, pl.bg1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     if (!G) return;
     const b = G.bb, m = 46, tx0 = b.x0 - m, tz0 = b.z0 - m, tx1 = b.x1 + m, tz1 = b.z1 + m, top = v3Hex(pl.top), TH = 14;
     // bàn
@@ -7873,6 +8223,7 @@ function make3D(cvs, cfg) {
     for (let i = 0; i < tc.length; i++) { const a = tc[i], c = tc[(i + 1) % tc.length], n = [c[1] - a[1], 0, -(c[0] - a[0])], l = Math.hypot(n[0], n[2]) || 1; n[0] /= l; n[2] /= l; if (n[0] * ((a[0] + c[0]) / 2 - (tx0 + tx1) / 2) + n[2] * ((a[1] + c[1]) / 2 - (tz0 + tz1) / 2) < 0) { n[0] = -n[0]; n[2] = -n[2]; } if (!vis(n)) continue;
       poly([P3(a[0], 0, a[1]), P3(c[0], 0, c[1]), P3(c[0], -TH, c[1]), P3(a[0], -TH, a[1])]); ctx.fillStyle = v3Rgb(top, v3F(n) * 0.78); ctx.fill(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.8; ctx.stroke(); }
     poly(tc.map(q => P3(q[0], 0, q[1]))); ctx.fillStyle = v3Rgb(top, v3F([0, 1, 0])); ctx.fill();
+    ctx.save(); ctx.strokeStyle = pl.edge; ctx.lineWidth = 1.6; ctx.shadowColor = pl.edge; ctx.shadowBlur = 16; ctx.stroke(); ctx.restore();
     setM(plane(0)); ctx.save(); poly(tc); ctx.clip(); ctx.strokeStyle = pl.grid; ctx.lineWidth = 1;
     ctx.beginPath(); for (let x = Math.ceil(tx0 / 40) * 40; x < tx1; x += 40) { ctx.moveTo(x, tz0); ctx.lineTo(x, tz1); } for (let z = Math.ceil(tz0 / 40) * 40; z < tz1; z += 40) { ctx.moveTo(tx0, z); ctx.lineTo(tx1, z); } ctx.stroke();
     // vũng sáng của đèn trên mặt bàn
@@ -7896,6 +8247,7 @@ function make3D(cvs, cfg) {
     for (const it of items) { if (it.o) { setXF(it.o, at); const a0 = ctx.globalAlpha; if (XF && XF.a < 1) ctx.globalAlpha = XF.a; drawObj(it.o, t, pl, hits, ww, it.part); ctx.globalAlpha = a0; XF = null; } else drawWire(it.g, it.s, it.fl, t, ww); }
     // ánh sáng, tia lửa, khói, nhãn
     glows(t, pl); fx(t); labels(pl); vals(pl, at); for (const q of pillQ) pillTxt(q[0], q[1], q[2], q[3], '#fff'); pillQ = []; marks(hits);
+    if (cfg.overlay) { ctx.save(); cfg.overlay(ctx, hits.objs, pl, t); ctx.restore(); }
     hitCache = hits;
   }
   const ledCol = o => { const c = (typeof LEDCOL !== 'undefined' && LEDCOL[o.p.color]) ? LEDCOL[o.p.color][0] : '#ff3b30'; return c; };
@@ -7949,7 +8301,7 @@ function make3D(cvs, cfg) {
     const M = o.sM, sil = o.hit ? o.fp.map(q => P3(q[0], 0, q[1])).concat(o.fp.map(q => P3(q[0], o.H, q[1]))).concat(...o.hit.map(b => [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].flatMap(([x, z]) => [P3(x, b[4], z), P3(x, b[5], z)]))) : o.kind === 'stand' ? [[0, 0], [o.sw, 0], [o.sw, o.sh], [0, o.sh]].map(q => [M[0] * q[0] + M[2] * q[1] + M[4], M[1] * q[0] + M[3] * q[1] + M[5]]).concat(o.fp.map(q => P3(q[0], 0, q[1]))) : o.fp.map(q => P3(q[0], 0, q[1])).concat(o.fp.map(q => P3(q[0], o.kind === 'motor' || o.kind === 'model' ? (o.shadow ? Math.min(o.hmax, 40) : o.hmax) : o.H, q[1])));
     const hull = v3Hull(sil.map(q => [q[0], q[1]])); hits.objs.unshift({ o, hull, M: o.kind === 'stand' ? M : plane(o.H) });
     for (const k in o.tp) { const q = o.tp[k], sc = P3(q[0], q[1], q[2]); hits.terms.push({ k: p.id + ':' + k, x: sc[0], y: sc[1] }); }
-    if (selP) { poly(hull); ctx.strokeStyle = '#ff6a14'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); }
+    if (selP) { poly(hull); ctx.strokeStyle = pl.dark ? '#33dbff' : '#0a86b8'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); }
     if (p.burnt) { const c = P3((o.x0 + o.x1) / 2, o.hmax * 0.6, (o.z0 + o.z1) / 2); ctx.fillStyle = 'rgba(30,20,10,.25)'; ctx.beginPath(); ctx.arc(c[0], c[1], 26 * cam.k, 0, 6.283); ctx.fill(); }
   }
   function screws(o) { if (o.kind === 'motor') return; setM(plane(o.H)); for (const k in o.tp) { const q = o.tp[k]; ctx.beginPath(); ctx.arc(q[0], q[2], 4.3, 0, 6.283); ctx.fillStyle = '#d3d8dd'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#6f7880'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(q[0] - 2.6, q[2]); ctx.lineTo(q[0] + 2.6, q[2]); ctx.stroke(); } reset(); }
@@ -8060,8 +8412,8 @@ function make3D(cvs, cfg) {
     ctx.font = '700 11px ' + v3Css().font;
     for (const o of G.objs) { const s = m.get(o.p.id); if (!s) continue; if (AN && (hidden(o, at) || at < (AN.end - 200))) continue;
       const A0 = o.lab || [(o.x0 + o.x1) / 2, o.hmax, (o.z0 + o.z1) / 2], q = P3(A0[0], A0[1] + 14, A0[2]), w = ctx.measureText(s).width + 14;
-      ctx.fillStyle = pl.dark ? 'rgba(14,20,28,.86)' : 'rgba(22,30,40,.84)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q[0] - w / 2, q[1] - 10, w, 20, 7) : ctx.rect(q[0] - w / 2, q[1] - 10, w, 20); ctx.fill();
-      ctx.fillStyle = '#ffd25a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, q[0], q[1] + 0.5); }
+      ctx.fillStyle = pl.dark ? 'rgba(5,10,24,.88)' : 'rgba(11,19,48,.9)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q[0] - w / 2, q[1] - 10, w, 20, 8) : ctx.rect(q[0] - w / 2, q[1] - 10, w, 20); ctx.fill(); ctx.strokeStyle = 'rgba(255,166,46,.55)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#ffc24d'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, q[0], q[1] + 0.5); }
   }
   /* ---------- chạm / camera ---------- */
   function pick(x, y, o = {}) {
@@ -8162,11 +8514,33 @@ function v3Bind(c) {
 }
 /* ---------- ảnh 3D ở trang chủ ---------- */
 let heroV3 = null;
+// khung nhận diện kiểu "thị giác máy" quanh vài thiết bị trên bàn 3D ở trang chủ
+const HERO_HUD = { Q1: 'Aptomat · đóng', K1: 'Contactor · đang hút', M1: 'Động cơ 3~ · đang quay' };
+function heroHud(ctx, objs, pl, t) {
+  const dk = pl.dark, ac = dk ? '#38ddff' : '#0a86b8', small = ctx.canvas.clientWidth < 520, placed = [];
+  ctx.font = "600 11px 'Chakra Petch','Be Vietnam Pro',system-ui,sans-serif"; ctx.textBaseline = 'middle';
+  const list = objs.filter(h => h.o.p && HERO_HUD[h.o.p.tag] && !(small && h.o.p.tag === 'Q1')).map(h => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const q of h.hull) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); } return { tag: h.o.p.tag, x0: x0 - 6, y0: y0 - 6, x1: x1 + 6, y1: y1 + 6 }; })
+    .filter(b => isFinite(b.x0) && b.x1 - b.x0 > 14).sort((a, b) => a.y0 - b.y0);
+  for (const b of list) { const L = Math.min(12, (b.x1 - b.x0) / 3, (b.y1 - b.y0) / 3);
+    ctx.strokeStyle = ac; ctx.lineWidth = 1.8; ctx.shadowColor = ac; ctx.shadowBlur = dk ? 10 : 4; ctx.beginPath();
+    for (const [cx, cy, sx, sy] of [[b.x0, b.y0, 1, 1], [b.x1, b.y0, -1, 1], [b.x1, b.y1, -1, -1], [b.x0, b.y1, 1, -1]]) { ctx.moveTo(cx, cy + sy * L); ctx.lineTo(cx, cy); ctx.lineTo(cx + sx * L, cy); }
+    ctx.stroke(); ctx.shadowBlur = 0; }
+  // nhãn: tránh chồng lên nhau, nhãn bị đẩy lên có đường dẫn về khung
+  for (const b of [...list].reverse()) { const s = b.tag + '  ' + HERO_HUD[b.tag], w = ctx.measureText(s).width + 22, lx = Math.round(b.x0); let ly = Math.round(b.y0 - 15);
+    while (placed.some(r => lx < r[0] + r[2] + 4 && lx + w + 4 > r[0] && Math.abs(ly - r[1]) < 22)) ly -= 24;
+    placed.push([lx, ly, w]);
+    if (ly < b.y0 - 16) { ctx.strokeStyle = dk ? 'rgba(56,221,255,.5)' : 'rgba(10,134,184,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx + 9, ly + 10); ctx.lineTo(lx + 9, b.y0); ctx.stroke(); }
+    ctx.fillStyle = dk ? 'rgba(5,10,24,.84)' : 'rgba(255,255,255,.94)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly - 10, w, 20, 6) : ctx.rect(lx, ly - 10, w, 20); ctx.fill();
+    ctx.strokeStyle = dk ? 'rgba(56,221,255,.45)' : 'rgba(10,134,184,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = dk ? '#3cf0b4' : '#08976a'; ctx.beginPath(); ctx.arc(lx + 9, ly, 2.6 + 0.6 * Math.sin(t / 260), 0, 7); ctx.fill();
+    ctx.fillStyle = dk ? '#e8eeff' : '#0b1330'; ctx.textAlign = 'left'; ctx.fillText(s, lx + 16, ly + 0.5); }
+}
 function hero3D(c) {
   const tp = TPL.find(t => t.key === 'dol') || TPL[0]; if (!tp) return;
   const pr = JSON.parse(JSON.stringify({ mode: tp.mode, parts: tp.parts, wires: tp.wires })), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   heroV3 = make3D(c, { inset: () => ({ l: 18, r: 18, t: 18, b: 40 }), pr: () => pr, vf: p => ({ on: true, z: () => ({}), coil: true, lit: true, st: {} }), fake: true, hero: true, still,
-    ang: () => (performance.now() * 0.36) % 360, auto: (t, y) => 0.5 + Math.sin(t / 5200) * 0.3 });
+    ang: () => (performance.now() * 0.36) % 360, auto: (t, y) => 0.5 + Math.sin(t / 5200) * 0.3, overlay: heroHud });
   c.parentElement.classList.add('has3d'); heroV3.cam.pitch = 0.86; heroV3.sync();
 }
 
